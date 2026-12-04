@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F3EBDD">
+
+    <!-- SCREEN WIDTH -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.2">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/on_boarding"
+            android:scaleType="centerCrop"
+            android:contentDescription="Camping KemasDulu"/>
+
+        <!-- LENGKUNGAN BAWAH FOTO -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:layout_gravity="bottom"
+            android:src="@drawable/bg_wave"
+            android:scaleType="fitXY"
+            android:contentDescription="@null"/>
+
+    </FrameLayout>
+
+    <!-- PANEL CREAM -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.85"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="20dp"
+        android:background="#F3EBDD">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Gear Up for\nYour Next Adventure!"
+            android:textColor="#29392D"
+            android:textSize="35sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Sewa perlengkapan outdoor\ndengan mudah dan praktis"
+            android:textColor="#77766B"
+            android:textSize="20sp"/>
+
+        <Button
+            android:id="@+id/btnNext"
+            style="@style/BtnPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:text="Next  →"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+
+</LinearLayout>

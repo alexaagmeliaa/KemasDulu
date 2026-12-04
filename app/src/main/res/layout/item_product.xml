@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- FOTO PRODUK -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="112dp">
+
+            <ImageView
+                android:id="@+id/imgProduct"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/naturehike_cloudup2p"
+                android:contentDescription="Product image"/>
+
+            <!-- FAVORITE -->
+            <TextView
+                android:id="@+id/btnFavorite"
+                android:layout_width="27dp"
+                android:layout_height="27dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_card"
+                android:text="♡"
+                android:textSize="19sp"
+                android:textColor="@color/green_dark"/>
+
+        </FrameLayout>
+
+        <!-- INFORMASI PRODUK -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="7dp">
+
+            <TextView
+                android:id="@+id/tvProductName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Naturehike Cloud Up 2"
+                android:textColor="@color/green_dark"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:maxLines="2"/>
+
+            <TextView
+                android:id="@+id/tvProductPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Rp45.000/24 jam"
+                android:textColor="@color/green_dark"
+                android:textSize="9sp"
+                android:textStyle="bold"/>
+
+            <!-- DIPAKAI OLEH PRODUCT ADAPTER -->
+            <TextView
+                android:id="@+id/tvProductType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:textSize="9sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
