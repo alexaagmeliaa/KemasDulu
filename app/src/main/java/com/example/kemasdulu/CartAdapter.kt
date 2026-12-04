@@ -7,11 +7,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.CartItem
+import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.NumberFormat
 import java.util.Locale
 
 class CartAdapter(
     private val items: MutableList<CartItem>,
+    private val onAturUlangTanggal: (Int) -> Unit,
     private val onChanged: () -> Unit
 ) : RecyclerView.Adapter<CartAdapter.ViewHolder>() {
 
@@ -19,6 +21,7 @@ class CartAdapter(
         val ivGambar: ImageView = view.findViewById(R.id.ivCartGambar)
         val tvNama: TextView = view.findViewById(R.id.tvCartNama)
         val tvDurasi: TextView = view.findViewById(R.id.tvCartDurasi)
+        val tvWarning: TextView = view.findViewById(R.id.tvCartWarning)
         val tvHarga: TextView = view.findViewById(R.id.tvCartHarga)
         val tvQty: TextView = view.findViewById(R.id.tvQty)
         val btnMinus: TextView = view.findViewById(R.id.btnMinus)
@@ -35,12 +38,26 @@ class CartAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
         val subtotal = item.hargaPerHari * item.durasiHari * item.qty
+        val todayUtc = MaterialDatePicker.todayInUtcMilliseconds()
 
         holder.ivGambar.setImageResource(item.gambar)
         holder.tvNama.text = item.nama
-        holder.tvDurasi.text = "${item.durasiHari} hari (${item.tanggalSewa})"
         holder.tvHarga.text = formatRupiah(subtotal)
         holder.tvQty.text = item.qty.toString()
+
+        if (item.tanggalMulaiMillis < todayUtc) {
+            holder.tvDurasi.visibility = View.GONE
+            holder.tvWarning.visibility = View.VISIBLE
+            holder.tvWarning.text = "Atur ulang tanggal"
+            holder.tvWarning.setOnClickListener {
+                val pos = holder.adapterPosition
+                if (pos != RecyclerView.NO_POSITION) onAturUlangTanggal(pos)
+            }
+        } else {
+            holder.tvDurasi.visibility = View.VISIBLE
+            holder.tvDurasi.text = "${item.durasiHari} hari (${item.tanggalSewa})"
+            holder.tvWarning.visibility = View.GONE
+        }
 
         holder.btnPlus.setOnClickListener {
             item.qty++

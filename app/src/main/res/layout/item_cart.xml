@@ -53,6 +53,17 @@
                 android:textSize="12sp" />
 
             <TextView
+                android:id="@+id/tvCartWarning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Atur ulang tanggal"
+                android:textColor="#D32F2F"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/tvCartHarga"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

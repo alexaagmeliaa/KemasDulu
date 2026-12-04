@@ -173,7 +173,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Pilih tanggal selesai sewa"
+                            android:text="Pilih tanggal sewa"
                             android:textColor="@color/green_dark"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -206,9 +206,9 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Durasi: - hari"
+                            android:text="Durasi: Maksimal 14 hari peminjaman"
                             android:textColor="@color/gray"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/tvEstimasiTotal"

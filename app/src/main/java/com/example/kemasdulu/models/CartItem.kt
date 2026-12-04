@@ -4,8 +4,9 @@ data class CartItem(
     val nama: String,
     val hargaPerHari: Int,
     val gambar: Int,
-    val tanggalSewa: String,
-    val durasiHari: Int,
+    var tanggalSewa: String,
+    var durasiHari: Int,
+    var tanggalMulaiMillis: Long,
     var qty: Int = 1
 )
 
