@@ -17,7 +17,7 @@
             android:id="@+id/btnBack"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="Back"
+            android:contentDescription="@string/auto_005"
             android:src="@drawable/ic_back" />
 
         <TextView
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:text="Tents"
+            android:text="@string/auto_014"
             android:textColor="@color/green_dark"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -42,7 +42,7 @@
         android:background="@drawable/bg_card"
         android:drawableStart="@android:drawable/ic_menu_search"
         android:drawablePadding="8dp"
-        android:hint="Search product..."
+        android:hint="@string/auto_140"
         android:inputType="text"
         android:paddingHorizontal="12dp"
         android:singleLine="true"

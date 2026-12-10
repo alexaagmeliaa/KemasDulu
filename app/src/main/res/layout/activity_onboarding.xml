@@ -17,7 +17,7 @@
             android:layout_height="match_parent"
             android:src="@drawable/on_boarding"
             android:scaleType="centerCrop"
-            android:contentDescription="Camping KemasDulu"/>
+            android:contentDescription="@string/auto_101"/>
 
         <!-- LENGKUNGAN BAWAH FOTO -->
         <ImageView
@@ -47,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Gear Up for\nYour Next Adventure!"
+            android:text="@string/auto_102"
             android:textColor="#29392D"
             android:textSize="35sp"
             android:textStyle="bold"/>
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:text="Sewa perlengkapan outdoor\ndengan mudah dan praktis"
+            android:text="@string/auto_103"
             android:textColor="#77766B"
             android:textSize="20sp"/>
 
@@ -67,7 +67,10 @@
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="20dp"
-            android:text="Next  →"
+            android:text="@string/auto_104"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/white"
             android:textAllCaps="false"/>
 
     </LinearLayout>

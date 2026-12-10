@@ -9,7 +9,7 @@
         android:layout_height="match_parent"
         android:src="@drawable/splash_screen"
         android:scaleType="centerCrop"
-        android:contentDescription="Background KemasDulu" />
+        android:contentDescription="@string/auto_156" />
 
     <!-- OVERLAY -->
     <View
@@ -28,14 +28,14 @@
         <ImageView
             android:layout_width="250dp"
             android:layout_height="150dp"
-            android:contentDescription="Logo KemasDulu"
+            android:contentDescription="@string/auto_075"
             android:scaleType="fitCenter"
             android:src="@drawable/logo_app" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="KemasDulu"
+            android:text="@string/auto_076"
             android:textColor="@color/white"
             android:textSize="34sp"
             android:textStyle="bold" />
@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Sewa. Jelajah. Cerita."
+            android:text="@string/auto_077"
             android:textColor="@color/sand"
             android:textSize="14sp" />
 

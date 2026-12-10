@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Agar aplikasi e-wallet bisa dideteksi/dibuka di Android 11+ -->
+    <queries>
+        <package android:name="com.gojek.gopay" />
+        <package android:name="com.gojek.app" />
+        <package android:name="ovo.id" />
+        <package android:name="id.co.ovo" />
+        <package android:name="id.dana" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -24,6 +38,22 @@
         <activity android:name=".ProductListActivity" />
         <activity android:name=".ProductDetailActivity" />
         <activity android:name=".CartActivity" />
+        <activity android:name=".CheckoutActivity" />
+        <activity android:name=".PaymentActivity" />
+        <activity android:name=".OrderSuccessActivity" />
+        <activity android:name=".OrdersActivity" />
+        <activity android:name=".TrackOrderActivity" />
+        <activity android:name=".BayarDendaActivity" />
+        <activity android:name=".NotaDigitalActivity" />
+        <activity android:name=".WishlistActivity" />
+        <activity android:name=".EditProfileActivity" />
+        <activity android:name=".SettingsActivity" />
+        <activity android:name=".ProfileActivity" />
+
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
     </application>
 </manifest>

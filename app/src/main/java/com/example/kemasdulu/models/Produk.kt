@@ -6,5 +6,6 @@ data class Produk(
     val deskripsi: String,
     val kategori: String,
     val jenis: String,
-    val gambar: Int
+    val gambar: Int,
+    val stokAwal: Int = 5
 )

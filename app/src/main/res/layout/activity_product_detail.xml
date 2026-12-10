@@ -28,7 +28,7 @@
                     android:id="@+id/ivDetailGambar"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Product image"
+                    android:contentDescription="@string/auto_127"
                     android:scaleType="centerCrop"
                     android:src="@drawable/naturehike_cloudup2p" />
 
@@ -39,7 +39,7 @@
                     android:layout_gravity="top|start"
                     android:layout_margin="16dp"
                     android:background="@drawable/bg_circle_light"
-                    android:contentDescription="Back"
+                    android:contentDescription="@string/auto_005"
                     android:padding="9dp"
                     android:src="@drawable/ic_back" />
 
@@ -69,7 +69,7 @@
                     android:id="@+id/tvDetailNama"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Naturehike Cloud Up 2"
+                    android:text="@string/auto_128"
                     android:textColor="@color/green_dark"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -79,7 +79,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Rp 45.000 / 24 jam"
+                    android:text="@string/auto_129"
                     android:textColor="@color/green_dark"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -90,7 +90,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="Deskripsi produk akan tampil otomatis di sini"
+                    android:text="@string/auto_130"
                     android:textColor="@color/gray"
                     android:textSize="14sp" />
 
@@ -110,7 +110,7 @@
                         android:background="@drawable/bg_card"
                         android:gravity="center"
                         android:padding="10dp"
-                        android:text="2 Orang"
+                        android:text="@string/auto_131"
                         android:textColor="@color/green_dark"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -124,7 +124,7 @@
                         android:background="@drawable/bg_card"
                         android:gravity="center"
                         android:padding="10dp"
-                        android:text="Tents"
+                        android:text="@string/auto_014"
                         android:textColor="@color/green_dark"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -137,7 +137,7 @@
                         android:background="@drawable/bg_card"
                         android:gravity="center"
                         android:padding="10dp"
-                        android:text="Tahan cuaca"
+                        android:text="@string/auto_132"
                         android:textColor="@color/green_dark"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -148,7 +148,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Rental Duration"
+                    android:text="@string/auto_133"
                     android:textColor="@color/green_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -173,7 +173,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Pilih tanggal sewa"
+                            android:text="@string/auto_134"
                             android:textColor="@color/green_dark"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -182,14 +182,14 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_marginEnd="6dp"
-                            android:contentDescription="Kalender"
+                            android:contentDescription="@string/auto_135"
                             android:src="@android:drawable/ic_menu_my_calendar"
                             app:tint="@color/green_dark" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pilih"
+                            android:text="@string/auto_136"
                             android:textColor="@color/green_dark"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -206,7 +206,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Durasi: Maksimal 14 hari peminjaman"
+                            android:text="@string/auto_137"
                             android:textColor="@color/gray"
                             android:textSize="12sp" />
 
@@ -214,7 +214,7 @@
                             android:id="@+id/tvEstimasiTotal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Estimasi: Rp 0"
+                            android:text="@string/auto_138"
                             android:textColor="@color/green_dark"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -237,7 +237,10 @@
             style="@style/BtnPrimary"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Add to Cart  →"
+            android:text="@string/auto_139"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/white"
             android:textAllCaps="false" />
     </LinearLayout>
 </LinearLayout>

@@ -5,8 +5,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.CartItem
+import com.example.kemasdulu.utils.AppPreferences
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.NumberFormat
 import java.util.Locale
@@ -22,6 +24,7 @@ class CartAdapter(
         val tvNama: TextView = view.findViewById(R.id.tvCartNama)
         val tvDurasi: TextView = view.findViewById(R.id.tvCartDurasi)
         val tvWarning: TextView = view.findViewById(R.id.tvCartWarning)
+        val tvStock: TextView = view.findViewById(R.id.tvCartStock)
         val tvHarga: TextView = view.findViewById(R.id.tvCartHarga)
         val tvQty: TextView = view.findViewById(R.id.tvQty)
         val btnMinus: TextView = view.findViewById(R.id.btnMinus)
@@ -45,24 +48,47 @@ class CartAdapter(
         holder.tvHarga.text = formatRupiah(subtotal)
         holder.tvQty.text = item.qty.toString()
 
+        val context = holder.itemView.context
+        val stok = AppPreferences.getStock(context, item.nama)
+        when {
+            stok <= 0 -> {
+                holder.tvStock.text = context.getString(R.string.stok_habis)
+                holder.tvStock.visibility = View.VISIBLE
+            }
+            stok == 1 -> {
+                holder.tvStock.text = context.getString(R.string.stok_tersisa_1)
+                holder.tvStock.visibility = View.VISIBLE
+            }
+            else -> holder.tvStock.visibility = View.GONE
+        }
+
         if (item.tanggalMulaiMillis < todayUtc) {
             holder.tvDurasi.visibility = View.GONE
             holder.tvWarning.visibility = View.VISIBLE
-            holder.tvWarning.text = "Atur ulang tanggal"
+            holder.tvWarning.text = context.getString(R.string.atur_ulang)
             holder.tvWarning.setOnClickListener {
                 val pos = holder.adapterPosition
                 if (pos != RecyclerView.NO_POSITION) onAturUlangTanggal(pos)
             }
         } else {
             holder.tvDurasi.visibility = View.VISIBLE
-            holder.tvDurasi.text = "${item.durasiHari} hari (${item.tanggalSewa})"
+            holder.tvDurasi.text = context.getString(R.string.hari_paren, item.durasiHari, item.tanggalSewa)
             holder.tvWarning.visibility = View.GONE
         }
 
         holder.btnPlus.setOnClickListener {
-            item.qty++
-            notifyItemChanged(holder.adapterPosition)
-            onChanged()
+            val stokTersedia = AppPreferences.getStock(holder.itemView.context, item.nama)
+            if (item.qty >= stokTersedia) {
+                Toast.makeText(
+                    holder.itemView.context,
+                    holder.itemView.context.getString(R.string.t_stok_kurang, stokTersedia),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                item.qty++
+                notifyItemChanged(holder.adapterPosition)
+                onChanged()
+            }
         }
 
         holder.btnMinus.setOnClickListener {

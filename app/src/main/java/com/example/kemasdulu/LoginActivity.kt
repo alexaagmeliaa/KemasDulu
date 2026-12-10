@@ -13,8 +13,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.PasswordUtils
 
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
 
     private var isRegister = false
     private var passwordTerlihat = false
@@ -63,15 +65,15 @@ class LoginActivity : AppCompatActivity() {
             etPassword.error = null
 
             if (isRegister) {
-                tvTitle.text = "Create Account"
-                tvSubtitle.text = "Daftar sekarang dan mulai petualanganmu."
-                btnLogin.text = "Daftar"
-                tvSwitch.text = "Sudah punya akun? Login"
+                tvTitle.text = getString(R.string.login_title_daftar)
+                tvSubtitle.text = getString(R.string.login_subtitle_daftar)
+                btnLogin.text = getString(R.string.login_btn_daftar)
+                tvSwitch.text = getString(R.string.login_switch_ke_login)
             } else {
-                tvTitle.text = "Welcome Back!"
-                tvSubtitle.text = "Silakan login untuk melanjutkan petualanganmu."
-                btnLogin.text = "Login"
-                tvSwitch.text = "Belum punya akun? Daftar"
+                tvTitle.text = getString(R.string.login_title_masuk)
+                tvSubtitle.text = getString(R.string.login_subtitle_masuk)
+                btnLogin.text = getString(R.string.login_btn_masuk)
+                tvSwitch.text = getString(R.string.login_switch_ke_daftar)
             }
         }
 
@@ -93,25 +95,25 @@ class LoginActivity : AppCompatActivity() {
 
                 if (name.isEmpty()) {
                     etName.error = "Nama Pengguna wajib diisi"
-                    errorList.add("• Nama Pengguna belum diisi")
+                    errorList.add(getString(R.string.d_err_nama))
                 }
                 if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                     etEmail.error = "Email tidak valid"
-                    errorList.add("• Email belum diisi atau format salah")
+                    errorList.add(getString(R.string.d_err_email))
                 }
                 if (phone.isEmpty() || phone.length < 9) {
                     etPhone.error = "Nomor telepon minimal 9 digit"
-                    errorList.add("• Nomor Telepon belum diisi (min. 9 digit)")
+                    errorList.add(getString(R.string.d_err_telepon))
                 }
                 if (password.length < 6) {
                     etPassword.error = "Password minimal 6 karakter"
-                    errorList.add("• Password minimal 6 karakter")
+                    errorList.add(getString(R.string.d_err_password))
                 }
 
                 if (errorList.isNotEmpty()) {
                     AlertDialog.Builder(this)
-                        .setTitle("Persyaratan Belum Lengkap")
-                        .setMessage("Harap isi semua persyaratan berikut:\n\n" + errorList.joinToString("\n"))
+                        .setTitle(getString(R.string.d_persyaratan_title))
+                        .setMessage(getString(R.string.d_persyaratan_msg, errorList.joinToString("\n")))
                         .setPositiveButton("OK", null)
                         .show()
                     return@setOnClickListener
@@ -122,7 +124,8 @@ class LoginActivity : AppCompatActivity() {
                     .putBoolean("has_account", true)
                     .putString("user_name", name)
                     .putString("user_email", email)
-                    .putString("user_password", password)
+                    .putString("user_phone", phone)
+                    .putString("user_password", PasswordUtils.encode(password))
                     .apply()
 
                 isRegister = false
@@ -133,8 +136,8 @@ class LoginActivity : AppCompatActivity() {
             } else {
                 if (email.isEmpty() || password.isEmpty()) {
                     AlertDialog.Builder(this)
-                        .setTitle("Login Gagal")
-                        .setMessage("Email Address dan Password wajib diisi.")
+                        .setTitle(getString(R.string.d_login_gagal))
+                        .setMessage(getString(R.string.d_login_kosong))
                         .setPositiveButton("OK", null)
                         .show()
                     return@setOnClickListener
@@ -143,30 +146,30 @@ class LoginActivity : AppCompatActivity() {
                 // Cek apakah sudah pernah Register di perangkat ini
                 if (!prefs.getBoolean("has_account", false)) {
                     AlertDialog.Builder(this)
-                        .setTitle("Akun Belum Terdaftar")
-                        .setMessage("Akun Anda belum terdaftar. Silakan lakukan registrasi terlebih dahulu.")
-                        .setPositiveButton("Daftar Sekarang") { _, _ ->
+                        .setTitle(getString(R.string.d_akun_belum))
+                        .setMessage(getString(R.string.d_akun_belum_msg))
+                        .setPositiveButton(getString(R.string.d_daftar_sekarang)) { _, _ ->
                             isRegister = true
                             updateScreen()
                         }
-                        .setNegativeButton("Batal", null)
+                        .setNegativeButton(getString(R.string.d_batal), null)
                         .show()
                     return@setOnClickListener
                 }
 
                 // Cocokkan email & password dengan data Register
                 val savedEmail = prefs.getString("user_email", "")
-                val savedPass = prefs.getString("user_password", "")
-                if (!email.equals(savedEmail, ignoreCase = true) || password != savedPass) {
+                if (!email.equals(savedEmail, ignoreCase = true) || !PasswordUtils.verify(this, password)) {
                     AlertDialog.Builder(this)
-                        .setTitle("Login Gagal")
-                        .setMessage("Email atau password salah, atau akun belum terdaftar.")
-                        .setPositiveButton("Coba Lagi", null)
+                        .setTitle(getString(R.string.d_login_gagal))
+                        .setMessage(getString(R.string.d_login_salah))
+                        .setPositiveButton(getString(R.string.d_coba_lagi), null)
                         .show()
                     return@setOnClickListener
                 }
 
-                Toast.makeText(this, "Login berhasil!", Toast.LENGTH_SHORT).show()
+                AppPreferences.setLoggedIn(this, true)
+                Toast.makeText(this, getString(R.string.t_login_berhasil), Toast.LENGTH_SHORT).show()
                 startActivity(Intent(this, HomeActivity::class.java))
                 finish()
             }

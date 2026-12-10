@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.kemasdulu.models.CartStorage
 
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,9 +65,23 @@ class HomeActivity : AppCompatActivity() {
             }
         }
 
-        // 4. Klik My Cart di bottom nav -> buka CartActivity
+        // 4. Bottom Navigation bar setup
+        findViewById<View>(R.id.navHome).setOnClickListener {
+            // Already home
+        }
         findViewById<View>(R.id.navCart).setOnClickListener {
             startActivity(Intent(this, CartActivity::class.java))
+        }
+        findViewById<View>(R.id.navOrders).setOnClickListener {
+            startActivity(Intent(this, OrdersActivity::class.java))
+        }
+        findViewById<View>(R.id.navProfile).setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
+
+        // Ikon hati di pojok kanan atas -> halaman Wishlist
+        findViewById<View>(R.id.btnWishlist).setOnClickListener {
+            startActivity(Intent(this, WishlistActivity::class.java))
         }
     }
 

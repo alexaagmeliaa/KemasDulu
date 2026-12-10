@@ -17,7 +17,7 @@
             android:id="@+id/btnBackCart"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="Back"
+            android:contentDescription="@string/auto_005"
             android:src="@drawable/ic_back" />
 
         <TextView
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:text="My Cart"
+            android:text="@string/auto_006"
             android:textColor="@color/green_dark"
             android:textSize="19sp"
             android:textStyle="bold" />
@@ -38,7 +38,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
-        android:text="Keranjang Anda masih kosong.\nPilih perlengkapan outdoor terlebih dahulu!"
+        android:text="@string/auto_007"
         android:textColor="@color/gray"
         android:textSize="14sp"
         android:visibility="gone" />
@@ -73,7 +73,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Total"
+                android:text="@string/auto_008"
                 android:textColor="@color/gray"
                 android:textSize="15sp" />
 
@@ -81,7 +81,7 @@
                 android:id="@+id/tvTotalCart"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rp 0"
+                android:text="@string/auto_009"
                 android:textColor="@color/green_dark"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -93,7 +93,10 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            android:text="Checkout  →"
+            android:text="@string/auto_010"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/white"
             android:textAllCaps="false" />
     </LinearLayout>
 </LinearLayout>

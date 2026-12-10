@@ -21,7 +21,7 @@
             android:layout_height="64dp"
             android:background="@drawable/bg_card"
             android:clipToOutline="true"
-            android:contentDescription="Product image"
+            android:contentDescription="@string/auto_127"
             android:scaleType="centerCrop"
             android:src="@drawable/naturehike_cloudup2p" />
 
@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Naturehike Cloud Up 2"
+                android:text="@string/auto_128"
                 android:textColor="@color/green_dark"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -48,7 +48,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="1 hari (12 Mar 2026)"
+                android:text="@string/auto_180"
                 android:textColor="@color/gray"
                 android:textSize="12sp" />
 
@@ -57,8 +57,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Atur ulang tanggal"
+                android:text="@string/auto_181"
                 android:textColor="#D32F2F"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvCartStock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textColor="@color/red_error"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -68,7 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Rp 45.000"
+                android:text="@string/auto_099"
                 android:textColor="@color/green_dark"
                 android:textSize="13sp"
                 android:textStyle="bold" />

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="t_stok_kurang">Stok tidak mencukupi (tersisa %1$d)</string>
+    <string name="t_stok_tidak_cukup_nama">Stok %1$s tidak mencukupi!</string>
+    <string name="t_denda_dibayar">Denda berhasil dibayar. Pesanan selesai!</string>
+    <string name="t_keranjang_kosong">Keranjang masih kosong!</string>
+    <string name="t_tanggal_lewat">Ada tanggal sewa yang sudah lewat, harap atur ulang tanggal!</string>
+    <string name="t_tidak_ada_app_lokasi">Tidak ada aplikasi yang bisa membuka lokasi ini</string>
+    <string name="t_file_tidak_terbaca">File tidak dapat dibaca. Pilih foto lain.</string>
+    <string name="t_foto_dihapus">Foto identitas dihapus</string>
+    <string name="t_preview_tidak_tersedia">Preview tidak tersedia untuk file ini</string>
+    <string name="t_rekening_disalin">Nomor rekening disalin</string>
+    <string name="t_total_tidak_valid">Total pembayaran tidak valid!</string>
+    <string name="t_foto_disesuaikan">Foto profil disesuaikan.</string>
+    <string name="t_crop_gagal">Crop gagal: %1$s</string>
+    <string name="t_field_wajib">Semua field wajib diisi!</string>
+    <string name="t_profil_diperbarui">Profil berhasil diperbarui!</string>
+    <string name="t_crop_tidak_tersedia">Fitur crop tidak tersedia di perangkat ini.</string>
+    <string name="t_login_berhasil">Login berhasil!</string>
+    <string name="t_pending_verifikasi">Pembayaran belum diverifikasi. Status: Belum Dibayar (Pending).</string>
+    <string name="t_order_tidak_ada">Order tidak ditemukan</string>
+    <string name="t_lunas_demo">Pembayaran ditandai lunas (mode demo).</string>
+    <string name="t_pilih_tanggal">Pilih tanggal sewa dulu di kalender</string>
+    <string name="t_ditambahkan">%1$s ditambahkan ke keranjang!</string>
+    <string name="t_alamat_toko">Alamat Toko: %1$s</string>
+    <string name="t_metode_aktif">Metode Pembayaran Aktif: GoPay, OVO, DANA, Transfer</string>
+    <string name="t_support">Hubungi Support KemasDulu di support@kemasdulu.com</string>
+    <string name="t_about">KemasDulu v1.0 - Sewa. Jelajah. Cerita.</string>
+    <string name="t_logout">Berhasil Keluar (Log Out)</string>
+    <string name="t_notif_diperbarui">Pengaturan notifikasi diperbarui</string>
+    <string name="t_demo_reset">Data demo di-reset! Semua stok kembali ke 5.</string>
+    <string name="t_password_diubah">Password berhasil diubah.</string>
+    <string name="t_siap_diambil">Pesanan siap diambil/dikirim!</string>
+    <string name="t_sedang_berlangsung">Pesanan sedang berlangsung (disewa)</string>
+    <string name="t_tidak_bisa_batal">Pesanan tidak dapat dibatalkan pada status ini</string>
+    <string name="t_dibatalkan">Pesanan dibatalkan. Stok dikembalikan.</string>
+    <string name="t_pesanan_selesai">Pesanan selesai. Stok barang dikembalikan.</string>
+    <string name="t_maks_hari">Maksimal peminjaman %1$d hari</string>
+
+    <!-- Pesan validasi Checkout -->
+    <string name="v_alamat_kosong">Masukkan alamat pengiriman terlebih dahulu!</string>
+    <string name="v_identitas_kosong">Unggah foto identitas jaminan terlebih dahulu!</string>
+    <string name="v_identitas_rusak">File identitas tidak dapat dibaca. Unggah ulang foto identitas.</string>
+    <string name="v_metode_kosong">Pilih metode pembayaran!</string>
+    <string name="v_sk_belum">Baca dan setujui Syarat &amp; Ketentuan terlebih dahulu!</string>
+</resources>

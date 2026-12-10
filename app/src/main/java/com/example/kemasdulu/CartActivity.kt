@@ -1,5 +1,6 @@
 package com.example.kemasdulu
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -10,8 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.CartStorage
-import com.google.android.material.datepicker.CalendarConstraints
-import com.google.android.material.datepicker.DateValidatorPointForward
+import com.example.kemasdulu.utils.RentalDatePicker
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -19,7 +19,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-class CartActivity : AppCompatActivity() {
+class CartActivity : BaseActivity() {
 
     private lateinit var cartAdapter: CartAdapter
 
@@ -59,37 +59,24 @@ class CartActivity : AppCompatActivity() {
             val todayUtc = MaterialDatePicker.todayInUtcMilliseconds()
             when {
                 CartStorage.items.isEmpty() ->
-                    Toast.makeText(this, "Keranjang masih kosong!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.t_keranjang_kosong), Toast.LENGTH_SHORT).show()
                 CartStorage.items.any { it.tanggalMulaiMillis < todayUtc } ->
-                    Toast.makeText(this, "Ada tanggal sewa yang sudah lewat, harap atur ulang tanggal!", Toast.LENGTH_LONG).show()
-                else ->
-                    Toast.makeText(this, "Menuju proses Checkout!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.t_tanggal_lewat), Toast.LENGTH_LONG).show()
+                else -> {
+                    startActivity(Intent(this, CheckoutActivity::class.java))
+                }
             }
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Segarkan label stok saat kembali ke keranjang
+        cartAdapter.notifyDataSetChanged()
+    }
+
     private fun bukaKalenderUlang(position: Int, onDone: () -> Unit) {
-        if (supportFragmentManager.findFragmentByTag("RESET_DATE") != null) return
-
-        val picker = MaterialDatePicker.Builder.dateRangePicker()
-            .setTitleText("Maksimal 14 hari peminjaman")
-            .setCalendarConstraints(
-                CalendarConstraints.Builder()
-                    .setValidator(DateValidatorPointForward.now())
-                    .build()
-            )
-            .build()
-
-        picker.addOnPositiveButtonClickListener { selection ->
-            val startUtc = selection.first
-            val endUtc = selection.second
-            val durasi = ((endUtc - startUtc) / 86400000L).toInt() + 1
-
-            if (durasi > 14) {
-                Toast.makeText(this, "Maksimal peminjaman 14 hari", Toast.LENGTH_LONG).show()
-                return@addOnPositiveButtonClickListener
-            }
-
+        RentalDatePicker.tampilkan(this, "RESET_DATE") { startUtc, endUtc, durasi ->
             val item = CartStorage.items[position]
             item.tanggalMulaiMillis = startUtc
             item.durasiHari = durasi
@@ -97,8 +84,6 @@ class CartActivity : AppCompatActivity() {
             cartAdapter.notifyItemChanged(position)
             onDone()
         }
-
-        picker.show(supportFragmentManager, "RESET_DATE")
     }
 
     private fun formatRupiah(angka: Int): String {

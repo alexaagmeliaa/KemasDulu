@@ -16,16 +16,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.kemasdulu.models.CartItem
 import com.example.kemasdulu.models.CartStorage
-import com.google.android.material.datepicker.CalendarConstraints
-import com.google.android.material.datepicker.DateValidatorPointForward
-import com.google.android.material.datepicker.MaterialDatePicker
+import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.RentalDatePicker
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-class ProductDetailActivity : AppCompatActivity() {
+class ProductDetailActivity : BaseActivity() {
 
     private var dateText: String? = null
     private var tanggalMulaiMillis: Long = 0L
@@ -50,6 +49,28 @@ class ProductDetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDetailDeskripsi).text = deskripsi
         findViewById<TextView>(R.id.tvSpec1).text = jenis
         findViewById<TextView>(R.id.tvSpec2).text = kategori
+
+        // Info stok: label merah saat tersisa 1 / habis, tombol nonaktif saat habis
+        val tvSpec3 = findViewById<TextView>(R.id.tvSpec3)
+        val btnAddCart = findViewById<Button>(R.id.btnAddCart)
+        val stok = AppPreferences.getStock(this, nama)
+        when {
+            stok <= 0 -> {
+                tvSpec3.text = "Out of Stock"
+                tvSpec3.setTextColor(getColor(R.color.red_error))
+                btnAddCart.isEnabled = false
+                btnAddCart.alpha = 0.5f
+                btnAddCart.text = "Out of Stock"
+            }
+            stok == 1 -> {
+                tvSpec3.text = "Tersisa 1 lagi"
+                tvSpec3.setTextColor(getColor(R.color.red_error))
+            }
+            else -> {
+                tvSpec3.text = "Stok: $stok"
+                tvSpec3.setTextColor(getColor(R.color.green_dark))
+            }
+        }
 
         ivDetailGambar.setOnClickListener {
             val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
@@ -95,12 +116,17 @@ class ProductDetailActivity : AppCompatActivity() {
         findViewById<ImageView>(R.id.btnBackDetail).setOnClickListener { finish() }
 
         val tvHeart = findViewById<TextView>(R.id.tvHeart)
-        tvHeart.setOnClickListener {
-            disukai = !disukai
+        disukai = AppPreferences.isWishlisted(this, nama)
+        fun renderHeart() {
             tvHeart.text = if (disukai) "♥" else "♡"
             tvHeart.setTextColor(
                 if (disukai) Color.RED else ContextCompat.getColor(this, R.color.green_dark)
             )
+        }
+        renderHeart()
+        tvHeart.setOnClickListener {
+            disukai = AppPreferences.toggleWishlist(this, nama)
+            renderHeart()
         }
 
         val tvDate = findViewById<TextView>(R.id.tvDate)
@@ -108,66 +134,45 @@ class ProductDetailActivity : AppCompatActivity() {
         val tvEstimasi = findViewById<TextView>(R.id.tvEstimasiTotal)
 
         findViewById<View>(R.id.boxDate).setOnClickListener {
-            if (supportFragmentManager.findFragmentByTag("DATE_PICKER") != null) return@setOnClickListener
-
-            val picker = MaterialDatePicker.Builder.dateRangePicker()
-                .setTitleText("Maksimal 14 hari peminjaman")
-                .setCalendarConstraints(
-                    CalendarConstraints.Builder()
-                        .setValidator(DateValidatorPointForward.now())
-                        .build()
-                )
-                .build()
-
-            picker.addOnPositiveButtonClickListener { selection ->
-                val startUtc = selection.first
-                val endUtc = selection.second
-                val hitungDurasi = ((endUtc - startUtc) / 86400000L).toInt() + 1
-
-                if (hitungDurasi > 14) {
-                    Toast.makeText(
-                        this,
-                        "Maksimal peminjaman 14 hari",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    return@addOnPositiveButtonClickListener
-                }
-
+            RentalDatePicker.tampilkan(this, "DATE_PICKER") { startUtc, endUtc, durasi ->
                 tanggalMulaiMillis = startUtc
-                durasiHari = hitungDurasi
+                durasiHari = durasi
                 dateText = formatRentangTanggal(startUtc, endUtc)
 
                 tvDate.text = dateText
-                tvDays.text = "Durasi: $durasiHari hari"
-                tvEstimasi.text = "Total Estimasi: ${formatRupiah(harga * durasiHari)}"
+                tvDays.text = getString(R.string.durasi_hari, durasiHari)
+                tvEstimasi.text = getString(R.string.total_estimasi, formatRupiah(harga * durasiHari))
             }
-
-            picker.show(supportFragmentManager, "DATE_PICKER")
         }
 
         findViewById<Button>(R.id.btnAddCart).setOnClickListener {
             if (dateText == null) {
-                Toast.makeText(this, "Pilih tanggal sewa dulu di kalender", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.t_pilih_tanggal), Toast.LENGTH_SHORT).show()
             } else {
+                val stok = AppPreferences.getStock(this, nama)
                 val existing = CartStorage.items.find {
                     it.nama == nama && it.tanggalSewa == dateText
                 }
-                if (existing != null) {
-                    existing.qty += 1
+                if ((existing?.qty ?: 0) + 1 > stok) {
+                    Toast.makeText(this, getString(R.string.t_stok_kurang, stok), Toast.LENGTH_SHORT).show()
                 } else {
-                    CartStorage.items.add(
-                        CartItem(
-                            nama = nama,
-                            hargaPerHari = harga,
-                            gambar = gambar,
-                            tanggalSewa = dateText!!,
-                            durasiHari = durasiHari,
-                            tanggalMulaiMillis = tanggalMulaiMillis
+                    if (existing != null) {
+                        existing.qty += 1
+                    } else {
+                        CartStorage.items.add(
+                            CartItem(
+                                nama = nama,
+                                hargaPerHari = harga,
+                                gambar = gambar,
+                                tanggalSewa = dateText!!,
+                                durasiHari = durasiHari,
+                                tanggalMulaiMillis = tanggalMulaiMillis
+                            )
                         )
-                    )
+                    }
+                    Toast.makeText(this, getString(R.string.t_ditambahkan, nama), Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, CartActivity::class.java))
                 }
-                Toast.makeText(this, "$nama ditambahkan ke keranjang!", Toast.LENGTH_SHORT).show()
-                startActivity(Intent(this, CartActivity::class.java))
             }
         }
     }

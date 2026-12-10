@@ -27,14 +27,15 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hi, Explorer! 🌿"
+                        android:text="@string/auto_063"
                         android:textColor="@color/green_dark"
                         android:textSize="25sp"
                         android:textStyle="bold" />
@@ -42,11 +43,20 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Where do you want to go today?"
+                        android:text="@string/auto_064"
                         android:textColor="@color/gray"
                         android:textSize="15sp" />
 
                 </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btnWishlist"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_circle_light"
+                    android:contentDescription="Wishlist"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_favorite" />
 
             </LinearLayout>
 
@@ -59,7 +69,7 @@
                 android:background="@drawable/bg_card"
                 android:drawableStart="@drawable/ic_compass"
                 android:drawablePadding="10dp"
-                android:hint="Search your gear..."
+                android:hint="@string/auto_065"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:paddingStart="12dp"
@@ -87,28 +97,28 @@
                         android:layout_height="match_parent"
                         android:src="@drawable/home_banner"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Adventure Banner 1" />
+                        android:contentDescription="@string/auto_066" />
 
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:src="@drawable/slider1_home"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Adventure Banner 2" />
+                        android:contentDescription="@string/auto_067" />
 
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:src="@drawable/slider2_home"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Adventure Banner 3" />
+                        android:contentDescription="@string/auto_068" />
 
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:src="@drawable/slider3_home"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Adventure Banner 4" />
+                        android:contentDescription="@string/auto_069" />
 
                 </ViewFlipper>
 
@@ -127,7 +137,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Rent Your&#10;Adventure Gear"
+                        android:text="@string/auto_070"
                         android:textColor="@android:color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -136,7 +146,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Explore more with KemasDulu!"
+                        android:text="@string/auto_071"
                         android:textColor="@android:color/white"
                         android:textSize="15sp" />
 
@@ -147,7 +157,10 @@
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_circle_green"
                         android:gravity="center"
-                        android:text="Rent Now →"
+                        android:text="@string/auto_072"
+                        android:drawableEnd="@drawable/ic_arrow_right"
+                        android:drawablePadding="4dp"
+                        android:drawableTint="@android:color/white"
                         android:textColor="@android:color/white"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -168,7 +181,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Popular Categories"
+                    android:text="@string/auto_073"
                     android:textColor="@color/green_dark"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -177,7 +190,10 @@
                     android:id="@+id/tvSeeAll"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="See all →"
+                    android:text="@string/auto_074"
+                    android:drawableEnd="@drawable/ic_arrow_right"
+                    android:drawablePadding="4dp"
+                    android:drawableTint="@color/green_dark"
                     android:textColor="@color/green_dark"
                     android:textSize="15sp" />
 
@@ -214,7 +230,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Tent"
+                        android:text="@string/auto_013"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -243,7 +259,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Backpack"
+                        android:text="@string/auto_015"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -272,7 +288,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Sleeping Gear"
+                        android:text="@string/auto_017"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -301,7 +317,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Cooking Gear"
+                        android:text="@string/auto_018"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -330,7 +346,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Hiking Gear"
+                        android:text="@string/auto_019"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -359,7 +375,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="7dp"
-                        android:text="Accessories"
+                        android:text="@string/auto_020"
                         android:textColor="@color/green_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -389,9 +405,11 @@
 
         <!-- HOME -->
         <LinearLayout
+            android:id="@+id/navHome"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -399,15 +417,16 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_home"
-                android:contentDescription="Home" />
+                android:contentDescription="@string/auto_021" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Home"
+                android:text="@string/auto_021"
                 android:textColor="@color/green_dark"
-                android:textSize="10sp" />
+                android:textSize="10sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
@@ -417,6 +436,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -429,7 +449,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="bottom|start"
                     android:src="@drawable/ic_cart"
-                    android:contentDescription="My Cart" />
+                    android:contentDescription="@string/auto_006" />
 
                 <TextView
                     android:id="@+id/tvCartBadge"
@@ -454,7 +474,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="My Cart"
+                android:text="@string/auto_006"
                 android:textColor="@color/gray"
                 android:textSize="10sp" />
 
@@ -462,9 +482,11 @@
 
         <!-- ORDERS -->
         <LinearLayout
+            android:id="@+id/navOrders"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -472,13 +494,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_orders"
-                android:contentDescription="Orders" />
+                android:contentDescription="@string/auto_022" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Orders"
+                android:text="@string/auto_022"
                 android:textColor="@color/gray"
                 android:textSize="10sp" />
 
@@ -486,9 +508,11 @@
 
         <!-- PROFILE -->
         <LinearLayout
+            android:id="@+id/navProfile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -496,13 +520,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_profile"
-                android:contentDescription="Profile" />
+                android:contentDescription="@string/auto_023" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Profile"
+                android:text="@string/auto_023"
                 android:textColor="@color/gray"
                 android:textSize="10sp" />
 

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Order status -->
+    <string name="status_preparing">Preparing</string>
+    <string name="status_ready">Ready for Pickup</string>
+    <string name="status_ongoing">Ongoing</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_unknown">-</string>
+
+    <!-- Payment status -->
+    <string name="payment_pending">Unpaid (Pending)</string>
+    <string name="payment_paid">Paid</string>
+    <string name="payment_cancelled">Cancelled</string>
+
+    <!-- Common labels -->
+    <string name="label_pembayaran">Payment: %1$s</string>
+    <string name="label_total">Total: %1$s</string>
+    <string name="btn_track_order">Track Order</string>
+    <string name="btn_lihat_detail">View Details</string>
+    <string name="satuan_item">%1$d item(s)</string>
+    <string name="item_lain">%1$d more items</string>
+
+    <!-- Track Order -->
+    <string name="track_metode">Method: %1$s</string>
+    <string name="track_detail_title">Order Details</string>
+    <string name="track_periode">Rental period: %1$s (%2$d days)</string>
+    <string name="track_metode_bayar">Payment method: %1$s</string>
+    <string name="track_total_sewa">Total Rent</string>
+    <string name="step_preparing">Preparing (admin is preparing the gear)</string>
+    <string name="step_ready">Ready for Pickup / Delivery (auto admin demo)</string>
+    <string name="step_ongoing">Ongoing (gear rented)</string>
+    <string name="step_completed">Completed (order finished &amp; stock returned)</string>
+    <string name="btn_ambil_pesanan">Pick Up / Accept Order</string>
+    <string name="btn_selesai_pesanan">Finish Order (Return Gear)</string>
+    <string name="btn_simulasi_denda">Simulate Fine (Demo)</string>
+
+    <!-- Order Success / Receipt / Payment -->
+    <string name="success_total">Total Payment: %1$s</string>
+    <string name="success_status">Payment Status: %1$s</string>
+    <string name="nota_tanggal">Date: %1$s</string>
+    <string name="nota_pengambilan">Pickup: %1$s</string>
+
+    <!-- Login / Register -->
+    <string name="login_title_daftar">Create Account</string>
+    <string name="login_subtitle_daftar">Register now and start your adventure.</string>
+    <string name="login_btn_daftar">Register</string>
+    <string name="login_switch_ke_login">Already have an account? Login</string>
+    <string name="login_title_masuk">Welcome Back!</string>
+    <string name="login_subtitle_masuk">Please log in to continue your adventure.</string>
+    <string name="login_btn_masuk">Login</string>
+    <string name="login_switch_ke_daftar">Don\'t have an account? Register</string>
+
+    <!-- Dialogs & dynamic labels -->
+    <string name="d_batal_title">Cancel Order?</string>
+    <string name="d_batal_msg">Order %1$s will be cancelled and the stock returned.</string>
+    <string name="d_ya_batalkan">Yes, Cancel</string>
+    <string name="d_tidak">No</string>
+    <string name="d_batal">Cancel</string>
+    <string name="d_demo_title">Demo Mode</string>
+    <string name="d_lunas_msg">Mark order %1$s payment as PAID without payment gateway verification?\n\nThis is for demo purposes only, not a real payment.</string>
+    <string name="d_ya_lunas">Yes, Mark as Paid</string>
+    <string name="d_bayar_title">Payment - %1$s</string>
+    <string name="d_tutup">Close</string>
+    <string name="d_buka_app">Open App</string>
+    <string name="d_buka_app_nama">Open %1$s App</string>
+    <string name="d_setuju">Agree</string>
+    <string name="d_sk_title">Terms &amp; Conditions</string>
+    <string name="d_status_bayar">Payment status: %1$s</string>
+    <string name="d_info_qris">Scan the QRIS above with your payment app. Payment status stays Unpaid until verified by the system.</string>
+    <string name="d_info_transfer">Bank: %1$s\nAccount No.: %2$s\nAccount Name: %3$s</string>
+    <string name="d_info_transfer_kosong">Payment account configuration is not available yet. Contact KemasDulu admin for official account information.</string>
+    <string name="d_info_wallet_ada">Open the %1$s app manually to complete the payment. Payment stays Unpaid until marked as paid or verified.</string>
+    <string name="d_info_wallet_tidak">The %1$s app is not installed on this device. Payment stays Unpaid.</string>
+    <string name="d_batal_bayar_title">Cancel Payment?</string>
+    <string name="d_batal_bayar_msg">Order %1$s is kept with payment status Unpaid. You can pay later from My Orders.</string>
+    <string name="d_tandai_title">Mark as Paid?</string>
+    <string name="d_tandai_msg">Demo mode: order %1$s payment will be marked as PAID without payment gateway verification.\n\nThis is not a real payment.</string>
+    <string name="nama_file">File name: %1$s</string>
+    <string name="durasi_hari">Duration: %1$d days</string>
+    <string name="total_estimasi">Estimated Total: %1$s</string>
+    <string name="hari_paren">%1$d days (%2$s)</string>
+
+    <!-- Login -->
+    <string name="d_persyaratan_title">Requirements Incomplete</string>
+    <string name="d_persyaratan_msg">Please complete the following requirements:\n\n%1$s</string>
+    <string name="d_err_nama">• Username is empty</string>
+    <string name="d_err_email">• Email is empty or invalid</string>
+    <string name="d_err_telepon">• Phone number is empty (min. 9 digits)</string>
+    <string name="d_err_password">• Password must be at least 6 characters</string>
+    <string name="d_login_gagal">Login Failed</string>
+    <string name="d_login_kosong">Email Address and Password are required.</string>
+    <string name="d_akun_belum">Account Not Registered</string>
+    <string name="d_akun_belum_msg">Your account is not registered yet. Please register first.</string>
+    <string name="d_daftar_sekarang">Register Now</string>
+    <string name="d_coba_lagi">Try Again</string>
+    <string name="d_login_salah">Wrong email or password, or the account is not registered.</string>
+
+    <!-- Orders list -->
+    <string name="empty_ongoing">No ongoing orders.</string>
+    <string name="empty_completed">No completed orders yet.</string>
+    <string name="empty_all">No orders yet.</string>
+    <string name="wishlist_title">My Wishlist</string>
+    <string name="stok_tersisa_1">Only 1 left</string>
+    <string name="stok_habis">Out of Stock</string>
+    <string name="per_hari">%1$s/day</string>
+    <string name="atur_ulang">Reschedule dates</string>
+</resources>
