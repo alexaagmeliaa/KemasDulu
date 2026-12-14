@@ -2,208 +2,296 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_card"
+    android:background="@color/green_dark"
     android:fitsSystemWindows="true"
-    android:padding="16dp"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="20dp"
     android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_card"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/auto_087"
-            android:textColor="@color/green_dark"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:text="@string/auto_088"
-            android:textColor="@color/gray"
-            android:textSize="12sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/stroke" />
-
-        <TextView
-            android:id="@+id/tvNotaId"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/auto_089"
-            android:textColor="@color/green_dark"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvNotaDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/auto_090"
-            android:textColor="@color/gray"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tvNotaFulfillment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/auto_091"
-            android:textColor="@color/gray"
-            android:textSize="12sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/stroke" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/auto_092"
-            android:textColor="@color/green_dark"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvNotaItems"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:lineSpacingExtra="4dp"
-            android:text="@string/auto_093"
-            android:textColor="@color/green_dark"
-            android:textSize="13sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/stroke" />
-
+        <!-- KERTAS STRUK -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:background="@color/cream_card"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="22dp"
+            android:paddingVertical="26dp">
 
+            <!-- BRAND HEADER -->
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/auto_094"
-                android:textColor="@color/gray"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvNotaPayment"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_045"
+                android:gravity="center"
+                android:letterSpacing="0.06"
+                android:text="KemasDulu"
                 android:textColor="@color/green_dark"
-                android:textSize="13sp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rowNotaFine"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/tvNotaStoreAddress"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/auto_095"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="Jl. Pahlawan Outdoor No. 12, Bandung"
                 android:textColor="@color/gray"
-                android:textSize="13sp" />
+                android:textSize="11sp" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_dashed_line"
+                android:layerType="software" />
+
+            <!-- ORDER META -->
             <TextView
-                android:id="@+id/tvNotaFine"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvNotaId"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/auto_009"
-                android:textColor="@color/orange"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/auto_096"
-                android:textColor="@color/gray"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvNotaPaymentStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_097"
-                android:textColor="@color/orange"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/auto_098"
+                android:layout_marginTop="12dp"
+                android:fontFamily="monospace"
+                android:text="ORDER #KD-0001"
                 android:textColor="@color/green_dark"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvNotaTotal"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvNotaDate"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/auto_099"
-                android:textColor="@color/green_light"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="11/12/2026  07:30 AM"
+                android:textColor="@color/green_dark"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvNotaFulfillment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="Pickup at Store"
+                android:textColor="@color/gray"
+                android:textSize="11sp" />
+
+            <!-- DAFTAR ITEM (DIISI DINAMIS RATA KIRI-KANAN) -->
+            <LinearLayout
+                android:id="@+id/containerNotaItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="vertical" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_dashed_line"
+                android:layerType="software" />
+
+            <!-- SUBTOTAL -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="SUBTOTAL"
+                    android:textColor="@color/green_dark"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvNotaSubtotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Rp 0"
+                    android:textColor="@color/green_dark"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ONGKIR / BIAYA ANTAR -->
+            <LinearLayout
+                android:id="@+id/rowNotaShipping"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="ONGKIR"
+                    android:textColor="@color/green_dark"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvNotaShipping"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Rp 0"
+                    android:textColor="@color/green_dark"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- DENDA -->
+            <LinearLayout
+                android:id="@+id/rowNotaFine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="DENDA"
+                    android:textColor="@color/orange"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvNotaFine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Rp 0"
+                    android:textColor="@color/orange"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- TOTAL -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="TOTAL"
+                    android:textColor="@color/green_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvNotaTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Rp 0"
+                    android:textColor="@color/green_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- METODE & STATUS PEMBAYARAN -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNotaPayment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="QRIS"
+                    android:textColor="@color/gray"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvNotaPaymentStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Lunas"
+                    android:textColor="@color/green"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- UCAPAN TERIMA KASIH -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:letterSpacing="0.06"
+                android:lineSpacingExtra="2dp"
+                android:text="TERIMA KASIH SUDAH\nMENYEWA!"
+                android:textColor="@color/green_dark"
+                android:textSize="15sp" />
+
+            <!-- BARCODE -->
+            <ImageView
+                android:id="@+id/ivNotaBarcode"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="Barcode"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_barcode_receipt" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="SEWA. JELAJAH. CERITA."
+                android:textColor="@color/green_dark"
+                android:textSize="11sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="Siap menemani petualanganmu.\n@kemasdulu.id\nwww.kemasdulu.id"
+                android:textColor="@color/gray"
+                android:textSize="10sp" />
         </LinearLayout>
 
+        <!-- TOMBOL KEMBALI DI BAWAH STRUK -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnCloseNota"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_gradient_green"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_chip_off"
             android:text="@string/auto_100"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@color/green_dark"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>

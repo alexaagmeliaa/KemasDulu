@@ -1,32 +1,49 @@
 package com.example.kemasdulu
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.location.Location
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.DriverMapView
 import com.example.kemasdulu.utils.OrderLabels
 import com.example.kemasdulu.utils.PaymentConfig
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.io.Serializable
 import java.text.NumberFormat
+import java.util.Calendar
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 class TrackOrderActivity : BaseActivity() {
 
     private lateinit var order: OrderModel
     private val handler = Handler(Looper.getMainLooper())
     private var statusRunnable: Runnable? = null
+    private var etaRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +60,16 @@ class TrackOrderActivity : BaseActivity() {
         updateUI()
         jadwalkanSiapDiambil()
         setupButtons()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::order.isInitialized) {
+            AppPreferences.getOrders(this).find { it.orderId == order.orderId }?.let {
+                order = it
+                updateUI()
+            }
+        }
     }
 
     private fun muatOrder(): OrderModel? {
@@ -80,19 +107,10 @@ class TrackOrderActivity : BaseActivity() {
                     Toast.makeText(this, getString(R.string.t_sedang_berlangsung), Toast.LENGTH_SHORT).show()
                 }
                 OrderModel.STATUS_ONGOING -> {
-                    val hariTelat = hitungHariTelat()
-                    if (hariTelat > 0) {
-                        val denda = hariTelat * DENDA_PER_HARI
-                        startActivity(
-                            Intent(this, BayarDendaActivity::class.java).apply {
-                                putExtra("EXTRA_ORDER", order)
-                                putExtra("EXTRA_FINE", denda)
-                                putExtra("EXTRA_LATE_DAYS", hariTelat)
-                            }
-                        )
-                        finish()
-                    } else {
+                    if (getReturnCourier() != null) {
                         selesaikanPesanan()
+                    } else {
+                        tampilkanDialogPengembalian()
                     }
                 }
             }
@@ -118,21 +136,380 @@ class TrackOrderActivity : BaseActivity() {
         }
 
         findViewById<Button>(R.id.btnViewNota).setOnClickListener { bukaNota() }
-
         findViewById<Button>(R.id.btnPayNow).setOnClickListener { tampilkanInfoPembayaran() }
         findViewById<Button>(R.id.btnMarkPaid).setOnClickListener { konfirmasiTandaiLunas() }
+    }
 
-        // Demo: simulasi pesanan telat dikembalikan (1 hari) agar alur denda bisa diperagakan
-        findViewById<Button>(R.id.btnSimulasiDenda).setOnClickListener {
-            startActivity(
-                Intent(this, BayarDendaActivity::class.java).apply {
-                    putExtra("EXTRA_ORDER", order)
-                    putExtra("EXTRA_FINE", DENDA_PER_HARI)
-                    putExtra("EXTRA_LATE_DAYS", 1)
-                }
-            )
-            finish()
+    private fun Int.dp(): Int = (this * resources.displayMetrics.density).roundToInt()
+
+    private fun buatSheetContainer(
+        judul: String,
+        subjudul: String
+    ): LinearLayout {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20.dp(), 12.dp(), 20.dp(), 24.dp())
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#FAF8F4"))
+                cornerRadii = floatArrayOf(
+                    24.dp().toFloat(), 24.dp().toFloat(),
+                    24.dp().toFloat(), 24.dp().toFloat(),
+                    0f, 0f, 0f, 0f
+                )
+            }
         }
+
+        val handle = View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(42.dp(), 4.dp()).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                bottomMargin = 14.dp()
+            }
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#CBD5CC"))
+                cornerRadius = 4.dp().toFloat()
+            }
+        }
+        root.addView(handle)
+
+        val tvTitle = TextView(this).apply {
+            text = judul
+            textSize = 17f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(getColor(R.color.green_dark))
+        }
+        root.addView(tvTitle)
+
+        val tvSub = TextView(this).apply {
+            text = subjudul
+            textSize = 12.5f
+            setTextColor(getColor(R.color.gray))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 4.dp()
+                bottomMargin = 14.dp()
+            }
+        }
+        root.addView(tvSub)
+
+        return root
+    }
+
+    private fun buatKartuOpsi(
+        ikon: String,
+        judul: String,
+        deskripsi: String,
+        badge: String,
+        badgeBgHex: String,
+        badgeTextHex: String,
+        onClick: () -> Unit
+    ): LinearLayout {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(14.dp(), 14.dp(), 14.dp(), 14.dp())
+            background = GradientDrawable().apply {
+                setColor(Color.WHITE)
+                cornerRadius = 14.dp().toFloat()
+                setStroke(1.dp(), Color.parseColor("#DCE5DC"))
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                bottomMargin = 10.dp()
+            }
+            setOnClickListener { onClick() }
+        }
+
+        val tvIcon = TextView(this).apply {
+            text = ikon
+            textSize = 20f
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#EEF4EE"))
+                cornerRadius = 12.dp().toFloat()
+            }
+            layoutParams = LinearLayout.LayoutParams(42.dp(), 42.dp()).apply {
+                marginEnd = 12.dp()
+            }
+        }
+        card.addView(tvIcon)
+
+        val textCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = 8.dp()
+            }
+        }
+        textCol.addView(TextView(this).apply {
+            text = judul
+            textSize = 14f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(getColor(R.color.green_dark))
+        })
+        textCol.addView(TextView(this).apply {
+            text = deskripsi
+            textSize = 12f
+            setTextColor(getColor(R.color.gray))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 2.dp()
+            }
+        })
+        card.addView(textCol)
+
+        val tvBadge = TextView(this).apply {
+            text = badge
+            textSize = 11f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.parseColor(badgeTextHex))
+            setPadding(10.dp(), 5.dp(), 10.dp(), 5.dp())
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor(badgeBgHex))
+                cornerRadius = 20.dp().toFloat()
+            }
+        }
+        card.addView(tvBadge)
+
+        return card
+    }
+
+    private fun tampilkanDialogPengembalian() {
+        val dialog = BottomSheetDialog(this)
+        val root = buatSheetContainer(
+            judul = "Pilih Metode Pengembalian",
+            subjudul = "Pilih cara mengembalikan perlengkapan sewa kamu"
+        )
+
+        val hariTelatAsli = hitungHariTelat()
+        val switchDemo = Switch(this).apply {
+            text = if (hariTelatAsli > 0) {
+                "Terlambat $hariTelatAsli hari (denda otomatis aktif)"
+            } else {
+                "Simulasikan telat 1 hari (Demo Denda)"
+            }
+            textSize = 12.5f
+            setTextColor(getColor(R.color.green_dark))
+            isChecked = hariTelatAsli > 0
+            isEnabled = hariTelatAsli == 0
+            setPadding(14.dp(), 10.dp(), 14.dp(), 10.dp())
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#FFF8EE"))
+                cornerRadius = 12.dp().toFloat()
+                setStroke(1.dp(), Color.parseColor("#F5D7B2"))
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 2.dp()
+                bottomMargin = 10.dp()
+            }
+        }
+
+        root.addView(
+            buatKartuOpsi(
+                ikon = "🏪",
+                judul = "Antar ke Toko (Drop Off)",
+                deskripsi = "Kembalikan langsung ke KemasDulu Cikutra",
+                badge = "Gratis",
+                badgeBgHex = "#E8F5E9",
+                badgeTextHex = "#2E7D32"
+            ) {
+                val demoTelat = switchDemo.isChecked
+                dialog.dismiss()
+                prosesSetelahPilihPengembalian(returnCourier = null, demoTelat = demoTelat)
+            }
+        )
+
+        root.addView(
+            buatKartuOpsi(
+                ikon = "🛵",
+                judul = "Jemput Kurir",
+                deskripsi = "GoSend / GrabExpress menjemput dari alamat Profil",
+                badge = "Kurir",
+                badgeBgHex = "#FFF3E0",
+                badgeTextHex = "#E65100"
+            ) {
+                val demoTelat = switchDemo.isChecked
+                dialog.dismiss()
+                tampilkanDialogPilihKurirJemput(demoTelat)
+            }
+        )
+
+        root.addView(switchDemo)
+
+        val btnBatal = TextView(this).apply {
+            text = "Batal"
+            textSize = 13.5f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(getColor(R.color.gray))
+            gravity = Gravity.CENTER
+            setPadding(0, 6.dp(), 0, 4.dp())
+            setOnClickListener { dialog.dismiss() }
+        }
+        root.addView(btnBatal)
+
+        dialog.setContentView(root)
+        dialog.show()
+    }
+
+    private fun tampilkanDialogPilihKurirJemput(demoTelat: Boolean) {
+        val prefs = getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE)
+        val savedAddress = (prefs.all["profile_address"] as? String)?.trim().orEmpty()
+        if (savedAddress.isEmpty()) {
+            AlertDialog.Builder(this)
+                .setTitle("Alamat Profil Belum Diisi")
+                .setMessage("Untuk penjemputan kurir, isi alamat penjemputan terlebih dahulu di halaman Profil.")
+                .setPositiveButton("Buka Profil") { _, _ ->
+                    startActivity(Intent(this, ProfileActivity::class.java))
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+            return
+        }
+
+        val ongkirGoSend = hitungOngkirKurir("GoSend", prefs)
+        val ongkirGrab = hitungOngkirKurir("GrabExpress", prefs)
+
+        val dialog = BottomSheetDialog(this)
+        val root = buatSheetContainer(
+            judul = "Pilih Kurir Penjemputan",
+            subjudul = "Barang dijemput dari: $savedAddress"
+        )
+
+        root.addView(
+            buatKartuOpsi(
+                ikon = "🟢",
+                judul = "GoSend Instant",
+                deskripsi = "Estimasi ongkir berdasarkan jarak Profil",
+                badge = formatRupiah(ongkirGoSend),
+                badgeBgHex = "#E8F5E9",
+                badgeTextHex = "#1B5E20"
+            ) {
+                dialog.dismiss()
+                prosesSetelahPilihPengembalian(returnCourier = "GoSend", demoTelat = demoTelat)
+            }
+        )
+
+        root.addView(
+            buatKartuOpsi(
+                ikon = "🟩",
+                judul = "GrabExpress Instant",
+                deskripsi = "Estimasi ongkir berdasarkan jarak Profil",
+                badge = formatRupiah(ongkirGrab),
+                badgeBgHex = "#E8F5E9",
+                badgeTextHex = "#1B5E20"
+            ) {
+                dialog.dismiss()
+                prosesSetelahPilihPengembalian(returnCourier = "GrabExpress", demoTelat = demoTelat)
+            }
+        )
+
+        val btnBatal = TextView(this).apply {
+            text = "Kembali"
+            textSize = 13.5f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(getColor(R.color.gray))
+            gravity = Gravity.CENTER
+            setPadding(0, 10.dp(), 0, 4.dp())
+            setOnClickListener {
+                dialog.dismiss()
+                tampilkanDialogPengembalian()
+            }
+        }
+        root.addView(btnBatal)
+
+        dialog.setContentView(root)
+        dialog.show()
+    }
+
+    private fun prosesSetelahPilihPengembalian(returnCourier: String?, demoTelat: Boolean) {
+        val hariTelatAsli = hitungHariTelat()
+        val hariTelat = when {
+            hariTelatAsli > 0 -> hariTelatAsli
+            demoTelat -> 1
+            else -> 0
+        }
+
+        if (hariTelat > 0 && !order.isLate) {
+            val denda = hariTelat * DENDA_PER_HARI
+            val infoMetode = if (returnCourier != null) {
+                "Setelah denda dilunasi, penjemputan $returnCourier akan langsung dijadwalkan."
+            } else {
+                "Setelah denda dilunasi, pengembalian ke toko akan langsung diselesaikan."
+            }
+            AlertDialog.Builder(this)
+                .setTitle("Terdapat Denda Keterlambatan")
+                .setMessage(
+                    "Pesanan ini melewati batas sewa selama $hariTelat hari " +
+                            "dengan total denda ${formatRupiah(denda)}.\n\n$infoMetode"
+                )
+                .setPositiveButton("Bayar Denda") { _, _ ->
+                    bukaBayarDenda(denda, hariTelat, returnCourier)
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+            return
+        }
+
+        if (returnCourier != null) {
+            simpanReturnCourier(returnCourier)
+            updateUI()
+            Toast.makeText(
+                this,
+                "Penjemputan $returnCourier dijadwalkan dari alamat Profil kamu",
+                Toast.LENGTH_SHORT
+            ).show()
+        } else {
+            selesaikanPesanan()
+        }
+    }
+
+    private fun hitungOngkirKurir(kurir: String, prefs: SharedPreferences): Int {
+        val lat = bacaKoordinat(prefs, "profile_lat")
+        val lng = bacaKoordinat(prefs, "profile_lng")
+        if (lat == 0.0 && lng == 0.0) {
+            return if (kurir == "GrabExpress") 14000 else 15000
+        }
+        val hasil = FloatArray(1)
+        Location.distanceBetween(DriverMapView.STORE_LAT, DriverMapView.STORE_LNG, lat, lng, hasil)
+        val km = hasil[0] / 1000.0
+        val dasar = if (kurir == "GrabExpress") 11000 else 12000
+        val ekstraKm = ceil((km - 4.0).coerceAtLeast(0.0)).toInt()
+        return dasar + ekstraKm * 2500
+    }
+
+    private fun getReturnCourier(): String? {
+        return getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE)
+            .getString("return_courier_${order.orderId}", null)
+    }
+
+    private fun simpanReturnCourier(kurir: String?) {
+        val editor = getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE).edit()
+        if (kurir == null) {
+            editor.remove("return_courier_${order.orderId}")
+        } else {
+            editor.putString("return_courier_${order.orderId}", kurir)
+        }
+        editor.apply()
+    }
+
+    private fun bukaBayarDenda(denda: Int, hariTelat: Int, returnCourier: String? = null) {
+        startActivity(
+            Intent(this, BayarDendaActivity::class.java).apply {
+                putExtra("EXTRA_ORDER", order)
+                putExtra("EXTRA_FINE", denda)
+                putExtra("EXTRA_LATE_DAYS", hariTelat)
+                if (returnCourier != null) {
+                    putExtra("EXTRA_RETURN_COURIER", returnCourier)
+                }
+            }
+        )
     }
 
     private fun bukaNota() {
@@ -162,11 +539,11 @@ class TrackOrderActivity : BaseActivity() {
 
     private fun selesaikanPesanan() {
         returnStock()
+        simpanReturnCourier(null)
         order.status = OrderModel.STATUS_COMPLETED
         AppPreferences.updateOrder(this, order)
         updateUI()
         Toast.makeText(this, getString(R.string.t_pesanan_selesai), Toast.LENGTH_LONG).show()
-        // Langsung tampilkan Nota Digital (tanpa denda)
         bukaNota()
     }
 
@@ -198,38 +575,56 @@ class TrackOrderActivity : BaseActivity() {
         val tvInfo = isi.findViewById<TextView>(R.id.tvPaymentInfo)
         val status = OrderLabels.payment(this, order.paymentStatus)
 
-        when (order.paymentMethod) {
-            "QRIS" -> {
+        val builder = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.d_bayar_title, order.paymentMethod))
+            .setView(isi)
+            .setNegativeButton(getString(R.string.d_tutup), null)
+
+        when {
+            order.paymentMethod == "QRIS" -> {
                 ivQris.visibility = View.VISIBLE
                 ivQris.setImageResource(PaymentConfig.qrisImage)
                 tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
-                    getString(R.string.d_info_qris)
+                        getString(R.string.d_info_qris)
             }
-            "Transfer Bank" -> {
-                tvInfo.text = if (PaymentConfig.isTransferConfigured) {
-                    getString(R.string.d_status_bayar, status) + "\n\n" +
+            PaymentConfig.isTransferMethod(order.paymentMethod) -> {
+                val bank = PaymentConfig.getBank(PaymentConfig.parseBankName(order.paymentMethod))
+                tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
                         getString(
                             R.string.d_info_transfer,
-                            PaymentConfig.bankName,
-                            PaymentConfig.bankAccountNumber,
-                            PaymentConfig.bankAccountHolder ?: "-"
+                            bank.bankName,
+                            bank.accountNumber,
+                            bank.accountHolder
                         )
-                } else {
-                    getString(R.string.d_status_bayar, status) + "\n\n" +
-                        getString(R.string.d_info_transfer_kosong)
+                builder.setPositiveButton("Salin No. VA") { _, _ ->
+                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(
+                        ClipData.newPlainText("Nomor Virtual Account KemasDulu", bank.accountNumber)
+                    )
+                    Toast.makeText(this, "Nomor VA ${bank.bankName} disalin", Toast.LENGTH_SHORT).show()
                 }
             }
             else -> {
                 tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
-                    getString(R.string.d_info_wallet_ada, order.paymentMethod)
+                        getString(R.string.d_info_wallet_ada, order.paymentMethod)
+                if (PaymentConfig.walletPackages.containsKey(order.paymentMethod)) {
+                    builder.setPositiveButton("Buka ${order.paymentMethod}") { _, _ ->
+                        val launchIntent = PaymentConfig.walletLaunchIntent(this, order.paymentMethod)
+                        if (launchIntent != null) {
+                            startActivity(launchIntent)
+                        } else {
+                            Toast.makeText(
+                                this,
+                                getString(R.string.d_info_wallet_tidak, order.paymentMethod),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
             }
         }
 
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.d_bayar_title, order.paymentMethod))
-            .setView(isi)
-            .setNegativeButton(getString(R.string.d_tutup), null)
-            .show()
+        builder.show()
     }
 
     private fun updateUI() {
@@ -250,13 +645,19 @@ class TrackOrderActivity : BaseActivity() {
             )
         )
 
+        val namaPenerima = AppPreferences.getProfileName(this).ifBlank { "-" }
+        val telpPenerima = AppPreferences.getProfilePhone(this).ifBlank { "-" }
+        val infoFulfillment = if (order.fulfillmentType == "Delivery") {
+            "${order.fulfillmentType} (${order.addressOrStore})\nPenerima: $namaPenerima • $telpPenerima"
+        } else {
+            "${order.fulfillmentType} (${order.addressOrStore})"
+        }
         findViewById<TextView>(R.id.tvTrackFulfillment).text =
-            getString(R.string.track_metode, "${order.fulfillmentType} (${order.addressOrStore})")
+            getString(R.string.track_metode, infoFulfillment)
 
-        // Detail pesanan dari data order yang sebenarnya
         val itemsText = order.items.mapIndexed { index, item ->
             "${index + 1}. ${item.nama} (${item.qty}x ${item.durasiHari} hari) - " +
-                formatRupiah(item.hargaPerHari * item.durasiHari * item.qty)
+                    formatRupiah(item.hargaPerHari * item.durasiHari * item.qty)
         }.joinToString("\n")
         findViewById<TextView>(R.id.tvTrackItems).text = itemsText.ifEmpty { "Tidak ada item." }
         findViewById<TextView>(R.id.tvTrackDates).text =
@@ -265,46 +666,8 @@ class TrackOrderActivity : BaseActivity() {
             getString(R.string.track_metode_bayar, order.paymentMethod)
         findViewById<TextView>(R.id.tvTrackTotal).text = formatRupiah(order.totalAmount)
 
-        // Timeline mengikuti status order yang tersimpan
-        val posisiStatus = when (order.status) {
-            OrderModel.STATUS_PREPARING -> 0
-            OrderModel.STATUS_READY -> 1
-            OrderModel.STATUS_ONGOING -> 2
-            OrderModel.STATUS_COMPLETED -> 3
-            else -> -1
-        }
-        val langkah = listOf(
-            R.id.step1 to getString(R.string.step_preparing),
-            R.id.step2 to getString(R.string.step_ready),
-            R.id.step3 to getString(R.string.step_ongoing),
-            R.id.step4 to getString(R.string.step_completed)
-        )
-        langkah.forEachIndexed { index, (viewId, label) ->
-            val tv = findViewById<TextView>(viewId)
-            when {
-                posisiStatus < 0 -> {
-                    tv.text = "○ $label"
-                    tv.setTextColor(getColor(R.color.gray))
-                }
-                index < posisiStatus -> {
-                    tv.text = "✓ $label"
-                    tv.setTextColor(getColor(R.color.green))
-                }
-                index == posisiStatus -> {
-                    tv.text = "● $label"
-                    tv.setTextColor(
-                        getColor(
-                            if (order.status == OrderModel.STATUS_COMPLETED) R.color.green
-                            else R.color.orange
-                        )
-                    )
-                }
-                else -> {
-                    tv.text = "○ $label"
-                    tv.setTextColor(getColor(R.color.gray))
-                }
-            }
-        }
+        updateDriverCard()
+        updateStepper()
 
         val btnUserAction = findViewById<Button>(R.id.btnUserAction)
         val btnCancelOrder = findViewById<Button>(R.id.btnCancelOrder)
@@ -316,18 +679,16 @@ class TrackOrderActivity : BaseActivity() {
         btnUserAction.visibility = View.GONE
         btnCancelOrder.visibility = View.GONE
         btnViewNota.visibility = View.VISIBLE
-        btnSimulasiDenda.visibility =
-            if (order.status == OrderModel.STATUS_ONGOING) View.VISIBLE else View.GONE
+        btnSimulasiDenda.visibility = View.GONE
         val bolehTandaiLunas =
             order.paymentStatus == OrderModel.PAYMENT_PENDING &&
-                order.status != OrderModel.STATUS_CANCELLED
+                    order.status != OrderModel.STATUS_CANCELLED
         btnPayNow.visibility = if (bolehTandaiLunas) View.VISIBLE else View.GONE
         btnMarkPaid.visibility = if (bolehTandaiLunas) View.VISIBLE else View.GONE
 
         when (order.status) {
             OrderModel.STATUS_PREPARING -> btnCancelOrder.visibility = View.VISIBLE
             OrderModel.STATUS_READY -> {
-                // Tombol ambil hanya muncul jika pembayaran sudah lunas
                 if (order.paymentStatus == OrderModel.PAYMENT_PAID) {
                     btnUserAction.visibility = View.VISIBLE
                     btnUserAction.text = getString(R.string.btn_ambil_pesanan)
@@ -335,14 +696,259 @@ class TrackOrderActivity : BaseActivity() {
             }
             OrderModel.STATUS_ONGOING -> {
                 btnUserAction.visibility = View.VISIBLE
-                btnUserAction.text = getString(R.string.btn_selesai_pesanan)
+                btnUserAction.text = if (getReturnCourier() != null) {
+                    "Konfirmasi Barang Sudah Dijemput"
+                } else {
+                    "Kembalikan Pesanan"
+                }
             }
+        }
+    }
+
+    private fun updateDriverCard() {
+        val cardDriver = findViewById<View>(R.id.cardDriverInfo)
+        val returnCourier = if (order.status == OrderModel.STATUS_ONGOING) getReturnCourier() else null
+        val isPengembalianKurir = returnCourier != null
+        val tampilkanDriver = isPengembalianKurir || (order.fulfillmentType == "Delivery" &&
+                (order.status == OrderModel.STATUS_READY || order.status == OrderModel.STATUS_ONGOING))
+
+        etaRunnable?.let { handler.removeCallbacks(it) }
+        etaRunnable = null
+
+        if (!tampilkanDriver) {
+            cardDriver.visibility = View.GONE
+            return
+        }
+
+        cardDriver.visibility = View.VISIBLE
+        val kurir = returnCourier ?: if (order.addressOrStore.startsWith("GrabExpress", ignoreCase = true)) {
+            "GrabExpress"
+        } else {
+            "GoSend"
+        }
+
+        val drivers = listOf(
+            "Budi Santoso" to "D 4821 KDU",
+            "Agus Pratama" to "D 6190 VBT",
+            "Rudi Hermawan" to "D 5312 ZAE",
+            "Dedi Kurniawan" to "D 3745 YKM",
+            "Fajar Nugraha" to "D 7208 BDP"
+        )
+        val seed = if (isPengembalianKurir) "${order.orderId}_RETURN" else order.orderId
+        val idx = abs(seed.hashCode()) % drivers.size
+        val (namaDriver, platNomor) = drivers[idx]
+
+        findViewById<TextView>(R.id.tvDriverCourier).text = if (isPengembalianKurir) {
+            "Penjemputan $kurir • $platNomor"
+        } else {
+            "$kurir Instant • $platNomor"
+        }
+        findViewById<TextView>(R.id.tvDriverName).text = "Kurir: $namaDriver"
+
+        val namaPenerima = AppPreferences.getProfileName(this).ifBlank { "-" }
+        val telpPenerima = AppPreferences.getProfilePhone(this).ifBlank { "No. HP belum diisi di Profil" }
+        findViewById<TextView>(R.id.tvDriverRecipient).text = if (isPengembalianKurir) {
+            "Penjemputan dari: $namaPenerima • $telpPenerima"
+        } else {
+            "Penerima: $namaPenerima • $telpPenerima"
+        }
+
+        val btnOpenCourierApp = findViewById<Button>(R.id.btnOpenCourierApp)
+        btnOpenCourierApp.text = if (kurir == "GrabExpress") {
+            "Buka Aplikasi Grab"
+        } else {
+            "Buka Aplikasi Gojek"
+        }
+        btnOpenCourierApp.setOnClickListener { bukaAplikasiKurir(kurir) }
+
+        val tvEta = findViewById<TextView>(R.id.tvDriverEta)
+        val mapView = findViewById<DriverMapView>(R.id.driverMapView)
+        mapView.setCourierLabel(kurir)
+
+        if (isPengembalianKurir) {
+            val prefs = getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE)
+            val userLat = bacaKoordinat(prefs, "profile_lat")
+            val userLng = bacaKoordinat(prefs, "profile_lng")
+            if (userLat != 0.0 || userLng != 0.0) {
+                mapView.setRouteInfo(
+                    destAddress = "Toko KemasDulu (Cikutra)",
+                    destLat = DriverMapView.STORE_LAT,
+                    destLng = DriverMapView.STORE_LNG,
+                    storeLat = userLat,
+                    storeLng = userLng
+                )
+            }
+        }
+
+        val ticker = object : Runnable {
+            override fun run() {
+                tvEta.text = hitungTeksEtaRealTime(kurir, isPengembalianKurir)
+                handler.postDelayed(this, 10_000L)
+            }
+        }
+        etaRunnable = ticker
+        handler.post(ticker)
+    }
+
+    private fun bukaAplikasiKurir(kurir: String) {
+        val pkg = if (kurir == "GrabExpress") "com.grabtaxi.passenger" else "com.gojek.app"
+        val namaApk = if (kurir == "GrabExpress") "Grab" else "Gojek"
+        val launchIntent = packageManager.getLaunchIntentForPackage(pkg)
+        if (launchIntent != null) {
+            startActivity(launchIntent)
+        } else {
+            AlertDialog.Builder(this)
+                .setTitle("Aplikasi $namaApk Belum Terpasang")
+                .setMessage("Aplikasi $namaApk belum ditemukan di HP ini. Mau buka Play Store untuk mengunduh?")
+                .setPositiveButton("Unduh Sekarang") { _, _ ->
+                    runCatching {
+                        startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg"))
+                        )
+                    }.onFailure {
+                        runCatching {
+                            startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://play.google.com/store/apps/details?id=$pkg")
+                                )
+                            )
+                        }
+                    }
+                }
+                .setNegativeButton("Batalkan", null)
+                .show()
+        }
+    }
+
+    private fun hitungTeksEtaRealTime(kurir: String, isPengembalian: Boolean): String {
+        val prefs = getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE)
+        val destLat = bacaKoordinat(prefs, "profile_lat")
+        val destLng = bacaKoordinat(prefs, "profile_lng")
+
+        if (destLat == 0.0 && destLng == 0.0) {
+            return if (isPengembalian) {
+                "$kurir dijadwalkan menjemput barang pengembalian"
+            } else {
+                "$kurir siap mengantar ke alamat tujuan kamu"
+            }
+        }
+
+        val hasil = FloatArray(1)
+        Location.distanceBetween(
+            DriverMapView.STORE_LAT,
+            DriverMapView.STORE_LNG,
+            destLat,
+            destLng,
+            hasil
+        )
+        val totalKm = (hasil[0] / 1000.0).coerceAtLeast(0.1)
+
+        val cal = Calendar.getInstance()
+        val totalMenitHari = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
+        val jamSibuk = totalMenitHari in (7 * 60)..(9 * 60 + 30) ||
+                totalMenitHari in (16 * 60 + 30)..(19 * 60 + 30)
+        val faktorMenit = if (jamSibuk) 4.5 else 3.0
+        val estimasiMenitTotal = (totalKm * faktorMenit).roundToInt().coerceIn(5, 90)
+        val totalDurasiMs = estimasiMenitTotal * 60_000L
+
+        val startMs = prefs.getLong("driver_map_start_ms", System.currentTimeMillis())
+        val elapsedMs = (System.currentTimeMillis() - startMs).coerceAtLeast(0L)
+        val progress = (elapsedMs.toDouble() / totalDurasiMs.toDouble()).coerceIn(0.0, 1.0)
+
+        val sisaKm = totalKm * (1.0 - progress)
+        val sisaMenit = ((1.0 - progress) * estimasiMenitTotal).roundToInt()
+        val localeId = Locale("in", "ID")
+        val totalKmStr = String.format(localeId, "%.1f km", totalKm)
+        val sisaJarakStr = if (sisaKm < 1.0) {
+            "${(sisaKm * 1000).roundToInt().coerceAtLeast(10)} m"
+        } else {
+            String.format(localeId, "%.1f km", sisaKm)
+        }
+
+        return if (isPengembalian) {
+            when {
+                progress < 0.85 -> "Kurir menjemput & menuju Toko KemasDulu • Sisa $sisaJarakStr (~$sisaMenit mnt)"
+                progress < 1.0 -> "Hampir sampai di Toko KemasDulu • Sisa $sisaJarakStr (~${sisaMenit.coerceAtLeast(1)} mnt)"
+                else -> "Barang tiba di Toko KemasDulu ($totalKmStr)"
+            }
+        } else {
+            when {
+                progress < 0.15 -> "Kurir mengambil pesanan di toko • Sisa $sisaJarakStr (~$sisaMenit mnt)"
+                progress < 0.85 -> "Dalam perjalanan menuju lokasi kamu • Sisa $sisaJarakStr (~$sisaMenit mnt)"
+                progress < 1.0 -> "Kurir hampir sampai • Sisa $sisaJarakStr (~${sisaMenit.coerceAtLeast(1)} mnt)"
+                else -> "Kurir sudah tiba di lokasi tujuan ($totalKmStr)"
+            }
+        }
+    }
+
+    private fun bacaKoordinat(prefs: SharedPreferences, key: String): Double {
+        val raw = prefs.all[key] ?: return 0.0
+        return when (raw) {
+            is Float -> raw.toDouble()
+            is Double -> raw
+            is Number -> raw.toDouble()
+            is String -> raw.toDoubleOrNull() ?: 0.0
+            else -> 0.0
+        }.let { if (it.isFinite()) it else 0.0 }
+    }
+
+    private fun updateStepper() {
+        val posisiStatus = when (order.status) {
+            OrderModel.STATUS_PREPARING -> 0
+            OrderModel.STATUS_READY -> 1
+            OrderModel.STATUS_ONGOING -> 2
+            OrderModel.STATUS_COMPLETED -> 3
+            else -> -1
+        }
+
+        val dotIds = listOf(R.id.dotStep1, R.id.dotStep2, R.id.dotStep3, R.id.dotStep4)
+        val lineIds = listOf(R.id.lineStep12, R.id.lineStep23, R.id.lineStep34)
+        val stepIds = listOf(R.id.step1, R.id.step2, R.id.step3, R.id.step4)
+        val labels = listOf(
+            getString(R.string.step_preparing),
+            getString(R.string.step_ready),
+            getString(R.string.step_ongoing),
+            getString(R.string.step_completed)
+        )
+
+        stepIds.forEachIndexed { index, viewId ->
+            val tv = findViewById<TextView>(viewId)
+            val dotView = findViewById<View>(dotIds[index])
+            tv.text = labels[index]
+
+            when {
+                posisiStatus < 0 -> {
+                    tv.setTextColor(getColor(R.color.gray))
+                    dotView.setBackgroundResource(R.drawable.bg_circle_gray)
+                }
+                index < posisiStatus -> {
+                    tv.setTextColor(getColor(R.color.green))
+                    dotView.setBackgroundResource(R.drawable.bg_circle_green)
+                }
+                index == posisiStatus -> {
+                    val aktifColor = if (order.status == OrderModel.STATUS_COMPLETED) R.color.green else R.color.orange
+                    tv.setTextColor(getColor(aktifColor))
+                    dotView.setBackgroundResource(R.drawable.bg_circle_green)
+                }
+                else -> {
+                    tv.setTextColor(getColor(R.color.gray))
+                    dotView.setBackgroundResource(R.drawable.bg_circle_gray)
+                }
+            }
+        }
+
+        lineIds.forEachIndexed { index, lineId ->
+            findViewById<View>(lineId).setBackgroundColor(
+                getColor(if (posisiStatus > index) R.color.green_dark else R.color.stroke)
+            )
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
         statusRunnable?.let { handler.removeCallbacks(it) }
+        etaRunnable?.let { handler.removeCallbacks(it) }
     }
 
     private fun formatRupiah(angka: Int): String {

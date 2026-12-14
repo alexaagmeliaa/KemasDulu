@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Agar aplikasi e-wallet bisa dideteksi/dibuka di Android 11+ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Agar aplikasi e-wallet & kurir (Gojek/Grab) bisa dideteksi/dibuka di Android 11+ -->
     <queries>
         <package android:name="com.gojek.gopay" />
         <package android:name="com.gojek.app" />
+        <package android:name="com.grabtaxi.passenger" />
         <package android:name="ovo.id" />
         <package android:name="id.co.ovo" />
         <package android:name="id.dana" />
@@ -39,6 +45,7 @@
         <activity android:name=".ProductDetailActivity" />
         <activity android:name=".CartActivity" />
         <activity android:name=".CheckoutActivity" />
+        <activity android:name=".IdentityScannerActivity" />
         <activity android:name=".PaymentActivity" />
         <activity android:name=".OrderSuccessActivity" />
         <activity android:name=".OrdersActivity" />
@@ -49,6 +56,7 @@
         <activity android:name=".EditProfileActivity" />
         <activity android:name=".SettingsActivity" />
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".AddressActivity" />
 
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"

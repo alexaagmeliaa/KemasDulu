@@ -3,6 +3,7 @@ package com.example.kemasdulu
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -20,6 +21,7 @@ class CartAdapter(
 ) : RecyclerView.Adapter<CartAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val cbItem: CheckBox = view.findViewById(R.id.cbCartItem)
         val ivGambar: ImageView = view.findViewById(R.id.ivCartGambar)
         val tvNama: TextView = view.findViewById(R.id.tvCartNama)
         val tvDurasi: TextView = view.findViewById(R.id.tvCartDurasi)
@@ -42,6 +44,13 @@ class CartAdapter(
         val item = items[position]
         val subtotal = item.hargaPerHari * item.durasiHari * item.qty
         val todayUtc = MaterialDatePicker.todayInUtcMilliseconds()
+
+        holder.cbItem.setOnCheckedChangeListener(null)
+        holder.cbItem.isChecked = item.isSelected
+        holder.cbItem.setOnCheckedChangeListener { _, isChecked ->
+            item.isSelected = isChecked
+            onChanged()
+        }
 
         holder.ivGambar.setImageResource(item.gambar)
         holder.tvNama.text = item.nama
@@ -93,6 +102,7 @@ class CartAdapter(
 
         holder.btnMinus.setOnClickListener {
             val pos = holder.adapterPosition
+            if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
             if (item.qty > 1) {
                 item.qty--
                 notifyItemChanged(pos)

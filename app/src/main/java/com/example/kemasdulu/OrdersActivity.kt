@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.OrderModel
@@ -22,28 +21,11 @@ class OrdersActivity : BaseActivity() {
 
         findViewById<ImageView>(R.id.btnBackOrders).setOnClickListener { finish() }
 
-        // Filter tabs All / Ongoing / Completed
         findViewById<TextView>(R.id.tabAll).setOnClickListener { pilihFilter("All") }
         findViewById<TextView>(R.id.tabOngoing).setOnClickListener { pilihFilter("Ongoing") }
         findViewById<TextView>(R.id.tabCompleted).setOnClickListener { pilihFilter("Completed") }
 
-        // Bottom navigation
-        findViewById<View>(R.id.navHome).setOnClickListener {
-            startActivity(
-                Intent(this, HomeActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            )
-            finish()
-        }
-        findViewById<View>(R.id.navCart).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
-        }
-        findViewById<View>(R.id.navOrders).setOnClickListener {
-            // Sudah berada di halaman Orders
-        }
-        findViewById<View>(R.id.navProfile).setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
-        }
+        setupBottomNav(TAB_ORDERS)
 
         pilihFilter("All")
     }
@@ -51,6 +33,7 @@ class OrdersActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         muatOrders()
+        updateCartBadge()
     }
 
     private fun pilihFilter(filter: String) {
@@ -75,8 +58,8 @@ class OrdersActivity : BaseActivity() {
         val hasil = when (filterAktif) {
             "Ongoing" -> semua.filter {
                 it.status == OrderModel.STATUS_PREPARING ||
-                    it.status == OrderModel.STATUS_READY ||
-                    it.status == OrderModel.STATUS_ONGOING
+                        it.status == OrderModel.STATUS_READY ||
+                        it.status == OrderModel.STATUS_ONGOING
             }
             "Completed" -> semua.filter {
                 it.status == OrderModel.STATUS_COMPLETED || it.status == OrderModel.STATUS_CANCELLED

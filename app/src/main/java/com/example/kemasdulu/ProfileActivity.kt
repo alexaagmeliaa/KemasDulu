@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.ImageStorage
 import java.io.File
@@ -36,7 +35,7 @@ class ProfileActivity : BaseActivity() {
             startActivity(Intent(this, WishlistActivity::class.java))
         }
         findViewById<View>(R.id.menuAddress).setOnClickListener {
-            Toast.makeText(this, getString(R.string.t_alamat_toko, com.example.kemasdulu.utils.PaymentConfig.STORE_ADDRESS), Toast.LENGTH_LONG).show()
+            startActivity(Intent(this, AddressActivity::class.java))
         }
         findViewById<View>(R.id.menuPayment).setOnClickListener {
             Toast.makeText(this, getString(R.string.t_metode_aktif), Toast.LENGTH_LONG).show()
@@ -61,27 +60,14 @@ class ProfileActivity : BaseActivity() {
             finish()
         }
 
-        findViewById<View>(R.id.navHome).setOnClickListener {
-            startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-            finish()
-        }
-        findViewById<View>(R.id.navCart).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
-        }
-        findViewById<View>(R.id.navOrders).setOnClickListener {
-            startActivity(Intent(this, OrdersActivity::class.java))
-            finish()
-        }
-        findViewById<View>(R.id.navProfile).setOnClickListener {
-            // Already here
-        }
+        setupBottomNav(TAB_PROFILE)
     }
 
     override fun onResume() {
         super.onResume()
+        updateCartBadge()
         findViewById<TextView>(R.id.tvProfileName).text = AppPreferences.getProfileName(this)
         findViewById<TextView>(R.id.tvProfileEmail).text = AppPreferences.getProfileEmail(this)
-        // Segarkan foto profil setelah diubah di Edit Profile
         val avatar = findViewById<ImageView>(R.id.ivProfileAvatar)
         val path = AppPreferences.getProfileImage(this)
         val file = path?.let { File(it) }

@@ -15,10 +15,20 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
+        <CheckBox
+            android:id="@+id/cbCartItem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:buttonTint="@color/green_dark"
+            android:checked="true"
+            android:minWidth="0dp"
+            android:minHeight="0dp" />
+
         <ImageView
             android:id="@+id/ivCartGambar"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
             android:background="@drawable/bg_card"
             android:clipToOutline="true"
             android:contentDescription="@string/auto_127"
@@ -28,7 +38,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -103,7 +113,7 @@
 
             <TextView
                 android:id="@+id/tvQty"
-                android:layout_width="26dp"
+                android:layout_width="24dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="1"
@@ -124,9 +134,9 @@
 
             <TextView
                 android:id="@+id/btnDelete"
-                android:layout_width="28dp"
+                android:layout_width="26dp"
                 android:layout_height="28dp"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="4dp"
                 android:gravity="center"
                 android:text="✕"
                 android:textColor="@color/gray"

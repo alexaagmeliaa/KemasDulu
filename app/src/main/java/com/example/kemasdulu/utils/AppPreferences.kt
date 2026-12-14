@@ -16,11 +16,27 @@ object AppPreferences {
     private const val KEY_PROFILE_EMAIL = "profile_email"
     private const val KEY_PROFILE_PHONE = "profile_phone"
     private const val KEY_PROFILE_IMAGE = "profile_image"
+    const val KEY_PROFILE_ADDRESS = "profile_address"
+    const val KEY_PROFILE_LAT = "profile_lat"
+    const val KEY_PROFILE_LNG = "profile_lng"
     private const val KEY_NOTIF_REMINDER = "notif_reminder"
     private const val KEY_LANGUAGE = "app_language"
+    private const val KEY_CHECKOUT_DRAFT = "checkout_draft"
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+    }
+
+    private fun currentUserSuffix(context: Context): String {
+        val email = authPrefs(context).getString("user_email", "")
+            ?.trim()
+            ?.lowercase()
+            .orEmpty()
+        return if (email.isEmpty()) "guest" else email
+    }
+
+    fun userKey(context: Context, baseKey: String): String {
+        return "${baseKey}_${currentUserSuffix(context)}"
     }
 
     fun getStock(context: Context, productName: String): Int {
@@ -40,7 +56,7 @@ object AppPreferences {
     }
 
     fun getWishlist(context: Context): MutableSet<String> {
-        val set = getPrefs(context).getStringSet(KEY_WISHLIST, mutableSetOf()) ?: mutableSetOf()
+        val set = getPrefs(context).getStringSet(userKey(context, KEY_WISHLIST), mutableSetOf()) ?: mutableSetOf()
         return set.toMutableSet()
     }
 
@@ -54,7 +70,7 @@ object AppPreferences {
             set.add(productName)
             true
         }
-        prefs.edit().putStringSet(KEY_WISHLIST, set).apply()
+        prefs.edit().putStringSet(userKey(context, KEY_WISHLIST), set).apply()
         return isAdded
     }
 
@@ -63,7 +79,7 @@ object AppPreferences {
     }
 
     fun getOrders(context: Context): MutableList<OrderModel> {
-        val json = getPrefs(context).getString(KEY_ORDERS, null) ?: return mutableListOf()
+        val json = getPrefs(context).getString(userKey(context, KEY_ORDERS), null) ?: return mutableListOf()
         val type = object : TypeToken<MutableList<OrderModel>>() {}.type
         val orders: MutableList<OrderModel> = Gson().fromJson(json, type) ?: mutableListOf()
         // Data lama (dibuat sebelum ada paymentStatus) otomatis dianggap belum dibayar.
@@ -77,12 +93,12 @@ object AppPreferences {
         val orders = getOrders(context)
         orders.add(0, order)
         val json = Gson().toJson(orders)
-        getPrefs(context).edit().putString(KEY_ORDERS, json).apply()
+        getPrefs(context).edit().putString(userKey(context, KEY_ORDERS), json).apply()
     }
 
     fun updateOrders(context: Context, orders: List<OrderModel>) {
         val json = Gson().toJson(orders)
-        getPrefs(context).edit().putString(KEY_ORDERS, json).apply()
+        getPrefs(context).edit().putString(userKey(context, KEY_ORDERS), json).apply()
     }
 
     /** Simpan kembali satu order yang statusnya berubah (dipakai TrackOrder & BayarDenda). */
@@ -94,23 +110,21 @@ object AppPreferences {
     }
 
     // ==== Draft halaman Checkout ====
-    private const val KEY_CHECKOUT_DRAFT = "checkout_draft"
-
     fun getCheckoutDraft(context: Context): CheckoutDraft? {
-        val json = getPrefs(context).getString(KEY_CHECKOUT_DRAFT, null) ?: return null
+        val json = getPrefs(context).getString(userKey(context, KEY_CHECKOUT_DRAFT), null) ?: return null
         return runCatching { Gson().fromJson(json, CheckoutDraft::class.java) }.getOrNull()
     }
 
     fun saveCheckoutDraft(context: Context, draft: CheckoutDraft) {
-        getPrefs(context).edit().putString(KEY_CHECKOUT_DRAFT, Gson().toJson(draft)).apply()
+        getPrefs(context).edit().putString(userKey(context, KEY_CHECKOUT_DRAFT), Gson().toJson(draft)).apply()
     }
 
     fun clearCheckoutDraft(context: Context) {
-        getPrefs(context).edit().remove(KEY_CHECKOUT_DRAFT).apply()
+        getPrefs(context).edit().remove(userKey(context, KEY_CHECKOUT_DRAFT)).apply()
     }
 
     fun getProfileName(context: Context): String {
-        val tersimpan = getPrefs(context).getString(KEY_PROFILE_NAME, null)
+        val tersimpan = getPrefs(context).getString(userKey(context, KEY_PROFILE_NAME), null)
         val namaAkun = authPrefs(context).getString("user_name", null)
         // "Rian Pratama" adalah template lama -> dianggap belum diisi
         if (tersimpan != null && tersimpan != "Rian Pratama") return tersimpan
@@ -118,27 +132,62 @@ object AppPreferences {
     }
 
     fun getProfileEmail(context: Context): String {
-        val tersimpan = getPrefs(context).getString(KEY_PROFILE_EMAIL, null)
+        val tersimpan = getPrefs(context).getString(userKey(context, KEY_PROFILE_EMAIL), null)
         val emailAkun = authPrefs(context).getString("user_email", null)
         if (tersimpan != null && tersimpan != "rian.pratama@gmail.com") return tersimpan
         return emailAkun ?: tersimpan ?: "-"
     }
 
     fun getProfilePhone(context: Context): String {
-        val tersimpan = getPrefs(context).getString(KEY_PROFILE_PHONE, null)
+        val tersimpan = getPrefs(context).getString(userKey(context, KEY_PROFILE_PHONE), null)
         val teleponAkun = authPrefs(context).getString("user_phone", null)
         if (tersimpan != null && tersimpan != "081234567890") return tersimpan
         return teleponAkun ?: tersimpan ?: ""
     }
 
-    fun getProfileImage(context: Context): String? = getPrefs(context).getString(KEY_PROFILE_IMAGE, null)
+    fun getProfileImage(context: Context): String? =
+        getPrefs(context).getString(userKey(context, KEY_PROFILE_IMAGE), null)
+
+    fun getProfileAddress(context: Context): String {
+        return getPrefs(context).getString(userKey(context, KEY_PROFILE_ADDRESS), "") ?: ""
+    }
+
+    fun getProfileLat(context: Context): Double? = bacaKoordinat(userKey(context, KEY_PROFILE_LAT))
+
+    fun getProfileLng(context: Context): Double? = bacaKoordinat(userKey(context, KEY_PROFILE_LNG))
+
+    private fun bacaKoordinat(key: String): Double? {
+        // Context tidak diperlukan di sini jika dipanggil via prefs, tapi kita pakai wrapper di atas
+        return null
+    }
+
+    fun saveProfileAddress(context: Context, address: String, lat: Double? = null, lng: Double? = null) {
+        val editor = getPrefs(context).edit().putString(userKey(context, KEY_PROFILE_ADDRESS), address)
+        if (lat != null && lng != null) {
+            editor.putFloat(userKey(context, KEY_PROFILE_LAT), lat.toFloat())
+                .putFloat(userKey(context, KEY_PROFILE_LNG), lng.toFloat())
+        }
+        editor.apply()
+    }
+
+    fun getSavedCoord(context: Context, baseKey: String): Double? {
+        val raw = getPrefs(context).all[userKey(context, baseKey)] ?: return null
+        val nilai = when (raw) {
+            is Float -> raw.toDouble()
+            is Double -> raw
+            is Number -> raw.toDouble()
+            is String -> raw.toDoubleOrNull()
+            else -> null
+        } ?: return null
+        return if (nilai != 0.0 && nilai.isFinite()) nilai else null
+    }
 
     fun saveProfile(context: Context, name: String, email: String, phone: String, imageUri: String?) {
         getPrefs(context).edit()
-            .putString(KEY_PROFILE_NAME, name)
-            .putString(KEY_PROFILE_EMAIL, email)
-            .putString(KEY_PROFILE_PHONE, phone)
-            .putString(KEY_PROFILE_IMAGE, imageUri)
+            .putString(userKey(context, KEY_PROFILE_NAME), name)
+            .putString(userKey(context, KEY_PROFILE_EMAIL), email)
+            .putString(userKey(context, KEY_PROFILE_PHONE), phone)
+            .putString(userKey(context, KEY_PROFILE_IMAGE), imageUri)
             .apply()
     }
 

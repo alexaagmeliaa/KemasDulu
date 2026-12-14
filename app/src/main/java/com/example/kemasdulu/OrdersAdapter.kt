@@ -85,7 +85,7 @@ class OrdersAdapter(
     }
 
     private fun warnaStatus(status: String): Int = when (status) {
-        OrderModel.STATUS_COMPLETED, OrderModel.STATUS_ONGOING -> R.color.green
+        OrderModel.STATUS_COMPLETED -> R.color.green
         OrderModel.STATUS_CANCELLED -> R.color.gray
         else -> R.color.orange
     }

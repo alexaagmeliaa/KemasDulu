@@ -1,5 +1,6 @@
 package com.example.kemasdulu
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -9,15 +10,14 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Rect
+import android.location.Location
 import android.net.Uri
 import android.os.Bundle
-import android.provider.OpenableColumns
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
-import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -27,7 +27,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import com.example.kemasdulu.models.CartStorage
 import com.example.kemasdulu.models.CheckoutDraft
@@ -35,19 +34,23 @@ import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.PaymentConfig
 import java.io.File
-import java.io.IOException
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.ceil
 
 class CheckoutActivity : BaseActivity() {
 
     private lateinit var scrollCheckout: ScrollView
-    private lateinit var etDeliveryAddress: EditText
+    private lateinit var tvDeliveryAddress: TextView
+    private lateinit var tvDeliveryDistance: TextView
+    private lateinit var btnAturAlamatProfile: AppCompatButton
     private lateinit var layoutDeliveryDetails: LinearLayout
     private lateinit var rbPickup: RadioButton
     private lateinit var rbDelivery: RadioButton
+    private lateinit var btnGosend: Button
+    private lateinit var btnGrab: Button
     private lateinit var btnUploadIdentity: AppCompatButton
     private lateinit var tvIdentityHint: TextView
     private lateinit var layoutIdentityFile: LinearLayout
@@ -55,23 +58,50 @@ class CheckoutActivity : BaseActivity() {
     private lateinit var tvIdentityFileName: TextView
     private lateinit var cbTerms: CheckBox
     private lateinit var btnConfirmCheckout: Button
+    private lateinit var tvSubtotalCheckout: TextView
+    private lateinit var tvShippingCheckout: TextView
+    private lateinit var tvAdminFeeCheckout: TextView
     private lateinit var tvTotalCheckout: TextView
     private lateinit var layoutTransferInfo: LinearLayout
+    private lateinit var tvTransferVaNumber: TextView
     private lateinit var tvTransferInfo: TextView
     private lateinit var btnCopyRekening: AppCompatButton
+    private lateinit var btnBankBca: AppCompatButton
+    private lateinit var btnBankBri: AppCompatButton
+    private lateinit var btnBankMandiri: AppCompatButton
+    private lateinit var btnBankBni: AppCompatButton
     private lateinit var daftarRadio: Map<String, RadioButton>
 
     private var fulfillmentType = "Pickup at Store"
     private var deliveryCourier = "GoSend"
     private var paymentMethod = "GoPay"
+    private var selectedBank = "BCA"
     private var identityFile: File? = null
     private var identityName: String? = null
+    private var identityType: String = "KTP"
     private var pendingOrderId: String? = null
     private var isProcessing = false
+    private var jarakKm: Double? = null
 
-    /** Pemilih foto lewat Activity Result API (OpenDocument) agar nama file asli tetap terbaca. */
-    private val pickIdentityLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) prosesFotoIdentitas(uri)
+    /** Membuka kamera scan khusus (KTP / Kartu Pelajar / Kartu Mahasiswa) dan menerima hasil crop. */
+    private val scanIdentityLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+            val path = result.data?.getStringExtra(IdentityScannerActivity.EXTRA_IMAGE_PATH)
+            val jenis = result.data?.getStringExtra(IdentityScannerActivity.EXTRA_IDENTITY_TYPE) ?: "KTP"
+            if (!path.isNullOrBlank()) {
+                val fileBaru = File(path)
+                if (isGambarValid(fileBaru)) {
+                    hapusFileIdentitas()
+                    identityFile = fileBaru
+                    identityType = jenis
+                    identityName = "Hasil Scan $jenis"
+                    renderIdentity()
+                    simpanDraft()
+                }
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,22 +115,32 @@ class CheckoutActivity : BaseActivity() {
         setupTerms()
         setupMaps()
         restoreDraft()
+        refreshAlamatDanOngkir()
         updateTotal()
         setupPayNow()
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshAlamatDanOngkir()
+        updateTotal()
+    }
+
     override fun onPause() {
         super.onPause()
-        // Simpan draft agar foto & pilihan tetap ada saat Activity dibuat ulang / aplikasi ditutup.
         if (!isFinishing) simpanDraft()
     }
 
     private fun bindViews() {
         scrollCheckout = findViewById(R.id.scrollCheckout)
-        etDeliveryAddress = findViewById(R.id.etDeliveryAddress)
+        tvDeliveryAddress = findViewById(R.id.tvDeliveryAddress)
+        tvDeliveryDistance = findViewById(R.id.tvDeliveryDistance)
+        btnAturAlamatProfile = findViewById(R.id.btnAturAlamatProfile)
         layoutDeliveryDetails = findViewById(R.id.layoutDeliveryDetails)
         rbPickup = findViewById(R.id.rbPickup)
         rbDelivery = findViewById(R.id.rbDelivery)
+        btnGosend = findViewById(R.id.btnGosend)
+        btnGrab = findViewById(R.id.btnGrab)
         btnUploadIdentity = findViewById(R.id.btnUploadIdentity)
         tvIdentityHint = findViewById(R.id.tvIdentityHint)
         layoutIdentityFile = findViewById(R.id.layoutIdentityFile)
@@ -108,10 +148,18 @@ class CheckoutActivity : BaseActivity() {
         tvIdentityFileName = findViewById(R.id.tvIdentityFileName)
         cbTerms = findViewById(R.id.cbTerms)
         btnConfirmCheckout = findViewById(R.id.btnConfirmCheckout)
+        tvSubtotalCheckout = findViewById(R.id.tvSubtotalCheckout)
+        tvShippingCheckout = findViewById(R.id.tvShippingCheckout)
+        tvAdminFeeCheckout = findViewById(R.id.tvAdminFeeCheckout)
         tvTotalCheckout = findViewById(R.id.tvTotalCheckout)
         layoutTransferInfo = findViewById(R.id.layoutTransferInfo)
+        tvTransferVaNumber = findViewById(R.id.tvTransferVaNumber)
         tvTransferInfo = findViewById(R.id.tvTransferInfo)
         btnCopyRekening = findViewById(R.id.btnCopyRekening)
+        btnBankBca = findViewById(R.id.btnBankBca)
+        btnBankBri = findViewById(R.id.btnBankBri)
+        btnBankMandiri = findViewById(R.id.btnBankMandiri)
+        btnBankBni = findViewById(R.id.btnBankBni)
         daftarRadio = mapOf(
             "GoPay" to findViewById(R.id.rbGopay),
             "OVO" to findViewById(R.id.rbOvo),
@@ -123,7 +171,7 @@ class CheckoutActivity : BaseActivity() {
         findViewById<ImageView>(R.id.btnBackCheckout).setOnClickListener { finish() }
     }
 
-    // ================= DELIVERY =================
+    // ================= DELIVERY & ALAMAT PROFILE =================
 
     private fun setupDeliveryOptions() {
         findViewById<View>(R.id.cardPickup).setOnClickListener { pilihFulfillment("Pickup at Store") }
@@ -131,8 +179,12 @@ class CheckoutActivity : BaseActivity() {
         rbPickup.setOnClickListener { pilihFulfillment("Pickup at Store") }
         rbDelivery.setOnClickListener { pilihFulfillment("Delivery") }
 
-        findViewById<Button>(R.id.btnGosend).setOnClickListener { pilihKurir("GoSend") }
-        findViewById<Button>(R.id.btnGrab).setOnClickListener { pilihKurir("GrabExpress") }
+        btnGosend.setOnClickListener { pilihKurir("GoSend") }
+        btnGrab.setOnClickListener { pilihKurir("GrabExpress") }
+
+        btnAturAlamatProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
     }
 
     private fun pilihFulfillment(type: String) {
@@ -141,17 +193,70 @@ class CheckoutActivity : BaseActivity() {
         rbPickup.isChecked = pickup
         rbDelivery.isChecked = !pickup
         layoutDeliveryDetails.visibility = if (pickup) View.GONE else View.VISIBLE
+        updateTotal()
     }
 
     private fun pilihKurir(kurir: String) {
         deliveryCourier = kurir
-        val btnGosend = findViewById<Button>(R.id.btnGosend)
-        val btnGrab = findViewById<Button>(R.id.btnGrab)
         val gosendAktif = kurir == "GoSend"
         btnGosend.setBackgroundResource(if (gosendAktif) R.drawable.bg_chip_on else R.drawable.bg_chip_off)
         btnGosend.setTextColor(getColor(if (gosendAktif) R.color.white else R.color.green_dark))
         btnGrab.setBackgroundResource(if (gosendAktif) R.drawable.bg_chip_off else R.drawable.bg_chip_on)
         btnGrab.setTextColor(getColor(if (gosendAktif) R.color.green_dark else R.color.white))
+        updateTotal()
+    }
+
+    private fun refreshAlamatDanOngkir() {
+        val alamatProfile = AppPreferences.getProfileAddress(this).trim()
+        val prefs = getSharedPreferences("KemasDuluPrefs", Context.MODE_PRIVATE)
+        val rawLat = prefs.all["profile_lat"]
+        val rawLng = prefs.all["profile_lng"]
+        val lat = (rawLat as? Number)?.toDouble() ?: rawLat?.toString()?.toDoubleOrNull()
+        val lng = (rawLng as? Number)?.toDouble() ?: rawLng?.toString()?.toDoubleOrNull()
+
+        jarakKm = if (lat != null && lng != null && !(lat == 0.0 && lng == 0.0)) {
+            val hasil = FloatArray(1)
+            Location.distanceBetween(STORE_LAT, STORE_LNG, lat, lng, hasil)
+            (hasil[0] / 1000.0).coerceAtLeast(0.1)
+        } else {
+            null
+        }
+
+        if (alamatProfile.isBlank()) {
+            tvDeliveryAddress.text = "Alamat belum diatur. Silakan atur alamat di menu Profile terlebih dahulu."
+            tvDeliveryAddress.setTextColor(getColor(R.color.red_error))
+            tvDeliveryDistance.visibility = View.GONE
+            btnAturAlamatProfile.text = "Atur Alamat di Profile"
+        } else {
+            tvDeliveryAddress.text = alamatProfile
+            tvDeliveryAddress.setTextColor(getColor(R.color.green_dark))
+            btnAturAlamatProfile.text = "Ubah Alamat di Profile"
+            val km = jarakKm
+            if (km != null) {
+                tvDeliveryDistance.visibility = View.VISIBLE
+                tvDeliveryDistance.text = String.format(Locale("id", "ID"), "Jarak dari toko: %.1f km", km)
+            } else {
+                tvDeliveryDistance.visibility = View.GONE
+            }
+        }
+
+        btnGosend.text = "GoSend (${formatRupiah(hitungOngkirKurir("GoSend"))})"
+        btnGrab.text = "GrabExpress (${formatRupiah(hitungOngkirKurir("GrabExpress"))})"
+    }
+
+    private fun hitungOngkirKurir(kurir: String): Int {
+        val km = jarakKm
+        if (km == null) {
+            return if (kurir == "GrabExpress") ONGKIR_GRAB_DEFAULT else ONGKIR_GOSEND_DEFAULT
+        }
+        val extraKm = ceil((km - 4.0).coerceAtLeast(0.0)).toInt()
+        val tarifDasar = if (kurir == "GrabExpress") 11000 else 12000
+        return tarifDasar + extraKm * 2500
+    }
+
+    private fun hitungOngkir(): Int {
+        if (fulfillmentType == "Pickup at Store") return 0
+        return hitungOngkirKurir(deliveryCourier)
     }
 
     private fun setupMaps() {
@@ -163,7 +268,6 @@ class CheckoutActivity : BaseActivity() {
                 if (keAplikasiMaps.resolveActivity(packageManager) != null) {
                     startActivity(keAplikasiMaps)
                 } else {
-                    // Fallback: buka lewat browser jika Google Maps tidak terpasang
                     startActivity(Intent(Intent.ACTION_VIEW, uri))
                 }
             } catch (e: Exception) {
@@ -172,63 +276,18 @@ class CheckoutActivity : BaseActivity() {
         }
     }
 
-    // ================= IDENTITAS JAMINAN =================
+    // ================= SCAN IDENTITAS JAMINAN =================
 
     private fun setupIdentity() {
         btnUploadIdentity.setOnClickListener {
-            pickIdentityLauncher.launch(arrayOf("image/*"))
+            val intent = Intent(this, IdentityScannerActivity::class.java).apply {
+                putExtra(IdentityScannerActivity.EXTRA_IDENTITY_TYPE, identityType)
+            }
+            scanIdentityLauncher.launch(intent)
         }
         findViewById<AppCompatButton>(R.id.btnPreviewIdentity).setOnClickListener { tampilkanPreviewIdentitas() }
         findViewById<AppCompatButton>(R.id.btnDeleteIdentity).setOnClickListener { hapusIdentitas() }
         renderIdentity()
-    }
-
-    private fun prosesFotoIdentitas(uri: Uri) {
-        try {
-            val namaAsli = ambilNamaFile(uri) ?: "identitas_${System.currentTimeMillis()}"
-            val folder = File(filesDir, "identity_jaminan").apply { if (!exists()) mkdirs() }
-            val namaAman = namaAsli.replace(Regex("[^A-Za-z0-9._-]"), "_")
-            val tujuan = File(folder, "${System.currentTimeMillis()}_$namaAman")
-
-            contentResolver.openInputStream(uri)?.use { input ->
-                tujuan.outputStream().use { output ->
-                    var total = 0L
-                    val buffer = ByteArray(8 * 1024)
-                    while (true) {
-                        val dibaca = input.read(buffer)
-                        if (dibaca < 0) break
-                        total += dibaca
-                        if (total > MAKS_UKURAN_IDENTITAS) throw IOException("File terlalu besar")
-                        output.write(buffer, 0, dibaca)
-                    }
-                }
-            } ?: throw IOException("Tidak bisa membaca file")
-
-            // Validasi: file harus benar-benar gambar yang bisa didekode
-            if (!isGambarValid(tujuan)) {
-                tujuan.delete()
-                throw IOException("Bukan gambar yang valid")
-            }
-
-            hapusFileIdentitas()
-            identityFile = tujuan
-            identityName = namaAsli
-            renderIdentity()
-            simpanDraft()
-        } catch (e: Exception) {
-            Toast.makeText(this, getString(R.string.t_file_tidak_terbaca), Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun ambilNamaFile(uri: Uri): String? {
-        var nama: String? = null
-        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                if (index >= 0) nama = cursor.getString(index)
-            }
-        }
-        return nama
     }
 
     private fun isGambarValid(file: File?): Boolean {
@@ -244,7 +303,7 @@ class CheckoutActivity : BaseActivity() {
             layoutIdentityFile.visibility = View.VISIBLE
             btnUploadIdentity.visibility = View.GONE
             tvIdentityHint.visibility = View.GONE
-            tvIdentityFileName.text = getString(R.string.nama_file, identityName ?: file.name)
+            tvIdentityFileName.text = identityName ?: "Hasil Scan $identityType"
             ivIdentityThumb.setImageBitmap(loadSampledBitmap(file, 600, 400))
         } else {
             layoutIdentityFile.visibility = View.GONE
@@ -347,43 +406,79 @@ class CheckoutActivity : BaseActivity() {
             radio.setOnClickListener { pilihPembayaran(method) }
         }
 
-        renderTransferInfo()
+        val tombolBank = mapOf(
+            "BCA" to btnBankBca,
+            "BRI" to btnBankBri,
+            "Mandiri" to btnBankMandiri,
+            "BNI" to btnBankBni
+        )
+        tombolBank.forEach { (bank, tombol) ->
+            tombol.setOnClickListener {
+                pilihBank(bank, updateMethod = true)
+            }
+        }
+
+        pilihBank(selectedBank, updateMethod = false)
 
         btnCopyRekening.setOnClickListener {
-            val nomor = PaymentConfig.bankAccountNumber ?: return@setOnClickListener
+            val nomor = PaymentConfig.getBank(selectedBank).accountNumber
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("Nomor Rekening KemasDulu", nomor))
-            Toast.makeText(this, getString(R.string.t_rekening_disalin), Toast.LENGTH_SHORT).show()
+            clipboard.setPrimaryClip(ClipData.newPlainText("Nomor Virtual Account KemasDulu", nomor))
+            Toast.makeText(this, "Nomor VA $selectedBank disalin", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun pilihPembayaran(method: String) {
-        paymentMethod = method
-        daftarRadio.forEach { (nama, radio) -> radio.isChecked = nama == method }
-        layoutTransferInfo.visibility = if (method == "Transfer Bank") View.VISIBLE else View.GONE
+        val isTransfer = PaymentConfig.isTransferMethod(method)
+        paymentMethod = if (isTransfer) {
+            if (method.contains("-")) {
+                selectedBank = PaymentConfig.parseBankName(method)
+                method
+            } else {
+                "Transfer Bank - $selectedBank"
+            }
+        } else {
+            method
+        }
+        daftarRadio.forEach { (nama, radio) ->
+            radio.isChecked = if (nama == "Transfer Bank") isTransfer else nama == paymentMethod
+        }
+        layoutTransferInfo.visibility = if (isTransfer) View.VISIBLE else View.GONE
+        if (isTransfer) {
+            pilihBank(selectedBank, updateMethod = false)
+        }
+    }
+
+    private fun pilihBank(bank: String, updateMethod: Boolean) {
+        selectedBank = PaymentConfig.getBank(bank).bankName
+        if (updateMethod) {
+            paymentMethod = "Transfer Bank - $selectedBank"
+        }
+        val tombolBank = mapOf(
+            "BCA" to btnBankBca,
+            "BRI" to btnBankBri,
+            "Mandiri" to btnBankMandiri,
+            "BNI" to btnBankBni
+        )
+        tombolBank.forEach { (nama, tombol) ->
+            val aktif = nama == selectedBank
+            tombol.setBackgroundResource(if (aktif) R.drawable.bg_chip_on else R.drawable.bg_chip_off)
+            tombol.setTextColor(getColor(if (aktif) R.color.white else R.color.green_dark))
+        }
+        renderTransferInfo()
     }
 
     private fun renderTransferInfo() {
-        if (PaymentConfig.isTransferConfigured) {
-            tvTransferInfo.text = getString(
-                R.string.d_info_transfer,
-                PaymentConfig.bankName,
-                PaymentConfig.bankAccountNumber,
-                PaymentConfig.bankAccountHolder ?: "-"
-            )
-            btnCopyRekening.visibility = View.VISIBLE
-        } else {
-            // Jangan mengarang nama bank / nomor rekening.
-            tvTransferInfo.text = getString(R.string.d_info_transfer_kosong)
-            btnCopyRekening.visibility = View.GONE
-        }
+        val bank = PaymentConfig.getBank(selectedBank)
+        tvTransferVaNumber.text = bank.accountNumber
+        tvTransferInfo.text = "Bank ${bank.bankName} Virtual Account • a.n. ${bank.accountHolder}"
+        btnCopyRekening.visibility = View.VISIBLE
     }
 
     // ================= SYARAT & KETENTUAN =================
 
     private fun setupTerms() {
         cbTerms.setOnClickListener {
-            // CheckBox otomatis ter-toggle sebelum listener; jika baru dicentang, tampilkan dialog.
             if (cbTerms.isChecked) tampilkanTermsDialog()
         }
     }
@@ -399,7 +494,6 @@ class CheckoutActivity : BaseActivity() {
                 disetujui = true
                 cbTerms.isChecked = true
             }
-            // Menutup dialog dengan tombol back / tap di luar tetap dianggap belum setuju
             .setOnDismissListener {
                 if (!disetujui) cbTerms.isChecked = false
             }
@@ -416,7 +510,7 @@ class CheckoutActivity : BaseActivity() {
                 identityName = identityName,
                 fulfillmentType = fulfillmentType,
                 deliveryCourier = deliveryCourier,
-                deliveryAddress = etDeliveryAddress.text.toString(),
+                deliveryAddress = AppPreferences.getProfileAddress(this),
                 paymentMethod = paymentMethod,
                 pendingOrderId = pendingOrderId
             )
@@ -434,8 +528,10 @@ class CheckoutActivity : BaseActivity() {
 
         fulfillmentType = draft.fulfillmentType
         deliveryCourier = draft.deliveryCourier
-        etDeliveryAddress.setText(draft.deliveryAddress)
         paymentMethod = draft.paymentMethod
+        if (PaymentConfig.isTransferMethod(paymentMethod)) {
+            selectedBank = PaymentConfig.parseBankName(paymentMethod)
+        }
         pendingOrderId = draft.pendingOrderId
 
         pilihFulfillment(fulfillmentType)
@@ -448,8 +544,27 @@ class CheckoutActivity : BaseActivity() {
         val orderTertunda = pendingOrderId?.let { id ->
             AppPreferences.getOrders(this).find { it.orderId == id }
         }
-        val total = orderTertunda?.totalAmount
-            ?: CartStorage.items.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
+        if (orderTertunda != null) {
+            tvSubtotalCheckout.text = formatRupiah(orderTertunda.totalAmount)
+            tvShippingCheckout.text = "-"
+            tvAdminFeeCheckout.text = "-"
+            tvTotalCheckout.text = formatRupiah(orderTertunda.totalAmount)
+            return
+        }
+
+        val subtotal = CartStorage.selectedItems.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
+        val ongkir = hitungOngkir()
+        val total = subtotal + ongkir + ADMIN_FEE
+
+        tvSubtotalCheckout.text = formatRupiah(subtotal)
+        if (ongkir == 0) {
+            tvShippingCheckout.text = "Gratis"
+            tvShippingCheckout.setTextColor(getColor(R.color.green))
+        } else {
+            tvShippingCheckout.text = formatRupiah(ongkir)
+            tvShippingCheckout.setTextColor(getColor(R.color.green_dark))
+        }
+        tvAdminFeeCheckout.text = formatRupiah(ADMIN_FEE)
         tvTotalCheckout.text = formatRupiah(total)
     }
 
@@ -459,11 +574,8 @@ class CheckoutActivity : BaseActivity() {
         btnConfirmCheckout.setOnClickListener {
             if (isProcessing) return@setOnClickListener
 
-            // Cegah transaksi ganda: lanjutkan order lama HANYA jika keranjang sudah kosong
-            // (berarti order itu memang dibuat dari keranjang ini). Jika keranjang berisi
-            // item baru, ini checkout baru -> order lama diabaikan.
             val tertunda = pendingOrderId
-            if (tertunda != null && CartStorage.items.isEmpty()) {
+            if (tertunda != null && CartStorage.selectedItems.isEmpty()) {
                 val order = AppPreferences.getOrders(this).find { it.orderId == tertunda }
                 if (order != null && order.status != OrderModel.STATUS_CANCELLED) {
                     lanjutkanOrderTertunda(order)
@@ -485,23 +597,25 @@ class CheckoutActivity : BaseActivity() {
     }
 
     private fun validasiCheckout(): Boolean {
-        val alamat = etDeliveryAddress.text.toString().trim()
-        val masalah: Pair<Int, View?>? = when {
-            CartStorage.items.isEmpty() -> R.string.t_keranjang_kosong to null
-            fulfillmentType == "Delivery" && alamat.isEmpty() ->
-                R.string.v_alamat_kosong to etDeliveryAddress
+        val alamatProfile = AppPreferences.getProfileAddress(this).trim()
+        val masalah: Pair<String, View?>? = when {
+            CartStorage.selectedItems.isEmpty() ->
+                getString(R.string.t_keranjang_kosong) to null
+            fulfillmentType == "Delivery" && alamatProfile.isEmpty() ->
+                "Atur alamat pengiriman di menu Profile terlebih dahulu" to btnAturAlamatProfile
             identityFile == null || !(identityFile?.exists() ?: false) ->
-                R.string.v_identitas_kosong to btnUploadIdentity
+                getString(R.string.v_identitas_kosong) to btnUploadIdentity
             !isGambarValid(identityFile) ->
-                R.string.v_identitas_rusak to btnUploadIdentity
-            paymentMethod.isBlank() -> R.string.v_metode_kosong to null
+                getString(R.string.v_identitas_rusak) to btnUploadIdentity
+            paymentMethod.isBlank() ->
+                getString(R.string.v_metode_kosong) to null
             !cbTerms.isChecked ->
-                R.string.v_sk_belum to cbTerms
+                getString(R.string.v_sk_belum) to cbTerms
             else -> null
         }
 
         if (masalah != null) {
-            Toast.makeText(this, getString(masalah.first), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, masalah.first, Toast.LENGTH_LONG).show()
             masalah.second?.let { fokusKe(it) }
             return false
         }
@@ -533,54 +647,56 @@ class CheckoutActivity : BaseActivity() {
     }
 
     private fun buatPesanan(): OrderModel? {
-        if (CartStorage.items.isEmpty()) {
+        val itemsToCheckout = CartStorage.selectedItems
+        if (itemsToCheckout.isEmpty()) {
             Toast.makeText(this, getString(R.string.t_keranjang_kosong), Toast.LENGTH_SHORT).show()
             return null
         }
 
-        // Validasi stok terakhir sebelum stok dikurangi
-        val kurangStok = CartStorage.items.firstOrNull { it.qty > AppPreferences.getStock(this, it.nama) }
+        val kurangStok = itemsToCheckout.firstOrNull { it.qty > AppPreferences.getStock(this, it.nama) }
         if (kurangStok != null) {
             Toast.makeText(this, getString(R.string.t_stok_tidak_cukup_nama, kurangStok.nama), Toast.LENGTH_SHORT).show()
             return null
         }
 
-        val totalAmount = CartStorage.items.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
-        if (totalAmount <= 0) {
+        val subtotal = itemsToCheckout.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
+        if (subtotal <= 0) {
             Toast.makeText(this, getString(R.string.t_total_tidak_valid), Toast.LENGTH_SHORT).show()
             return null
         }
 
-        for (item in CartStorage.items) {
+        val totalAmount = subtotal + hitungOngkir() + ADMIN_FEE
+
+        for (item in itemsToCheckout) {
             val currentStock = AppPreferences.getStock(this, item.nama)
             val newStock = (currentStock - item.qty).coerceAtLeast(0)
             AppPreferences.setStock(this, item.nama, newStock)
         }
 
-        val alamat = etDeliveryAddress.text.toString().trim()
+        val alamatProfile = AppPreferences.getProfileAddress(this).trim()
         val addressOrStoreText = if (fulfillmentType == "Pickup at Store") {
             PaymentConfig.STORE_ADDRESS
         } else {
-            "$deliveryCourier: $alamat"
+            "$deliveryCourier: $alamatProfile"
         }
 
         val order = OrderModel(
             orderId = generateOrderId(),
-            items = CartStorage.items.toList(),
+            items = itemsToCheckout,
             totalAmount = totalAmount,
             fulfillmentType = fulfillmentType,
             addressOrStore = addressOrStoreText,
             paymentMethod = paymentMethod,
-            identityType = "Identitas Jaminan",
+            identityType = identityType,
             identityImageUri = identityFile?.absolutePath,
             status = OrderModel.STATUS_PREPARING,
             orderTimeMillis = System.currentTimeMillis(),
-            rentalDays = CartStorage.items.maxOfOrNull { it.durasiHari } ?: 1,
+            rentalDays = itemsToCheckout.maxOfOrNull { it.durasiHari } ?: 1,
             paymentStatus = OrderModel.PAYMENT_PENDING
         )
 
         AppPreferences.saveOrder(this, order)
-        CartStorage.items.clear()
+        CartStorage.removeSelected()
         return order
     }
 
@@ -603,6 +719,10 @@ class CheckoutActivity : BaseActivity() {
     }
 
     private companion object {
-        private const val MAKS_UKURAN_IDENTITAS = 20L * 1024 * 1024 // 20 MB
+        private const val ADMIN_FEE = 2000
+        private const val ONGKIR_GOSEND_DEFAULT = 15000
+        private const val ONGKIR_GRAB_DEFAULT = 14000
+        private const val STORE_LAT = -6.89806
+        private const val STORE_LNG = 107.63739
     }
 }

@@ -9,9 +9,17 @@ data class CartItem(
     var tanggalSewa: String,
     var durasiHari: Int,
     var tanggalMulaiMillis: Long,
-    var qty: Int = 1
+    var qty: Int = 1,
+    var isSelected: Boolean = true
 ) : Serializable
 
 object CartStorage {
     val items = mutableListOf<CartItem>()
+
+    val selectedItems: List<CartItem>
+        get() = items.filter { it.isSelected }
+
+    fun removeSelected() {
+        items.removeAll { it.isSelected }
+    }
 }

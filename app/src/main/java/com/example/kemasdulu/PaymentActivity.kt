@@ -10,9 +10,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
@@ -23,7 +21,7 @@ import java.util.Locale
 
 /**
  * Halaman pembayaran di antara Checkout dan Order Success.
- * Menampilkan QRIS / info transfer / info e-wallet sesuai metode yang dipilih.
+ * Menampilkan QRIS / info transfer VA / tombol buka aplikasi e-wallet sesuai metode yang dipilih.
  * Tanpa payment gateway, pembayaran tidak bisa diverifikasi otomatis,
  * sehingga tersedia tombol "Tandai Sudah Dibayar" (mode demo).
  */
@@ -65,36 +63,57 @@ class PaymentActivity : BaseActivity() {
         )
 
         val ivQris = findViewById<ImageView>(R.id.ivPaymentQris)
+        val tvVaNumber = findViewById<TextView>(R.id.tvPaymentVaNumber)
         val tvInfo = findViewById<TextView>(R.id.tvPaymentInfo)
         val btnCopyRekening = findViewById<AppCompatButton>(R.id.btnCopyRekening)
+        val btnOpenWallet = findViewById<AppCompatButton>(R.id.btnOpenWallet)
 
-        when (order.paymentMethod) {
-            "QRIS" -> {
+        ivQris.visibility = View.GONE
+        tvVaNumber.visibility = View.GONE
+        btnCopyRekening.visibility = View.GONE
+        btnOpenWallet.visibility = View.GONE
+
+        when {
+            order.paymentMethod == "QRIS" -> {
                 ivQris.visibility = View.VISIBLE
                 ivQris.setImageResource(PaymentConfig.qrisImage)
                 tvInfo.text = getString(R.string.d_info_qris)
             }
-            "Transfer Bank" -> {
-                if (PaymentConfig.isTransferConfigured) {
-                    tvInfo.text = getString(
-                        R.string.d_info_transfer,
-                        PaymentConfig.bankName,
-                        PaymentConfig.bankAccountNumber,
-                        PaymentConfig.bankAccountHolder ?: "-"
-                    )
-                    btnCopyRekening.visibility = View.VISIBLE
-                    btnCopyRekening.setOnClickListener {
-                        val nomor = PaymentConfig.bankAccountNumber ?: return@setOnClickListener
-                        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Nomor Rekening KemasDulu", nomor))
-                        Toast.makeText(this, getString(R.string.t_rekening_disalin), Toast.LENGTH_SHORT).show()
-                    }
-                } else {
-                    tvInfo.text = getString(R.string.d_info_transfer_kosong)
+            PaymentConfig.isTransferMethod(order.paymentMethod) -> {
+                val bank = PaymentConfig.getBank(PaymentConfig.parseBankName(order.paymentMethod))
+                tvVaNumber.visibility = View.VISIBLE
+                tvVaNumber.text = bank.accountNumber
+                tvInfo.text = getString(
+                    R.string.d_info_transfer,
+                    bank.bankName,
+                    bank.accountNumber,
+                    bank.accountHolder
+                )
+                btnCopyRekening.visibility = View.VISIBLE
+                btnCopyRekening.setOnClickListener {
+                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText("Nomor Virtual Account KemasDulu", bank.accountNumber))
+                    Toast.makeText(this, "Nomor VA ${bank.bankName} disalin", Toast.LENGTH_SHORT).show()
                 }
             }
             else -> {
                 tvInfo.text = getString(R.string.d_info_wallet_ada, order.paymentMethod)
+                if (PaymentConfig.walletPackages.containsKey(order.paymentMethod)) {
+                    btnOpenWallet.visibility = View.VISIBLE
+                    btnOpenWallet.text = "Buka Aplikasi ${order.paymentMethod}"
+                    btnOpenWallet.setOnClickListener {
+                        val launchIntent = PaymentConfig.walletLaunchIntent(this, order.paymentMethod)
+                        if (launchIntent != null) {
+                            startActivity(launchIntent)
+                        } else {
+                            Toast.makeText(
+                                this,
+                                getString(R.string.d_info_wallet_tidak, order.paymentMethod),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
             }
         }
     }
@@ -113,7 +132,8 @@ class PaymentActivity : BaseActivity() {
             .show()
     }
 
-    private fun lanjutKeSukses() {        AppPreferences.clearCheckoutDraft(this)
+    private fun lanjutKeSukses() {
+        AppPreferences.clearCheckoutDraft(this)
         startActivity(
             Intent(this, OrderSuccessActivity::class.java)
                 .putExtra(OrderSuccessActivity.EXTRA_ORDER_ID, order.orderId)
@@ -131,8 +151,6 @@ class PaymentActivity : BaseActivity() {
     }
 
     private fun keOrders() {
-        // Draft checkout tidak diperlukan lagi setelah keluar dari halaman pembayaran,
-        // supaya checkout berikutnya tidak membuka order lama.
         AppPreferences.clearCheckoutDraft(this)
         startActivity(Intent(this, OrdersActivity::class.java))
         finish()

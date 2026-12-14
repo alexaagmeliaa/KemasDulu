@@ -8,8 +8,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -293,106 +292,5 @@
         </LinearLayout>
 
     </ScrollView>
-
-    <!-- BOTTOM NAVIGATION -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="@color/cream_card"
-        android:elevation="8dp"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <!-- HOME -->
-        <LinearLayout
-            android:id="@+id/navHome"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                android:src="@drawable/ic_home"
-                android:contentDescription="@string/auto_021" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_021"
-                android:textColor="@color/green_dark"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- MY CART -->
-        <LinearLayout
-            android:id="@+id/navCart"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                android:src="@drawable/ic_cart"
-                android:contentDescription="@string/auto_006" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_006"
-                android:textColor="@color/green_dark"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- ORDERS -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                android:src="@drawable/ic_orders"
-                android:contentDescription="@string/auto_022" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_022"
-                android:textColor="@color/green_dark"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- PROFILE -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                android:src="@drawable/ic_profile"
-                android:contentDescription="@string/auto_023" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/auto_023"
-                android:textColor="@color/green_dark"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-    </LinearLayout>
 
 </LinearLayout>

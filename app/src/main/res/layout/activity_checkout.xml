@@ -271,7 +271,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- HIDDEN/EXPANDED DELIVERY CONFIG (GoSend/Grab & Address) -->
+                <!-- HIDDEN/EXPANDED DELIVERY CONFIG (GoSend/Grab & Alamat dari Profile) -->
                 <LinearLayout
                     android:id="@+id/layoutDeliveryDetails"
                     android:layout_width="match_parent"
@@ -297,7 +297,7 @@
                             android:layout_height="36dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_chip_on"
-                            android:text="@string/auto_034"
+                            android:text="GoSend"
                             android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:textSize="12sp" />
@@ -309,27 +309,54 @@
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_chip_off"
-                            android:text="@string/auto_035"
+                            android:text="GrabExpress"
                             android:textAllCaps="false"
                             android:textColor="@color/green_dark"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/etDeliveryAddress"
+                    <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="42dp"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_card"
-                        android:hint="@string/auto_036"
-                        android:inputType="textPostalAddress"
-                        android:paddingHorizontal="10dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Alamat Pengiriman (dari Profile)"
+                        android:textColor="@color/gray"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvDeliveryAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Alamat belum diatur di menu Profile"
                         android:textColor="@color/green_dark"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDeliveryDistance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/orange"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnAturAlamatProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_chip_off"
+                        android:text="Atur Alamat di Profile"
+                        android:textAllCaps="false"
+                        android:textColor="@color/green_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- UPLOAD IDENTITAS -->
+            <!-- SCAN IDENTITAS -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -352,17 +379,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:background="@drawable/bg_chip_off"
-                    android:text="@string/auto_038"
+                    android:text="Scan KTP / Kartu Pelajar / KTM"
                     android:textAllCaps="false"
                     android:textColor="@color/green_dark"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvIdentityHint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="@string/auto_039"
+                    android:text="Wajib scan langsung lewat kamera (KTP, Kartu Pelajar, atau Kartu Mahasiswa)"
                     android:textColor="@color/gray"
                     android:textSize="11sp" />
 
@@ -377,10 +405,11 @@
                     <ImageView
                         android:id="@+id/ivIdentityThumb"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
                         android:background="@drawable/bg_card"
                         android:contentDescription="@string/auto_040"
-                        android:scaleType="centerCrop" />
+                        android:scaleType="fitCenter" />
 
                     <TextView
                         android:id="@+id/tvIdentityFileName"
@@ -617,9 +646,86 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/auto_050"
+                    android:text="Pilih Bank Tujuan"
                     android:textColor="@color/green_dark"
                     android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnBankBca"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_on"
+                        android:text="BCA"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnBankBri"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_off"
+                        android:text="BRI"
+                        android:textAllCaps="false"
+                        android:textColor="@color/green_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnBankMandiri"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_off"
+                        android:text="Mandiri"
+                        android:textAllCaps="false"
+                        android:textColor="@color/green_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnBankBni"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_off"
+                        android:text="BNI"
+                        android:textAllCaps="false"
+                        android:textColor="@color/green_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Nomor Virtual Account (Mode Demo)"
+                    android:textColor="@color/gray"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvTransferVaNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="monospace"
+                    android:text="8808081234567890"
+                    android:textColor="@color/green_dark"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -634,13 +740,103 @@
                     android:id="@+id/btnCopyRekening"
                     android:layout_width="match_parent"
                     android:layout_height="38dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:background="@drawable/bg_chip_off"
-                    android:text="@string/auto_051"
+                    android:text="Salin Nomor Virtual Account"
                     android:textAllCaps="false"
                     android:textColor="@color/green_dark"
                     android:textSize="12sp"
-                    android:visibility="gone" />
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- RINGKASAN BIAYA -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Rincian Pembayaran"
+                    android:textColor="@color/green_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Subtotal Sewa"
+                        android:textColor="@color/gray"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvSubtotalCheckout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 0"
+                        android:textColor="@color/green_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Ongkos Kirim"
+                        android:textColor="@color/gray"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvShippingCheckout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Gratis"
+                        android:textColor="@color/green"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Biaya Layanan / Admin"
+                        android:textColor="@color/gray"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvAdminFeeCheckout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 2.000"
+                        android:textColor="@color/green_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- SYARAT & KETENTUAN -->

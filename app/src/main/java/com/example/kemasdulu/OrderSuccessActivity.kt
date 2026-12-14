@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.OrderLabels
@@ -20,7 +19,6 @@ class OrderSuccessActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_order_success)
 
-        // Ambil order dari penyimpanan lokal berdasarkan Order ID (bukan objek kompleks via Intent).
         val orderId = intent.getStringExtra(EXTRA_ORDER_ID)
         val order = if (orderId != null) {
             AppPreferences.getOrders(this).find { it.orderId == orderId }
@@ -51,27 +49,6 @@ class OrderSuccessActivity : BaseActivity() {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
             }
             startActivity(intentHome)
-            finish()
-        }
-
-        // Bottom navigation
-        findViewById<View>(R.id.navHome).setOnClickListener {
-            val intentHome = Intent(this, HomeActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            startActivity(intentHome)
-            finish()
-        }
-        findViewById<View>(R.id.navCart).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
-            finish()
-        }
-        findViewById<View>(R.id.navOrders).setOnClickListener {
-            startActivity(Intent(this, OrdersActivity::class.java))
-            finish()
-        }
-        findViewById<View>(R.id.navProfile).setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
             finish()
         }
     }
