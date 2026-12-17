@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_title">Metode Pembayaran</string>
+    <string name="pm_default_title">Metode Pembayaran Utama</string>
+    <string name="pm_default_desc">Otomatis terpilih saat Checkout. Tersimpan untuk akun ini.</string>
+    <string name="pm_qris">QRIS</string>
+    <string name="pm_transfer">Transfer Bank</string>
+    <string name="pm_gopay">GoPay</string>
+    <string name="pm_ovo">OVO</string>
+    <string name="pm_dana">DANA</string>
+    <string name="pm_default_saved">Metode utama diubah ke %1$s</string>
+    <string name="pm_wallet_title">Aplikasi E-Wallet di HP</string>
+    <string name="pm_wallet_desc">Cek apakah aplikasi e-wallet sudah terpasang di HP ini.</string>
+    <string name="pm_wallet_installed">Terpasang</string>
+    <string name="pm_wallet_missing">Belum terpasang</string>
+    <string name="pm_wallet_test">Tes Buka</string>
+    <string name="pm_wallet_missing_toast">Aplikasi %1$s belum terpasang di HP ini.</string>
+    <string name="pm_va_title">Rekening Transfer Bank</string>
+    <string name="pm_va_desc">Ketuk salah satu bank untuk menyalin nomor rekening.</string>
+    <string name="pm_va_copied">Nomor rekening %1$s disalin</string>
+    <string name="pm_demo_note">Status pembayaran tetap Belum Dibayar sampai ditandai lunas atau diverifikasi.</string>
+</resources>

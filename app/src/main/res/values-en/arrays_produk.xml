@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="product_desc">
+        <item>Lightweight double-layer tent for 2 people with a freestanding frame. Easy to carry and quick to pitch for hiking or relaxed camping.</item>
+        <item>A tent from a local brand for 2 people. A budget-friendly, comfortable choice for hiking or camping as a pair.</item>
+        <item>Premium Snow Peak tent for 4 people with generous space. Great for family camping or small groups.</item>
+        <item>A sturdy, spacious 4-person tent. Perfect for camping with friends or family at a friendly price.</item>
+        <item>Large tent for 8 people with plenty of room. Ideal for group camping, gatherings, or community events.</item>
+        <item>High-capacity 8-person tent from Eiger. Suited for group camping that needs space to gather and rest together.</item>
+        <item>A lightweight 5-liter hydration vest with a snug fit. Great for trail running and fast hiking with minimal gear.</item>
+        <item>A compact, comfortable 5-liter hydration pack. Fits water, snacks, and small items on short treks.</item>
+        <item>A lightweight 20-liter daypack from Osprey. Handy for day-trip climbs or one-day outdoor activities.</item>
+        <item>A 26-liter daypack with more room. Comfortable for a day hike carrying a jacket and provisions.</item>
+        <item>A 50-liter carrier with the Anti-Gravity back system that makes the load feel more comfortable. Suited for multi-day hikes.</item>
+        <item>A large-capacity carrier for multi-day trips. Fits a tent, sleeping bag, and supplies in a single pack.</item>
+        <item>An ultralight Rab sleeping bag with high warmth. Great for cold mountain nights and packs down small.</item>
+        <item>A warm Marmot sleeping bag for very cold temperatures. The right choice for high-altitude hikes.</item>
+        <item>A compact, lightweight sleeping mat. Protects your body from the cold ground while sleeping in the tent.</item>
+        <item>A lightweight, easy-to-carry MT500 trekking mat. Serves as a sleeping pad and insulation from the cold ground.</item>
+        <item>A lightweight inflatable pillow that folds small. Makes sleeping in the tent more comfortable without filling your bag.</item>
+        <item>Ultim Comfort sleeping gear from Decathlon, designed for a comfortable rest while camping.</item>
+        <item>A compact, lightweight portable gas stove. Handy for boiling water and cooking while hiking.</item>
+        <item>A foldable tabletop gas stove. Ideal for relaxed camping and cooking for small groups.</item>
+        <item>A lightweight, rust-resistant titanium cooker. Suited for boiling water, cooking noodles, or brewing hot drinks.</item>
+        <item>A camping cookware set with a compact design. Easy to carry and complete for cooking at the tent.</item>
+        <item>A 110-gram gas canister for gas stoves. Small size, perfect for short 1-2 day trips.</item>
+        <item>A 250-gram gas canister for gas stoves. A good choice for longer trips or larger groups.</item>
+        <item>A trekking pole that keeps you balanced and eases the load on your knees when climbing and descending.</item>
+        <item>A sturdy MT900 trekking pole that is comfortable to grip on long treks.</item>
+        <item>A lightweight headlamp for night climbs or pitching a tent, keeping your hands free.</item>
+        <item>A USB-rechargeable headlamp, handy because there are no batteries to replace.</item>
+        <item>High-cut hiking boots with a waterproof Gore-Tex lining. Stable and protective for your ankles on rough terrain.</item>
+        <item>Waterproof Gore-Tex hiking shoes that are light and agile on rocky or wet trails.</item>
+        <item>A premium hardshell jacket that is waterproof and windproof. Protects you from rain and extreme mountain weather.</item>
+        <item>A flexible, breathable waterproof jacket that is comfortable to move in while climbing.</item>
+        <item>A 13-liter waterproof bag that protects clothes and gadgets from rain or splashes.</item>
+        <item>A 25-liter waterproof bag with more room to keep your gear dry.</item>
+        <item>A carabiner for hanging and securing gear on your bag or tent.</item>
+        <item>A compact carabiner for hanging bottles, lights, or other small gear.</item>
+        <item>A medium-size ultralight rain cover that keeps the contents of your bag dry.</item>
+        <item>A rain cover for carrier or daypack bags that protects against rain and mud.</item>
+        <item>A multifunction tool with several functions in one grip. Useful for emergencies and camping needs.</item>
+        <item>A compact multifunction folding knife, handy for cutting food, rope, and camping needs.</item>
+        <item>A strong, versatile paracord rope. Great for rigging a flysheet, a clothesline, or tying down gear.</item>
+        <item>A versatile paracord rope for tying gear, making a clothesline, or adding tent guy lines.</item>
+    </string-array>
+</resources>

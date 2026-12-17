@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orders_tab_all">All</string>
+    <string name="orders_tab_ongoing">Ongoing</string>
+    <string name="orders_tab_completed">Completed</string>
+    <string name="orders_tab_cancelled">Cancelled</string>
+    <string name="empty_cancelled">No cancelled orders yet.</string>
+    <string name="wishlist_empty">Your wishlist is still empty.\nTap the heart icon on your favorite gear to save it here!</string>
+</resources>

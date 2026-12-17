@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_notif_desc">Ingatkan 1 hari sebelum jatuh tempo sewa (pukul 09.00)</string>
+    <string name="s_notif_on">Pengingat H-1 diaktifkan</string>
+    <string name="s_notif_off">Pengingat dinonaktifkan</string>
+    <string name="s_notif_izin_ditolak">Izin notifikasi ditolak. Aktifkan lewat pengaturan HP agar pengingat muncul.</string>
+    <string name="s_test_btn">Tes Pengingat (10 detik)</string>
+    <string name="s_test_dijadwalkan">Pengingat tes akan muncul sekitar 10 detik lagi. Tekan tombol Home dan tunggu sebentar.</string>
+    <string name="s_test_off">Aktifkan switch notifikasi terlebih dahulu.</string>
+    <string name="s_reset_btn">Reset Data Demo (Stok &amp; Riwayat Pesanan)</string>
+    <string name="s_reset_title">Reset Data Demo?</string>
+    <string name="s_reset_msg">Semua stok kembali ke 5, serta riwayat pesanan dan draft checkout akun ini akan dihapus. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="s_reset_ya">Ya, Reset</string>
+    <string name="s_batal">Batal</string>
+    <string name="s_demo_reset_all">Data demo di-reset! Stok kembali ke 5, riwayat pesanan dan draft akun ini dihapus.</string>
+    <string name="rem_channel_name">Pengingat Sewa</string>
+    <string name="rem_title">Pengingat Sewa KemasDulu</string>
+    <string name="rem_title_test">Pengingat Sewa KemasDulu (Tes)</string>
+    <string name="rem_text">Besok masa sewa %1$s berakhir. Siapkan pengembalian agar tidak kena denda Rp 25.000/hari.</string>
+    <string name="rem_text_generic">Besok masa sewa alat camp kamu berakhir. Siapkan pengembalian agar tidak kena denda Rp 25.000/hari.</string>
+    <string name="rem_more"> dan %1$d alat lainnya</string>
+</resources>

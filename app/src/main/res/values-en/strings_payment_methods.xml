@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_title">Payment Methods</string>
+    <string name="pm_default_title">Default Payment Method</string>
+    <string name="pm_default_desc">Automatically selected at Checkout. Saved for this account.</string>
+    <string name="pm_qris">QRIS</string>
+    <string name="pm_transfer">Bank Transfer</string>
+    <string name="pm_gopay">GoPay</string>
+    <string name="pm_ovo">OVO</string>
+    <string name="pm_dana">DANA</string>
+    <string name="pm_default_saved">Default method changed to %1$s</string>
+    <string name="pm_wallet_title">E-Wallet Apps on This Phone</string>
+    <string name="pm_wallet_desc">Check whether e-wallet apps are installed on this phone.</string>
+    <string name="pm_wallet_installed">Installed</string>
+    <string name="pm_wallet_missing">Not installed</string>
+    <string name="pm_wallet_test">Test Open</string>
+    <string name="pm_wallet_missing_toast">%1$s is not installed on this phone.</string>
+    <string name="pm_va_title">Bank Transfer Accounts</string>
+    <string name="pm_va_desc">Tap a bank to copy its account number.</string>
+    <string name="pm_va_copied">%1$s account number copied</string>
+    <string name="pm_demo_note">Payment status stays Unpaid until marked as paid or verified.</string>
+</resources>

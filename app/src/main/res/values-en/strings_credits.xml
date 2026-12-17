@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credit_title">Development Team</string>
+    <string name="credit_subtitle">This app was designed and developed by:</string>
+    <string name="credit_name_1">Arya Kusuma Dinata</string>
+    <string name="credit_nim_1">Student ID 1224005</string>
+    <string name="credit_name_2">Alexa Agmelia Rahayu</string>
+    <string name="credit_nim_2">Student ID 1224016</string>
+    <string name="credit_name_3">Muhammad Irfan Abdul Aziz Ramdani</string>
+    <string name="credit_nim_3">Student ID 1224014</string>
+    <string name="credit_campus">Informatics Engineering Study Program\nSTMIK Bandung</string>
+    <string name="credit_footer">\u00A9 2026 KemasDulu. All rights reserved.</string>
+</resources>

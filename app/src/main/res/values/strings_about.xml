@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Tentang KemasDulu</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_desc_title">Tentang Aplikasi</string>
+    <string name="about_desc">KemasDulu adalah aplikasi penyewaan perlengkapan camping dan hiking di Bandung. Pilih alat, atur durasi sewa, lakukan pembayaran, lalu ambil di toko atau minta diantar. Jadi kamu bisa berpetualang tanpa harus membeli peralatan mahal.</string>
+    <string name="about_store_title">Lokasi Toko</string>
+    <string name="about_btn_maps">Buka di Google Maps</string>
+    <string name="about_hours_title">Jam Operasional</string>
+    <string name="about_hours">Senin - Sabtu: 09.00 - 20.00 WIB\nMinggu: 10.00 - 16.00 WIB</string>
+    <string name="about_terms_title">Ringkasan Syarat &amp; Ketentuan Sewa</string>
+    <string name="about_terms_summary">\u2022 Wajib menyerahkan identitas jaminan asli (KTP, Kartu Pelajar, atau KTM) lewat scan di Checkout.\n\u2022 Durasi sewa dihitung per 24 jam sesuai durasi yang dipilih.\n\u2022 Alat wajib dijaga dan dikembalikan dalam kondisi baik sesuai batas waktu sewa.\n\u2022 Keterlambatan dikenakan denda Rp 25.000 per hari.\n\u2022 Kerusakan atau kehilangan menjadi tanggung jawab penyewa sesuai kebijakan sewa.\n\u2022 Periksa nominal dan metode pembayaran sebelum melanjutkan pesanan.</string>
+    <string name="about_btn_terms">Baca Syarat &amp; Ketentuan Lengkap</string>
+</resources>

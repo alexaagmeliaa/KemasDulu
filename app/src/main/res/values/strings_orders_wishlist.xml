@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orders_tab_all">Semua</string>
+    <string name="orders_tab_ongoing">Berjalan</string>
+    <string name="orders_tab_completed">Selesai</string>
+    <string name="orders_tab_cancelled">Dibatalkan</string>
+    <string name="empty_cancelled">Belum ada pesanan yang dibatalkan.</string>
+    <string name="wishlist_empty">Wishlist Anda masih kosong.\nKetuk ikon hati pada perlengkapan favorit untuk menyimpannya di sini!</string>
+</resources>

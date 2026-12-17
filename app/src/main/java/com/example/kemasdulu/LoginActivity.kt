@@ -1,0 +1,215 @@
+package com.example.kemasdulu
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
+import android.util.Patterns
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.BirthDatePicker
+import com.example.kemasdulu.utils.IdentityPreferences
+import com.example.kemasdulu.utils.PasswordUtils
+
+class LoginActivity : BaseActivity() {
+
+    private var isRegister = false
+    private var passwordTerlihat = false
+
+    /** Tanggal lahir terpilih saat Daftar, format yyyy-MM-dd (kosong jika belum dipilih). */
+    private var birthIso: String = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login)
+        setupLoginRegister()
+    }
+
+    private fun setupLoginRegister() {
+        val etName = findViewById<EditText>(R.id.etName)
+        val etEmail = findViewById<EditText>(R.id.etEmail)
+        val etPhone = findViewById<EditText>(R.id.etPhone)
+        val etNik = findViewById<EditText>(R.id.etNik)
+        val tvBirth = findViewById<TextView>(R.id.tvBirth)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val btnTogglePassword = findViewById<ImageView>(R.id.btnTogglePassword)
+
+        val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val tvSwitch = findViewById<TextView>(R.id.tvSwitch)
+        val tvTitle = findViewById<TextView>(R.id.tvTitle)
+        val tvSubtitle = findViewById<TextView>(R.id.tvSubtitle)
+
+        val prefs = getSharedPreferences("kemasdulu_auth", MODE_PRIVATE)
+
+        // 1. Toggle Visible / Invisible Password
+        btnTogglePassword.setOnClickListener {
+            passwordTerlihat = !passwordTerlihat
+            if (passwordTerlihat) {
+                etPassword.transformationMethod = HideReturnsTransformationMethod.getInstance()
+                btnTogglePassword.setImageResource(R.drawable.ic_eye_open)
+            } else {
+                etPassword.transformationMethod = PasswordTransformationMethod.getInstance()
+                btnTogglePassword.setImageResource(R.drawable.ic_eye_closed)
+            }
+            etPassword.setSelection(etPassword.text.length)
+        }
+
+        // 2. Kalender tanggal lahir
+        tvBirth.setOnClickListener {
+            BirthDatePicker.tampilkan(this, "REGISTER_BIRTH_PICKER", birthIso) { iso ->
+                birthIso = iso
+                tvBirth.text = BirthDatePicker.formatTampil(this, birthIso)
+            }
+        }
+
+        // 3. Mengatur tampilan Login <-> Register
+        fun updateScreen() {
+            val modeDaftar = if (isRegister) View.VISIBLE else View.GONE
+            etName.visibility = modeDaftar
+            etPhone.visibility = modeDaftar
+            etNik.visibility = modeDaftar
+            tvBirth.visibility = modeDaftar
+
+            etName.error = null
+            etEmail.error = null
+            etPhone.error = null
+            etNik.error = null
+            etPassword.error = null
+
+            if (isRegister) {
+                tvTitle.text = getString(R.string.login_title_daftar)
+                tvSubtitle.text = getString(R.string.login_subtitle_daftar)
+                btnLogin.text = getString(R.string.login_btn_daftar)
+                tvSwitch.text = getString(R.string.login_switch_ke_login)
+            } else {
+                tvTitle.text = getString(R.string.login_title_masuk)
+                tvSubtitle.text = getString(R.string.login_subtitle_masuk)
+                btnLogin.text = getString(R.string.login_btn_masuk)
+                tvSwitch.text = getString(R.string.login_switch_ke_daftar)
+            }
+        }
+
+        // 4. Klik teks bawah untuk pindah Login <-> Register
+        tvSwitch.setOnClickListener {
+            isRegister = !isRegister
+            updateScreen()
+        }
+
+        // 5. Klik tombol Login / Daftar
+        btnLogin.setOnClickListener {
+            val name = etName.text.toString().trim()
+            val email = etEmail.text.toString().trim()
+            val phone = etPhone.text.toString().trim()
+            val nik = etNik.text.toString().trim()
+            val password = etPassword.text.toString()
+
+            if (isRegister) {
+                val errorList = mutableListOf<String>()
+
+                if (name.isEmpty()) {
+                    etName.error = getString(R.string.x_err_name)
+                    errorList.add(getString(R.string.d_err_nama))
+                }
+                if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    etEmail.error = getString(R.string.x_err_email)
+                    errorList.add(getString(R.string.d_err_email))
+                }
+                if (phone.isEmpty() || phone.length < 9) {
+                    etPhone.error = getString(R.string.x_err_phone)
+                    errorList.add(getString(R.string.d_err_telepon))
+                }
+                if (nik.isEmpty()) {
+                    etNik.error = getString(R.string.ep_err_nik_empty)
+                    errorList.add(getString(R.string.d_err_nik))
+                } else if (!IdentityPreferences.isNikValid(nik)) {
+                    etNik.error = getString(R.string.ep_err_nik_format)
+                    errorList.add(getString(R.string.d_err_nik))
+                }
+                if (!IdentityPreferences.isBirthValid(birthIso)) {
+                    errorList.add(getString(R.string.d_err_birth))
+                }
+                if (password.length < 6) {
+                    etPassword.error = getString(R.string.x_err_password)
+                    errorList.add(getString(R.string.d_err_password))
+                }
+
+                if (errorList.isNotEmpty()) {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.d_persyaratan_title))
+                        .setMessage(getString(R.string.d_persyaratan_msg, errorList.joinToString("\n")))
+                        .setPositiveButton("OK", null)
+                        .show()
+                    return@setOnClickListener
+                }
+
+                // Register berhasil -> simpan akun & langsung kembali ke Login
+                prefs.edit()
+                    .putBoolean("has_account", true)
+                    .putString("user_name", name)
+                    .putString("user_email", email)
+                    .putString("user_phone", phone)
+                    .putString("user_password", PasswordUtils.encode(password))
+                    .apply()
+
+                // NIK & tanggal lahir langsung masuk ke profil akun yang baru dibuat
+                IdentityPreferences.save(this, nik, birthIso)
+
+                isRegister = false
+                updateScreen()
+                etEmail.setText(email)
+                etPassword.setText("")
+                etNik.setText("")
+                birthIso = ""
+                tvBirth.text = ""
+
+            } else {
+                if (email.isEmpty() || password.isEmpty()) {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.d_login_gagal))
+                        .setMessage(getString(R.string.d_login_kosong))
+                        .setPositiveButton("OK", null)
+                        .show()
+                    return@setOnClickListener
+                }
+
+                // Cek apakah sudah pernah Register di perangkat ini
+                if (!prefs.getBoolean("has_account", false)) {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.d_akun_belum))
+                        .setMessage(getString(R.string.d_akun_belum_msg))
+                        .setPositiveButton(getString(R.string.d_daftar_sekarang)) { _, _ ->
+                            isRegister = true
+                            updateScreen()
+                        }
+                        .setNegativeButton(getString(R.string.d_batal), null)
+                        .show()
+                    return@setOnClickListener
+                }
+
+                // Cocokkan email & password dengan data Register
+                val savedEmail = prefs.getString("user_email", "")
+                if (!email.equals(savedEmail, ignoreCase = true) || !PasswordUtils.verify(this, password)) {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.d_login_gagal))
+                        .setMessage(getString(R.string.d_login_salah))
+                        .setPositiveButton(getString(R.string.d_coba_lagi), null)
+                        .show()
+                    return@setOnClickListener
+                }
+
+                AppPreferences.setLoggedIn(this, true)
+                Toast.makeText(this, getString(R.string.t_login_berhasil), Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, HomeActivity::class.java))
+                finish()
+            }
+        }
+
+        updateScreen()
+    }
+}

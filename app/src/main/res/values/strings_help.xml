@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_title">Bantuan &amp; Dukungan</string>
+    <string name="help_faq_title">Pertanyaan Umum</string>
+    <string name="help_faq_desc">Ketuk pertanyaan untuk melihat jawabannya.</string>
+
+    <string name="faq_q1">Bagaimana cara menyewa alat camp?</string>
+    <string name="faq_a1">1. Pilih alat di Beranda atau Kategori, lalu atur tanggal mulai dan durasi sewa di halaman detail.\n2. Tambahkan ke keranjang, lalu tekan Checkout.\n3. Pilih Ambil di Toko atau Antar ke Alamat, scan identitas jaminan, dan pilih metode pembayaran.\n4. Setujui Syarat &amp; Ketentuan, lalu lakukan pembayaran.\n5. Pantau pesananmu di menu Pesanan Saya.</string>
+
+    <string name="faq_q2">Apa bedanya Ambil di Toko dan Antar ke Alamat?</string>
+    <string name="faq_a2">Ambil di Toko: ambil sendiri di toko KemasDulu, gratis ongkir.\n\nAntar ke Alamat: alat diantar lewat GoSend atau GrabExpress ke alamat di Profil. Ongkir dihitung dari jarak toko ke alamatmu, jadi pastikan alamat sudah diatur di menu Profil sebelum Checkout.</string>
+
+    <string name="faq_q3">Metode pembayaran apa saja yang tersedia?</string>
+    <string name="faq_a3">QRIS, Transfer Bank (BNI, BCA, atau SeaBank), GoPay, OVO, dan DANA. Kamu bisa menyimpan metode utama di Profil &gt; Metode Pembayaran agar otomatis terpilih saat Checkout. Setiap transaksi dikenakan biaya admin Rp 2.000.</string>
+
+    <string name="faq_q4">Identitas apa yang dibutuhkan sebagai jaminan?</string>
+    <string name="faq_a4">KTP, Kartu Pelajar, atau Kartu Tanda Mahasiswa (KTM). Identitas discan langsung lewat kamera di halaman Checkout, harus asli, jelas, dan terbaca. Data identitas hanya digunakan untuk verifikasi penyewaan.</string>
+
+    <string name="faq_q5">Bagaimana aturan denda keterlambatan?</string>
+    <string name="faq_a5">Barang wajib dikembalikan sesuai batas waktu sewa. Jika terlambat, dikenakan denda Rp 25.000 per hari. Denda dibayar lewat menu Pesanan Saya sebelum pesanan bisa diselesaikan. Agar aman, aktifkan pengingat H-1 di menu Pengaturan.</string>
+
+    <string name="help_contact_title">Masih butuh bantuan?</string>
+    <string name="help_contact_desc">Hubungi tim customer service KemasDulu.</string>
+    <string name="help_btn_wa">Chat WhatsApp CS</string>
+    <string name="help_btn_email">Kirim Email ke CS</string>
+    <string name="help_wa_message">Halo KemasDulu, saya %1$s (%2$s). Saya butuh bantuan terkait penyewaan alat camp.</string>
+    <string name="help_email_subject">Bantuan Aplikasi KemasDulu</string>
+    <string name="help_email_body">Halo tim KemasDulu,\n\nNama: %1$s\nEmail akun: %2$s\n\nSaya ingin bertanya tentang: </string>
+    <string name="help_no_app">Tidak ada aplikasi yang bisa membuka ini di HP kamu.</string>
+</resources>

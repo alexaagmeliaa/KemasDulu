@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bank_copied">%1$s account number copied</string>
+    <string name="bank_number_label">Destination Account Number</string>
+    <string name="bank_copy_number">Copy Account Number</string>
+    <string name="bank_copy_short">Copy Account No.</string>
+    <string name="bank_transfer_fine">Bank Transfer</string>
+    <string name="bank_no_account_placeholder">Account No.: -</string>
+    <string name="bank_info_line">Bank %1$s \u2022 Account name: %2$s</string>
+    <string name="fine_bank_info">Bank %1$s\nAccount No.: %2$s\nAccount Name: %3$s</string>
+</resources>

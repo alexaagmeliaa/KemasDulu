@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_title">Help &amp; Support</string>
+    <string name="help_faq_title">Frequently Asked Questions</string>
+    <string name="help_faq_desc">Tap a question to see the answer.</string>
+
+    <string name="faq_q1">How do I rent camping gear?</string>
+    <string name="faq_a1">1. Pick an item from Home or Categories, then set the start date and rental duration on the detail page.\n2. Add it to the cart, then tap Checkout.\n3. Choose Pickup or Delivery, scan your guarantee ID, and pick a payment method.\n4. Accept the Terms &amp; Conditions, then make the payment.\n5. Track your order in My Orders.</string>
+
+    <string name="faq_q2">What is the difference between Pickup and Delivery?</string>
+    <string name="faq_a2">Pickup: collect the gear yourself at the KemasDulu store, no shipping fee.\n\nDelivery: the gear is delivered by GoSend or GrabExpress to the address in your Profile. The shipping fee depends on the distance from the store to your address, so make sure your address is set in Profile before Checkout.</string>
+
+    <string name="faq_q3">Which payment methods are available?</string>
+    <string name="faq_a3">QRIS, Bank Transfer (BNI, BCA, or SeaBank), GoPay, OVO, and DANA. You can save a default method in Profile &gt; Payment Methods so it is selected automatically at Checkout. Each transaction has a Rp 2,000 admin fee.</string>
+
+    <string name="faq_q4">What ID is required as a guarantee?</string>
+    <string name="faq_a4">A KTP, Student Card, or University Student Card (KTM). The ID is scanned with the camera on the Checkout page and must be genuine, clear, and readable. Your ID data is only used to verify the rental.</string>
+
+    <string name="faq_q5">What is the late return fine?</string>
+    <string name="faq_a5">Items must be returned by the end of the rental period. Late returns are fined Rp 25,000 per day. The fine is paid from My Orders before the order can be completed. To stay safe, turn on the H-1 reminder in Settings.</string>
+
+    <string name="help_contact_title">Still need help?</string>
+    <string name="help_contact_desc">Contact the KemasDulu customer service team.</string>
+    <string name="help_btn_wa">Chat WhatsApp CS</string>
+    <string name="help_btn_email">Email CS</string>
+    <string name="help_wa_message">Hello KemasDulu, I am %1$s (%2$s). I need help with my camping gear rental.</string>
+    <string name="help_email_subject">KemasDulu App Support</string>
+    <string name="help_email_body">Hello KemasDulu team,\n\nName: %1$s\nAccount email: %2$s\n\nI would like to ask about: </string>
+    <string name="help_no_app">No app on your phone can open this.</string>
+</resources>

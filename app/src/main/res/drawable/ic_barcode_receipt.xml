@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="48dp"
+    android:viewportWidth="240"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/green_dark"
+        android:pathData="M2,0h3v48h-3z M7,0h1.5v48h-1.5z M11,0h4v48h-4z M17,0h2v48h-2z M21,0h1.5v48h-1.5z M25,0h3.5v48h-3.5z M31,0h1.5v48h-1.5z M35,0h2.5v48h-2.5z M40,0h4v48h-4z M46,0h1.5v48h-1.5z M50,0h2v48h-2z M55,0h3v48h-3z M60,0h1.5v48h-1.5z M64,0h4v48h-4z M70,0h2v48h-2z M74,0h1.5v48h-1.5z M78,0h3.5v48h-3.5z M84,0h2v48h-2z M88,0h1.5v48h-1.5z M92,0h4v48h-4z M98,0h1.5v48h-1.5z M102,0h3v48h-3z M107,0h2v48h-2z M112,0h1.5v48h-1.5z M116,0h3.5v48h-3.5z M122,0h2v48h-2z M126,0h1.5v48h-1.5z M130,0h4v48h-4z M136,0h2v48h-2z M140,0h1.5v48h-1.5z M144,0h3v48h-3z M149,0h2.5v48h-2.5z M154,0h1.5v48h-1.5z M158,0h4v48h-4z M164,0h1.5v48h-1.5z M168,0h2.5v48h-2.5z M173,0h3v48h-3z M178,0h1.5v48h-1.5z M182,0h4v48h-4z M188,0h2v48h-2z M192,0h1.5v48h-1.5z M196,0h3.5v48h-3.5z M202,0h2v48h-2z M206,0h1.5v48h-1.5z M210,0h4v48h-4z M216,0h1.5v48h-1.5z M220,0h3v48h-3z M225,0h2v48h-2z M229,0h1.5v48h-1.5z M233,0h4v48h-4z" />
+</vector>

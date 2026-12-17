@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ep_section_identity">Identity Details</string>
+    <string name="ep_section_identity_desc">Required for rental verification. Your data is stored on this phone only.</string>
+    <string name="ep_label_nik">National ID Number (NIK, 16 digits) *</string>
+    <string name="ep_hint_nik">As shown on your ID card</string>
+    <string name="ep_label_birth">Date of Birth *</string>
+    <string name="ep_hint_birth">Select date of birth</string>
+    <string name="ep_birth_title">Select Date of Birth</string>
+    <string name="ep_age_inline">%1$d years old</string>
+    <string name="ep_err_nik_empty">NIK is required</string>
+    <string name="ep_err_nik_format">NIK must be 16 digits with a valid province code</string>
+    <string name="ep_err_birth">Date of birth is required</string>
+    <string name="ep_err_birth_range">Invalid date of birth (age must be between 10 and 100)</string>
+    <string name="reg_hint_nik">NIK (16 digits, as on your ID card)</string>
+    <string name="reg_hint_birth">Date of Birth</string>
+    <string name="d_err_nik">• NIK is empty or invalid (16 digits)</string>
+    <string name="d_err_birth">• Date of birth is empty or invalid</string>
+    <string name="id_dialog_title">Complete Your Identity Details</string>
+    <string name="id_dialog_msg">Before renting, please complete your NIK and date of birth in Edit Profile.</string>
+    <string name="id_dialog_go">Complete Now</string>
+</resources>

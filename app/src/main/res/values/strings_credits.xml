@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credit_title">Tim Pengembang</string>
+    <string name="credit_subtitle">Aplikasi ini dirancang dan dikembangkan oleh:</string>
+    <string name="credit_name_1">Arya Kusuma Dinata</string>
+    <string name="credit_nim_1">NIM 1224005</string>
+    <string name="credit_name_2">Alexa Agmelia Rahayu</string>
+    <string name="credit_nim_2">NIM 1224016</string>
+    <string name="credit_name_3">Muhammad Irfan Abdul Aziz Ramdani</string>
+    <string name="credit_nim_3">NIM 1224014</string>
+    <string name="credit_campus">Program Studi Teknik Informatika\nSTMIK Bandung</string>
+    <string name="credit_footer">\u00A9 2026 KemasDulu. Seluruh hak cipta dilindungi.</string>
+</resources>

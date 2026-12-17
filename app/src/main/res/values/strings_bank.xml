@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bank_copied">Nomor rekening %1$s disalin</string>
+    <string name="bank_number_label">Nomor Rekening Tujuan</string>
+    <string name="bank_copy_number">Salin Nomor Rekening</string>
+    <string name="bank_copy_short">Salin No. Rekening</string>
+    <string name="bank_transfer_fine">Transfer Bank</string>
+    <string name="bank_no_account_placeholder">No. Rekening: -</string>
+    <string name="bank_info_line">Bank %1$s \u2022 a.n. %2$s</string>
+    <string name="fine_bank_info">Bank %1$s\nNo. Rekening: %2$s\na.n. %3$s</string>
+</resources>

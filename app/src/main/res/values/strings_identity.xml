@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ep_section_identity">Data Identitas</string>
+    <string name="ep_section_identity_desc">Wajib diisi untuk verifikasi penyewaan. Data hanya disimpan di HP ini.</string>
+    <string name="ep_label_nik">NIK (16 digit) *</string>
+    <string name="ep_hint_nik">Sesuai KTP</string>
+    <string name="ep_label_birth">Tanggal Lahir *</string>
+    <string name="ep_hint_birth">Pilih tanggal lahir</string>
+    <string name="ep_birth_title">Pilih Tanggal Lahir</string>
+    <string name="ep_age_inline">%1$d tahun</string>
+    <string name="ep_err_nik_empty">NIK wajib diisi</string>
+    <string name="ep_err_nik_format">NIK harus 16 digit angka dengan kode provinsi yang valid</string>
+    <string name="ep_err_birth">Tanggal lahir wajib diisi</string>
+    <string name="ep_err_birth_range">Tanggal lahir tidak valid (umur harus 10 sampai 100 tahun)</string>
+    <string name="reg_hint_nik">NIK (16 digit, sesuai KTP)</string>
+    <string name="reg_hint_birth">Tanggal Lahir</string>
+    <string name="d_err_nik">• NIK belum diisi atau tidak valid (16 digit)</string>
+    <string name="d_err_birth">• Tanggal lahir belum diisi atau tidak valid</string>
+    <string name="id_dialog_title">Lengkapi Data Identitas</string>
+    <string name="id_dialog_msg">Sebelum menyewa, lengkapi dulu NIK dan tanggal lahir di Edit Profil.</string>
+    <string name="id_dialog_go">Lengkapi Sekarang</string>
+</resources>

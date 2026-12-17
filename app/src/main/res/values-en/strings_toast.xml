@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="t_stok_kurang">Not enough stock (%1$d left)</string>
+    <string name="t_stok_tidak_cukup_nama">Stock for %1$s is not enough!</string>
+    <string name="t_denda_dibayar">Fine paid successfully. Order completed!</string>
+    <string name="t_keranjang_kosong">Your cart is still empty!</string>
+    <string name="t_tanggal_lewat">Some rental dates have passed, please reschedule!</string>
+    <string name="t_tidak_ada_app_lokasi">No app can open this location</string>
+    <string name="t_file_tidak_terbaca">File cannot be read. Choose another photo.</string>
+    <string name="t_foto_dihapus">Identity photo deleted</string>
+    <string name="t_preview_tidak_tersedia">Preview is not available for this file</string>
+    <string name="t_rekening_disalin">Account number copied</string>
+    <string name="t_total_tidak_valid">Total payment is not valid!</string>
+    <string name="t_foto_disesuaikan">Profile photo adjusted.</string>
+    <string name="t_crop_gagal">Crop failed: %1$s</string>
+    <string name="t_field_wajib">All fields are required!</string>
+    <string name="t_profil_diperbarui">Profile updated successfully!</string>
+    <string name="t_crop_tidak_tersedia">The crop feature is not available on this device.</string>
+    <string name="t_login_berhasil">Login successful!</string>
+    <string name="t_pending_verifikasi">Payment not verified. Status: Unpaid (Pending).</string>
+    <string name="t_order_tidak_ada">Order not found</string>
+    <string name="t_lunas_demo">Payment marked as paid (demo mode).</string>
+    <string name="t_pilih_tanggal">Select a rental date in the calendar first</string>
+    <string name="t_ditambahkan">%1$s added to cart!</string>
+    <string name="t_alamat_toko">Store Address: %1$s</string>
+    <string name="t_metode_aktif">Active Payment Methods: GoPay, OVO, DANA, Transfer</string>
+    <string name="t_support">Contact KemasDulu Support at support@kemasdulu.com</string>
+    <string name="t_about">KemasDulu v1.0 - Rent. Explore. Story.</string>
+    <string name="t_logout">Logged out successfully</string>
+    <string name="t_notif_diperbarui">Notification setting updated</string>
+    <string name="t_demo_reset">Demo data reset! All stock back to 5.</string>
+    <string name="t_password_diubah">Password changed successfully.</string>
+    <string name="t_siap_diambil">Order is ready for pickup/delivery!</string>
+    <string name="t_sedang_berlangsung">Order is ongoing (rented)</string>
+    <string name="t_tidak_bisa_batal">The order cannot be cancelled at this status</string>
+    <string name="t_dibatalkan">Order cancelled. Stock returned.</string>
+    <string name="t_pesanan_selesai">Order completed. Stock returned.</string>
+    <string name="t_maks_hari">Maximum rental is %1$d days</string>
+
+    <!-- Checkout validation messages -->
+    <string name="v_alamat_kosong">Enter your delivery address first!</string>
+    <string name="v_identitas_kosong">Upload your guarantee identity photo first!</string>
+    <string name="v_identitas_rusak">Identity file cannot be read. Upload the photo again.</string>
+    <string name="v_metode_kosong">Choose a payment method!</string>
+    <string name="v_sk_belum">Read and agree to the Terms &amp; Conditions first!</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_notif_desc">Remind you 1 day before the rental due date (at 9:00 AM)</string>
+    <string name="s_notif_on">H-1 reminder enabled</string>
+    <string name="s_notif_off">Reminder disabled</string>
+    <string name="s_notif_izin_ditolak">Notification permission denied. Enable it in phone settings so reminders can appear.</string>
+    <string name="s_test_btn">Test Reminder (10 seconds)</string>
+    <string name="s_test_dijadwalkan">The test reminder will appear in about 10 seconds. Press Home and wait a moment.</string>
+    <string name="s_test_off">Please turn on the notification switch first.</string>
+    <string name="s_reset_btn">Reset Demo Data (Stock &amp; Order History)</string>
+    <string name="s_reset_title">Reset Demo Data?</string>
+    <string name="s_reset_msg">All stock goes back to 5, and this account\'s order history and checkout draft will be deleted. This cannot be undone.</string>
+    <string name="s_reset_ya">Yes, Reset</string>
+    <string name="s_batal">Cancel</string>
+    <string name="s_demo_reset_all">Demo data reset! Stock is back to 5, and this account\'s order history and draft were deleted.</string>
+    <string name="rem_channel_name">Rental Reminders</string>
+    <string name="rem_title">KemasDulu Rental Reminder</string>
+    <string name="rem_title_test">KemasDulu Rental Reminder (Test)</string>
+    <string name="rem_text">Your rental of %1$s ends tomorrow. Prepare the return to avoid the Rp 25,000/day fine.</string>
+    <string name="rem_text_generic">Your camping gear rental ends tomorrow. Prepare the return to avoid the Rp 25,000/day fine.</string>
+    <string name="rem_more"> and %1$d other items</string>
+</resources>

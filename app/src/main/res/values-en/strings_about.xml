@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">About KemasDulu</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_desc_title">About the App</string>
+    <string name="about_desc">KemasDulu is a camping and hiking gear rental app in Bandung. Pick your gear, set the rental duration, pay, then pick it up at the store or have it delivered. Go on your adventure without buying expensive equipment.</string>
+    <string name="about_store_title">Store Location</string>
+    <string name="about_btn_maps">Open in Google Maps</string>
+    <string name="about_hours_title">Opening Hours</string>
+    <string name="about_hours">Monday - Saturday: 09:00 AM - 08:00 PM (WIB)\nSunday: 10:00 AM - 04:00 PM (WIB)</string>
+    <string name="about_terms_title">Rental Terms &amp; Conditions Summary</string>
+    <string name="about_terms_summary">\u2022 A genuine guarantee ID (KTP, Student Card, or KTM) must be provided by scanning it at Checkout.\n\u2022 Rental duration is counted per 24 hours based on the selected duration.\n\u2022 Gear must be taken care of and returned in good condition before the rental period ends.\n\u2022 Late returns are fined Rp 25,000 per day.\n\u2022 Damage or loss is the renter\'s responsibility according to the rental policy.\n\u2022 Check the amount and payment method before continuing your order.</string>
+    <string name="about_btn_terms">Read Full Terms &amp; Conditions</string>
+</resources>
