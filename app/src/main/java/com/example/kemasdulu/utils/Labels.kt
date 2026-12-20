@@ -66,6 +66,8 @@ object Labels {
 
     /** Deskripsi produk sesuai bahasa; jika produk tidak ditemukan, pakai teks cadangan. */
     fun deskripsi(context: Context, namaProduk: String, cadangan: String): String {
+        // Deskripsi yang diubah admin dipakai apa adanya.
+        if (ProductStore.hasDescriptionOverride(context, namaProduk)) return cadangan
         val index = ProductRepository.allProducts.indexOfFirst { it.nama == namaProduk }
         val daftar = context.resources.getStringArray(R.array.product_desc)
         return if (index in daftar.indices) daftar[index] else cadangan

@@ -7,8 +7,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.kemasdulu.models.ProductRepository
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.ProductStore
 
 class WishlistActivity : BaseActivity() {
 
@@ -27,7 +27,7 @@ class WishlistActivity : BaseActivity() {
 
     private fun loadWishlist() {
         val wishlistNames = AppPreferences.getWishlist(this)
-        val wishlistProduk = ProductRepository.allProducts.filter { wishlistNames.contains(it.nama) }
+        val wishlistProduk = ProductStore.getVisible(this).filter { wishlistNames.contains(it.nama) }
 
         val rvProducts = findViewById<RecyclerView>(R.id.rvProducts)
         val tvEmpty = findViewById<TextView>(R.id.tvEmptyWishlist)

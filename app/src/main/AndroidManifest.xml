@@ -63,6 +63,12 @@
         <activity android:name=".HelpActivity" />
         <activity android:name=".AboutActivity" />
 
+        <!-- Panel admin -->
+        <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".AdminProductsActivity" />
+        <activity android:name=".AdminOrdersActivity" />
+        <activity android:name=".AdminUsersActivity" />
+
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"
             android:screenOrientation="portrait"

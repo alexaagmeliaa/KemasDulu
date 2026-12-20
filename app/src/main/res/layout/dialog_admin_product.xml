@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <EditText
+            android:id="@+id/etAdminProductName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/admin_product_name"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvAdminCategoryLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/admin_product_category"
+            android:textColor="@color/gray"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spAdminProductCategory"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="2dp" />
+
+        <EditText
+            android:id="@+id/etAdminProductType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/admin_product_type"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAdminProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/admin_product_price"
+            android:inputType="number"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAdminProductStock"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/admin_product_stock"
+            android:inputType="number"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAdminProductDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:gravity="top"
+            android:hint="@string/admin_product_description"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:padding="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/switchAdminProductHidden"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/admin_product_hidden_switch"
+            android:textColor="@color/green_dark"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvAdminProductError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/red_error"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

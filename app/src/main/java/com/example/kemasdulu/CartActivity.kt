@@ -114,6 +114,7 @@ class CartActivity : BaseActivity() {
         }
 
         updateCartBadge()
+        CartStorage.save(this)
     }
 
     private fun bukaKalenderUlang(position: Int, onDone: () -> Unit) {

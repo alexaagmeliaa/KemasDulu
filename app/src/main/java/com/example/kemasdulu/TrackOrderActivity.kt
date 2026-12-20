@@ -43,7 +43,6 @@ class TrackOrderActivity : BaseActivity() {
 
     private lateinit var order: OrderModel
     private val handler = Handler(Looper.getMainLooper())
-    private var statusRunnable: Runnable? = null
     private var etaRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +58,6 @@ class TrackOrderActivity : BaseActivity() {
         }
 
         updateUI()
-        jadwalkanSiapDiambil()
         setupButtons()
     }
 
@@ -79,23 +77,6 @@ class TrackOrderActivity : BaseActivity() {
             return AppPreferences.getOrders(this).find { it.orderId == orderId }
         }
         return intent.serializable<OrderModel>("EXTRA_ORDER")
-    }
-
-    /** Demo admin: tanpa backend, status "Siap Diambil" muncul otomatis setelah 7 detik.
-     *  Hanya berjalan jika pembayaran sudah diselesaikan. */
-    private fun jadwalkanSiapDiambil() {
-        if (order.status != OrderModel.STATUS_PREPARING) return
-        if (order.paymentStatus != OrderModel.PAYMENT_PAID) return
-        statusRunnable?.let { handler.removeCallbacks(it) }
-        statusRunnable = Runnable {
-            if (order.status == OrderModel.STATUS_PREPARING) {
-                order.status = OrderModel.STATUS_READY
-                AppPreferences.updateOrder(this, order)
-                updateUI()
-                Toast.makeText(this, getString(R.string.t_siap_diambil), Toast.LENGTH_LONG).show()
-            }
-        }
-        handler.postDelayed(statusRunnable!!, 7000)
     }
 
     private fun setupButtons() {
@@ -535,7 +516,6 @@ class TrackOrderActivity : BaseActivity() {
                 order.paymentStatus = OrderModel.PAYMENT_PAID
                 AppPreferences.updateOrder(this, order)
                 updateUI()
-                jadwalkanSiapDiambil()
                 Toast.makeText(this, getString(R.string.t_lunas_demo), Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton(getString(R.string.d_batal), null)
@@ -569,7 +549,7 @@ class TrackOrderActivity : BaseActivity() {
     private fun returnStock() {
         for (item in order.items) {
             val currentStock = AppPreferences.getStock(this, item.nama)
-            val newStock = (currentStock + item.qty).coerceAtMost(5)
+            val newStock = (currentStock + item.qty).coerceAtMost(AppPreferences.MAX_STOK)
             AppPreferences.setStock(this, item.nama, newStock)
         }
     }
@@ -959,7 +939,6 @@ class TrackOrderActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        statusRunnable?.let { handler.removeCallbacks(it) }
         etaRunnable?.let { handler.removeCallbacks(it) }
     }
 

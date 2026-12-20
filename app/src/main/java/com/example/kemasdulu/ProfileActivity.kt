@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.ImageStorage
 import java.io.File
@@ -18,8 +19,16 @@ class ProfileActivity : BaseActivity() {
 
         val tvName = findViewById<TextView>(R.id.tvProfileName)
         val tvEmail = findViewById<TextView>(R.id.tvProfileEmail)
+        val tvRole = findViewById<TextView>(R.id.tvProfileRole)
         tvName.text = AppPreferences.getProfileName(this)
         tvEmail.text = AppPreferences.getProfileEmail(this)
+
+        val isAdmin = AccountStore.isAdmin(this)
+        tvRole.text = getString(if (isAdmin) R.string.role_admin else R.string.role_user)
+        findViewById<View>(R.id.menuAdminPanel).visibility = if (isAdmin) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.menuAdminPanel).setOnClickListener {
+            startActivity(Intent(this, AdminDashboardActivity::class.java))
+        }
 
         findViewById<ImageView>(R.id.ivProfileAvatar).setOnClickListener {
             startActivity(Intent(this, EditProfileActivity::class.java))
@@ -51,7 +60,7 @@ class ProfileActivity : BaseActivity() {
         }
 
         findViewById<TextView>(R.id.btnLogout).setOnClickListener {
-            AppPreferences.setLoggedIn(this, false)
+            AccountStore.logout(this)
             Toast.makeText(this, getString(R.string.t_logout), Toast.LENGTH_SHORT).show()
             val intent = Intent(this, LoginActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
@@ -68,6 +77,10 @@ class ProfileActivity : BaseActivity() {
         updateCartBadge()
         findViewById<TextView>(R.id.tvProfileName).text = AppPreferences.getProfileName(this)
         findViewById<TextView>(R.id.tvProfileEmail).text = AppPreferences.getProfileEmail(this)
+        val isAdmin = AccountStore.isAdmin(this)
+        findViewById<TextView>(R.id.tvProfileRole).text =
+            getString(if (isAdmin) R.string.role_admin else R.string.role_user)
+        findViewById<View>(R.id.menuAdminPanel).visibility = if (isAdmin) View.VISIBLE else View.GONE
         val avatar = findViewById<ImageView>(R.id.ivProfileAvatar)
         val path = AppPreferences.getProfileImage(this)
         val file = path?.let { File(it) }

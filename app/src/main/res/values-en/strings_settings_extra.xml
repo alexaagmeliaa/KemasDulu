@@ -12,7 +12,7 @@
     <string name="s_reset_msg">All stock goes back to 5, and this account\'s order history and checkout draft will be deleted. This cannot be undone.</string>
     <string name="s_reset_ya">Yes, Reset</string>
     <string name="s_batal">Cancel</string>
-    <string name="s_demo_reset_all">Demo data reset! Stock is back to 5, and this account\'s order history and draft were deleted.</string>
+    <string name="s_demo_reset_all">Demo data reset! Stock is back to 5, and every account\'s orders, drafts, and cart were cleared.</string>
     <string name="rem_channel_name">Rental Reminders</string>
     <string name="rem_title">KemasDulu Rental Reminder</string>
     <string name="rem_title_test">KemasDulu Rental Reminder (Test)</string>

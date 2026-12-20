@@ -35,6 +35,7 @@ import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.PaymentConfig
 import com.example.kemasdulu.utils.PaymentPreferences
+import com.example.kemasdulu.utils.ProductStore
 import java.io.File
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -613,9 +614,14 @@ class CheckoutActivity : BaseActivity() {
 
     private fun validasiCheckout(): Boolean {
         val alamatProfile = AppPreferences.getProfileAddress(this).trim()
+        val produkNonaktif = CartStorage.selectedItems.firstOrNull {
+            !ProductStore.isAvailable(this, it.nama)
+        }
         val masalah: Pair<String, View?>? = when {
             CartStorage.selectedItems.isEmpty() ->
                 getString(R.string.t_keranjang_kosong) to null
+            produkNonaktif != null ->
+                getString(R.string.v_produk_nonaktif, produkNonaktif.nama) to null
             fulfillmentType == "Delivery" && alamatProfile.isEmpty() ->
                 getString(R.string.x_co_set_addr_first) to btnAturAlamatProfile
             identityFile == null || !(identityFile?.exists() ?: false) ->
@@ -712,6 +718,7 @@ class CheckoutActivity : BaseActivity() {
 
         AppPreferences.saveOrder(this, order)
         CartStorage.removeSelected()
+        CartStorage.save(this)
         return order
     }
 

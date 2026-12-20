@@ -15,8 +15,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.kemasdulu.models.ProductRepository
 import com.example.kemasdulu.models.Produk
+import com.example.kemasdulu.utils.ProductStore
 
 class ProductListActivity : BaseActivity() {
 
@@ -54,8 +54,8 @@ class ProductListActivity : BaseActivity() {
         }
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
 
-        // 1. Seluruh 42 data produk KemasDulu (satu sumber data: ProductRepository)
-        val semuaProduk = ProductRepository.allProducts
+        // 1. Seluruh data produk KemasDulu (termasuk produk tambahan admin)
+        val semuaProduk = ProductStore.getVisible(this)
 
         // 2. Saring produk sesuai kategori yang dipilih
         produkKategori = if (kategoriDipilih.equals("All", ignoreCase = true)) {

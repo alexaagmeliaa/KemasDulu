@@ -10,6 +10,28 @@ Aplikasi Android penyewaan perlengkapan camping dan hiking (**Sewa. Jelajah. Cer
 - **Product Catalog List**: Katalog berisi 42 produk dengan filter chip dinamis per jenis, pencarian produk, dan tombol favorit.
 - **Product Detail**: Foto produk (*tap* untuk tampilan layar penuh), deskripsi & spesifikasi, pemilihan tanggal selesai sewa lewat kalender (`MaterialDatePicker`) dengan perhitungan durasi hari dan total estimasi otomatis, serta tombol *Add to Cart*.
 - **My Cart**: Daftar item sewa, ubah jumlah (`+` / `-`), hapus item, dan perhitungan total harga otomatis.
+- **Role Admin**: Akun admin khusus dengan panel untuk mengelola produk, pesanan seluruh pengguna, dan akun pengguna. Lihat bagian [Panel Admin](#panel-admin-role-baru).
+
+## Panel Admin (Role Baru)
+
+Aplikasi sekarang punya dua role akun: **Pelanggan** (`user`) dan **Admin** (`admin`).
+
+Akun admin bawaan (dibuat otomatis):
+
+| Email | Password |
+|---|---|
+| `admin@kemasdulu.com` | `admin123` |
+
+Di layar login ada petunjuk admin yang bisa diketuk untuk mengisi email & password otomatis. Setelah login sebagai admin, aplikasi langsung membuka **Panel Admin**.
+
+Halaman khusus admin:
+- **Panel Admin** (`AdminDashboardActivity`) - ringkasan jumlah produk, pengguna, pesanan, dan pendapatan.
+- **Kelola Produk** (`AdminProductsActivity`) - tambah produk, ubah harga/stok/deskripsi, sembunyikan produk dari toko, dan atur ulang katalog.
+- **Kelola Pesanan** (`AdminOrdersActivity`) - melihat pesanan dari semua akun, mengubah status, menandai lunas/belum dibayar, dan menghapus pesanan.
+- **Kelola Pengguna** (`AdminUsersActivity`) - menjadikan admin/pelanggan, reset password, blokir akun, dan hapus akun beserta datanya.
+- **Pengaturan Aplikasi** - bahasa, notifikasi, dan reset data demo.
+
+Menu **Panel Admin** juga muncul di halaman Profil saat login sebagai admin. Akun & role disimpan lokal di `SharedPreferences` (`kemasdulu_auth`), sedangkan perubahan katalog admin di `kemasdulu_admin`.
 
 ## Cara Menjalankan Proyek
 1. Clone repository ini atau buka folder proyek di **Android Studio**.

@@ -16,8 +16,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.example.kemasdulu.models.CartStorage
+import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AppPreferences
-import com.example.kemasdulu.utils.PasswordUtils
+import com.example.kemasdulu.utils.ProductStore
 import com.example.kemasdulu.utils.ReminderScheduler
 
 class SettingsActivity : BaseActivity() {
@@ -77,9 +79,14 @@ class SettingsActivity : BaseActivity() {
                     val selected = languages[which]
                     AppPreferences.setLanguage(this, selected)
                     dialog.dismiss()
-                    // Mulai ulang dari Home agar seluruh layar memakai bahasa baru
+                    // Mulai ulang dari Home (atau Panel Admin) agar seluruh layar memakai bahasa baru
+                    val tujuan = if (AccountStore.isAdmin(this)) {
+                        AdminDashboardActivity::class.java
+                    } else {
+                        HomeActivity::class.java
+                    }
                     startActivity(
-                        Intent(this, HomeActivity::class.java)
+                        Intent(this, tujuan)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     )
                     finish()
@@ -108,19 +115,10 @@ class SettingsActivity : BaseActivity() {
 
     /** Stok kembali ke 5 + hapus riwayat order & draft checkout milik akun yang sedang aktif. */
     private fun resetDataDemo() {
-        val allProducts = listOf(
-            "Naturehike Cloud Up 2", "Eiger Bayan 2P", "Snow Peak Land Nest", "Eiger X-Santalum", "Naturehike Cape", "Eiger Novus Guardian",
-            "Salomon ADV SKIN 5", "adidas Terrex Multi Climacool 5L", "Osprey Sportlite 20", "Osprey Hikelite 26", "Osprey Atmos AG 50", "Osprey Kestrel LT 65",
-            "Rab Mythic Ultra", "Marmot Lithium", "Snow Peak Compact Mat", "Decathlon Forclaz MT500", "Naturehike Inflatable Pillow", "Decathlon Ultim Comfort",
-            "Snow Peak GigaPower Stove 2.0", "Naturehike Snowfield G01", "Snow Peak Trek 900 Titanium", "Naturehike TrailCook Cookset", "Snow Peak GigaPower 110", "Snow Peak GigaPower 250",
-            "Eiger Javelin", "Decathlon Forclaz MT900", "Eiger Monocle 350", "Decathlon Forclaz HL500 USB V3", "Salomon Quest 4 GTX", "Salomon X Ultra Alpine GTX",
-            "Arc'teryx Beta AR", "Rab Kinetic 2.0",
-            "Eiger Dry Bag 13L", "Naturehike Dry Bag 25L", "Eiger A11098KW", "Eiger A2448-S", "Osprey Ultralight Medium", "The North Face Pack Rain Cover",
-            "Eiger Iron Crow Multy Tool", "Eiger Bishop 6119", "Paracord Product 01", "Paracord Product 02"
-        )
+        val allProducts = ProductStore.getAll(this).map { it.nama }
         AppPreferences.resetAllStock(this, allProducts)
-        AppPreferences.clearOrders(this)
-        AppPreferences.clearCheckoutDraft(this)
+        AppPreferences.resetAllUserData(this)
+        CartStorage.items.clear()
         ReminderScheduler.refresh(this)
         Toast.makeText(this, getString(R.string.s_demo_reset_all), Toast.LENGTH_LONG).show()
     }
@@ -142,7 +140,7 @@ class SettingsActivity : BaseActivity() {
                 val error = isi.findViewById<TextView>(R.id.tvPasswordError)
 
                 val pesan = when {
-                    !PasswordUtils.verify(this, lama) -> getString(R.string.pw_err_old)
+                    !AccountStore.verifyCurrentPassword(this, lama) -> getString(R.string.pw_err_old)
                     baru.length < 6 -> getString(R.string.pw_err_short)
                     baru != ulang -> getString(R.string.pw_err_match)
                     else -> null
@@ -152,7 +150,7 @@ class SettingsActivity : BaseActivity() {
                     error.text = pesan
                     error.visibility = View.VISIBLE
                 } else {
-                    PasswordUtils.save(this, baru)
+                    AccountStore.changePassword(this, lama, baru)
                     Toast.makeText(this, getString(R.string.t_password_diubah), Toast.LENGTH_SHORT).show()
                     dialog.dismiss()
                 }

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Role -->
+    <string name="role_admin">Admin</string>
+    <string name="role_user">Customer</string>
+
+    <!-- Demo admin login -->
+    <string name="login_admin_hint">Demo admin: admin@kemasdulu.com / admin123\n(tap to autofill)</string>
+    <string name="d_email_terdaftar">Email is already registered. Use another email or log in.</string>
+    <string name="d_akun_diblokir">This account is blocked by an admin. Contact the KemasDulu administrator.</string>
+
+    <!-- Admin dashboard -->
+    <string name="admin_dashboard_title">Admin Panel</string>
+    <string name="admin_dashboard_subtitle">Manage the KemasDulu catalog, orders, and users.</string>
+    <string name="admin_logout">Log out</string>
+    <string name="admin_access_denied">Access denied. This page is for admins only.</string>
+    <string name="admin_stat_products">Products</string>
+    <string name="admin_stat_users">Users</string>
+    <string name="admin_stat_orders">Orders</string>
+    <string name="admin_stat_revenue">Revenue</string>
+    <string name="admin_section_manage">Manage App</string>
+    <string name="admin_menu_products">Manage Products</string>
+    <string name="admin_menu_products_sub">Add products, change prices, stock, and status</string>
+    <string name="admin_menu_orders">Manage Orders</string>
+    <string name="admin_menu_orders_sub">Monitor and update every order status</string>
+    <string name="admin_menu_users">Manage Users</string>
+    <string name="admin_menu_users_sub">Set roles, reset passwords, block accounts</string>
+    <string name="admin_menu_settings">App Settings</string>
+    <string name="admin_menu_settings_sub">Language, notifications, and demo data reset</string>
+    <string name="admin_view_store">View Store</string>
+
+    <!-- Common -->
+    <string name="admin_save">Save</string>
+    <string name="admin_delete">Delete</string>
+    <string name="admin_close">Close</string>
+    <string name="admin_cancel">Cancel</string>
+    <string name="admin_confirm">Yes, Continue</string>
+    <string name="admin_manage">Manage</string>
+    <string name="admin_back">Back</string>
+
+    <!-- Products -->
+    <string name="admin_products_title">Manage Products</string>
+    <string name="admin_products_search">Search products...</string>
+    <string name="admin_add_product">Add</string>
+    <string name="admin_add_product_title">New Product</string>
+    <string name="admin_edit_product_title">Edit Product</string>
+    <string name="admin_reset_catalog">Reset catalog</string>
+    <string name="admin_reset_catalog_title">Reset Catalog?</string>
+    <string name="admin_reset_catalog_msg">All price and description changes, added products, and inactive status will be removed.</string>
+    <string name="admin_catalog_reset">Catalog restored to its initial state.</string>
+    <string name="admin_product_name">Product name</string>
+    <string name="admin_product_category">Category</string>
+    <string name="admin_product_type">Type</string>
+    <string name="admin_product_price">Rental price per day (Rp)</string>
+    <string name="admin_product_stock">Stock</string>
+    <string name="admin_product_description">Description</string>
+    <string name="admin_product_hidden_switch">Hide from store</string>
+    <string name="admin_product_stock_label">Stock: %1$d</string>
+    <string name="admin_product_hidden">Inactive</string>
+    <string name="admin_product_active">Active</string>
+    <string name="admin_product_custom">Custom</string>
+    <string name="admin_product_invalid">Complete the product data correctly.</string>
+    <string name="admin_product_duplicate">Product name is already used.</string>
+    <string name="admin_product_saved">Product updated.</string>
+    <string name="admin_product_added">New product added.</string>
+    <string name="admin_product_removed">Product removed from the catalog.</string>
+    <string name="admin_product_delete_title">Delete Product?</string>
+    <string name="admin_product_delete_msg">%1$s will be removed from the catalog.</string>
+    <string name="admin_empty_products">No products yet.</string>
+
+    <!-- Orders -->
+    <string name="admin_orders_title">Manage Orders</string>
+    <string name="admin_filter_all">All</string>
+    <string name="admin_filter_active">Active</string>
+    <string name="admin_filter_completed">Completed</string>
+    <string name="admin_filter_cancelled">Cancelled</string>
+    <string name="admin_order_owner">Account: %1$s</string>
+    <string name="admin_order_items">%1$d item(s)</string>
+    <string name="admin_order_manage_title">Manage Order</string>
+    <string name="admin_order_change_status">Change Order Status</string>
+    <string name="admin_order_choose_status">Choose a new status</string>
+    <string name="admin_order_mark_paid">Mark as Paid</string>
+    <string name="admin_order_mark_unpaid">Mark as Unpaid</string>
+    <string name="admin_order_cancel_payment">Cancel Payment</string>
+    <string name="admin_order_delete">Delete Order</string>
+    <string name="admin_order_delete_title">Delete Order?</string>
+    <string name="admin_order_delete_msg">Order %1$s will be permanently deleted.</string>
+    <string name="admin_order_deleted">Order deleted.</string>
+    <string name="admin_order_status_changed">Order status updated.</string>
+    <string name="admin_order_payment_changed">Payment status updated.</string>
+    <string name="admin_empty_orders">No orders yet.</string>
+
+    <!-- Users -->
+    <string name="admin_users_title">Manage Users</string>
+    <string name="admin_users_search">Search name or email...</string>
+    <string name="admin_user_banned">Blocked</string>
+    <string name="admin_user_you">You</string>
+    <string name="admin_user_manage_title">Manage User</string>
+    <string name="admin_user_promote">Make Admin</string>
+    <string name="admin_user_demote">Make Customer</string>
+    <string name="admin_user_reset_pw">Reset Password</string>
+    <string name="admin_user_block">Block Account</string>
+    <string name="admin_user_unblock">Unblock Account</string>
+    <string name="admin_user_delete">Delete Account</string>
+    <string name="admin_user_delete_title">Delete Account?</string>
+    <string name="admin_user_delete_msg">Account %1$s will be permanently deleted.</string>
+    <string name="admin_user_deleted">Account deleted.</string>
+    <string name="admin_user_role_changed">User role updated.</string>
+    <string name="admin_user_blocked">Account blocked.</string>
+    <string name="admin_user_unblocked">Account unblocked.</string>
+    <string name="admin_reset_pw_title">Reset Password</string>
+    <string name="admin_reset_pw_hint">New password (min. 6 characters)</string>
+    <string name="admin_reset_pw_done">Password reset successfully.</string>
+    <string name="admin_reset_pw_short">Password must be at least 6 characters.</string>
+    <string name="admin_empty_users">No users yet.</string>
+
+    <!-- Profile -->
+    <string name="profile_admin_panel">Admin Panel</string>
+</resources>

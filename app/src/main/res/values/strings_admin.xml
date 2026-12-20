@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Role -->
+    <string name="role_admin">Admin</string>
+    <string name="role_user">Pelanggan</string>
+
+    <!-- Login admin demo -->
+    <string name="login_admin_hint">Admin demo: admin@kemasdulu.com / admin123\n(ketuk untuk mengisi otomatis)</string>
+    <string name="d_email_terdaftar">Email sudah terdaftar. Gunakan email lain atau login.</string>
+    <string name="d_akun_diblokir">Akun ini diblokir oleh admin. Hubungi administrator KemasDulu.</string>
+
+    <!-- Dashboard admin -->
+    <string name="admin_dashboard_title">Panel Admin</string>
+    <string name="admin_dashboard_subtitle">Kelola katalog, pesanan, dan pengguna KemasDulu.</string>
+    <string name="admin_logout">Keluar</string>
+    <string name="admin_access_denied">Akses ditolak. Halaman ini khusus admin.</string>
+    <string name="admin_stat_products">Produk</string>
+    <string name="admin_stat_users">Pengguna</string>
+    <string name="admin_stat_orders">Pesanan</string>
+    <string name="admin_stat_revenue">Pendapatan</string>
+    <string name="admin_section_manage">Kelola Aplikasi</string>
+    <string name="admin_menu_products">Kelola Produk</string>
+    <string name="admin_menu_products_sub">Tambah, ubah harga, stok, dan status produk</string>
+    <string name="admin_menu_orders">Kelola Pesanan</string>
+    <string name="admin_menu_orders_sub">Pantau dan ubah status semua pesanan</string>
+    <string name="admin_menu_users">Kelola Pengguna</string>
+    <string name="admin_menu_users_sub">Atur role, reset password, blokir akun</string>
+    <string name="admin_menu_settings">Pengaturan Aplikasi</string>
+    <string name="admin_menu_settings_sub">Bahasa, notifikasi, dan reset data demo</string>
+    <string name="admin_view_store">Lihat Toko</string>
+
+    <!-- Umum -->
+    <string name="admin_save">Simpan</string>
+    <string name="admin_delete">Hapus</string>
+    <string name="admin_close">Tutup</string>
+    <string name="admin_cancel">Batal</string>
+    <string name="admin_confirm">Ya, Lanjutkan</string>
+    <string name="admin_manage">Kelola</string>
+    <string name="admin_back">Kembali</string>
+
+    <!-- Produk -->
+    <string name="admin_products_title">Kelola Produk</string>
+    <string name="admin_products_search">Cari produk...</string>
+    <string name="admin_add_product">Tambah</string>
+    <string name="admin_add_product_title">Produk Baru</string>
+    <string name="admin_edit_product_title">Ubah Produk</string>
+    <string name="admin_reset_catalog">Atur ulang katalog</string>
+    <string name="admin_reset_catalog_title">Atur Ulang Katalog?</string>
+    <string name="admin_reset_catalog_msg">Semua perubahan harga, deskripsi, produk tambahan, dan status nonaktif akan dihapus.</string>
+    <string name="admin_catalog_reset">Katalog dikembalikan ke kondisi awal.</string>
+    <string name="admin_product_name">Nama produk</string>
+    <string name="admin_product_category">Kategori</string>
+    <string name="admin_product_type">Jenis</string>
+    <string name="admin_product_price">Harga sewa per hari (Rp)</string>
+    <string name="admin_product_stock">Stok</string>
+    <string name="admin_product_description">Deskripsi</string>
+    <string name="admin_product_hidden_switch">Sembunyikan dari toko</string>
+    <string name="admin_product_stock_label">Stok: %1$d</string>
+    <string name="admin_product_hidden">Nonaktif</string>
+    <string name="admin_product_active">Aktif</string>
+    <string name="admin_product_custom">Tambahan</string>
+    <string name="admin_product_invalid">Lengkapi data produk dengan benar.</string>
+    <string name="admin_product_duplicate">Nama produk sudah dipakai.</string>
+    <string name="admin_product_saved">Produk berhasil diperbarui.</string>
+    <string name="admin_product_added">Produk baru berhasil ditambahkan.</string>
+    <string name="admin_product_removed">Produk dihapus dari katalog.</string>
+    <string name="admin_product_delete_title">Hapus Produk?</string>
+    <string name="admin_product_delete_msg">%1$s akan dihapus dari katalog.</string>
+    <string name="admin_empty_products">Belum ada produk.</string>
+
+    <!-- Pesanan -->
+    <string name="admin_orders_title">Kelola Pesanan</string>
+    <string name="admin_filter_all">Semua</string>
+    <string name="admin_filter_active">Aktif</string>
+    <string name="admin_filter_completed">Selesai</string>
+    <string name="admin_filter_cancelled">Batal</string>
+    <string name="admin_order_owner">Akun: %1$s</string>
+    <string name="admin_order_items">%1$d item</string>
+    <string name="admin_order_manage_title">Kelola Pesanan</string>
+    <string name="admin_order_change_status">Ubah Status Pesanan</string>
+    <string name="admin_order_choose_status">Pilih status baru</string>
+    <string name="admin_order_mark_paid">Tandai Lunas</string>
+    <string name="admin_order_mark_unpaid">Tandai Belum Dibayar</string>
+    <string name="admin_order_cancel_payment">Batalkan Pembayaran</string>
+    <string name="admin_order_delete">Hapus Pesanan</string>
+    <string name="admin_order_delete_title">Hapus Pesanan?</string>
+    <string name="admin_order_delete_msg">Pesanan %1$s akan dihapus permanen.</string>
+    <string name="admin_order_deleted">Pesanan dihapus.</string>
+    <string name="admin_order_status_changed">Status pesanan diperbarui.</string>
+    <string name="admin_order_payment_changed">Status pembayaran diperbarui.</string>
+    <string name="admin_empty_orders">Belum ada pesanan.</string>
+
+    <!-- Pengguna -->
+    <string name="admin_users_title">Kelola Pengguna</string>
+    <string name="admin_users_search">Cari nama atau email...</string>
+    <string name="admin_user_banned">Diblokir</string>
+    <string name="admin_user_you">Anda</string>
+    <string name="admin_user_manage_title">Kelola Pengguna</string>
+    <string name="admin_user_promote">Jadikan Admin</string>
+    <string name="admin_user_demote">Jadikan Pelanggan</string>
+    <string name="admin_user_reset_pw">Reset Password</string>
+    <string name="admin_user_block">Blokir Akun</string>
+    <string name="admin_user_unblock">Buka Blokir</string>
+    <string name="admin_user_delete">Hapus Akun</string>
+    <string name="admin_user_delete_title">Hapus Akun?</string>
+    <string name="admin_user_delete_msg">Akun %1$s akan dihapus permanen.</string>
+    <string name="admin_user_deleted">Akun dihapus.</string>
+    <string name="admin_user_role_changed">Role pengguna diperbarui.</string>
+    <string name="admin_user_blocked">Akun diblokir.</string>
+    <string name="admin_user_unblocked">Blokir akun dibuka.</string>
+    <string name="admin_reset_pw_title">Reset Password</string>
+    <string name="admin_reset_pw_hint">Password baru (min. 6 karakter)</string>
+    <string name="admin_reset_pw_done">Password berhasil direset.</string>
+    <string name="admin_reset_pw_short">Password minimal 6 karakter.</string>
+    <string name="admin_empty_users">Belum ada pengguna.</string>
+
+    <!-- Profil -->
+    <string name="profile_admin_panel">Panel Admin</string>
+</resources>

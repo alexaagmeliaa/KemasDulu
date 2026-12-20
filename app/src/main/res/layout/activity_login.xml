@@ -181,6 +181,18 @@
             android:textColor="@color/green_dark"
             android:textSize="14sp"/>
 
+        <TextView
+            android:id="@+id/tvAdminHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="@string/login_admin_hint"
+            android:textColor="@color/gray"
+            android:textSize="11sp"/>
+
     </LinearLayout>
 
 </ScrollView>

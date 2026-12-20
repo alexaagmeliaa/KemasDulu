@@ -110,7 +110,7 @@ class BayarDendaActivity : BaseActivity() {
             // Kembalikan stok & selesaikan pesanan (Antar ke Toko)
             for (item in order.items) {
                 val currentStock = AppPreferences.getStock(this, item.nama)
-                val newStock = (currentStock + item.qty).coerceAtMost(5)
+                val newStock = (currentStock + item.qty).coerceAtMost(AppPreferences.MAX_STOK)
                 AppPreferences.setStock(this, item.nama, newStock)
             }
 

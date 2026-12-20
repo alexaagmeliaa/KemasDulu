@@ -165,4 +165,28 @@
     <string name="auto_147">About KemasDulu</string>
     <string name="auto_148">Log Out</string>
     <string name="auto_008">Total</string>
+
+    <!-- Placeholder & label layout yang belum diterjemahkan -->
+    <string name="auto_009">Rp 0</string>
+    <string name="auto_030">Jl. Cikutra No.113, Cikutra, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40124</string>
+    <string name="auto_034">GoSend</string>
+    <string name="auto_035">GrabExpress</string>
+    <string name="auto_045">GoPay</string>
+    <string name="auto_046">OVO</string>
+    <string name="auto_047">DANA</string>
+    <string name="auto_049">QRIS</string>
+    <string name="auto_054">Rp 125.000</string>
+    <string name="auto_076">KemasDulu</string>
+    <string name="auto_093">1. Naturehike Cloud Up 2 (x1) - Rp 45.000</string>
+    <string name="auto_099">Rp 45.000</string>
+    <string name="auto_108">Total: Rp 125.000</string>
+    <string name="auto_120">Rp 135.000</string>
+    <string name="auto_128">Naturehike Cloud Up 2</string>
+    <string name="auto_141">alexaagmelia</string>
+    <string name="auto_142">alexa@gmail.com</string>
+    <string name="auto_154">English</string>
+    <string name="auto_162">1. Naturehike Cloud Up 2 (x1) - Rp 135.000</string>
+    <string name="auto_182">KD-123456</string>
+    <string name="auto_185">Naturehike Cloud Up 2 (x1)</string>
+    <string name="auto_186">Total: Rp 45.000</string>
 </resources>

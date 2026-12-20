@@ -44,6 +44,15 @@ object IdentityPreferences {
             .apply()
     }
 
+    /** Simpan identitas untuk akun tertentu (dipakai saat registrasi, sebelum login). */
+    fun saveFor(context: Context, email: String, nik: String, birthIso: String) {
+        val suffix = email.trim().lowercase()
+        prefs(context).edit()
+            .putString("${KEY_NIK}_$suffix", nik)
+            .putString("${KEY_BIRTH}_$suffix", birthIso)
+            .apply()
+    }
+
     /** NIK sah: 16 digit angka, bukan angka kembar semua, dan kode provinsi dikenal. */
     fun isNikValid(nik: String): Boolean {
         if (nik.length != 16) return false

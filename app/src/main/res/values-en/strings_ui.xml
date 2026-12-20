@@ -28,7 +28,7 @@
     <string name="track_metode_bayar">Payment method: %1$s</string>
     <string name="track_total_sewa">Total Rent</string>
     <string name="step_preparing">Preparing (admin is preparing the gear)</string>
-    <string name="step_ready">Ready for Pickup / Delivery (auto admin demo)</string>
+    <string name="step_ready">Ready for Pickup / Delivery</string>
     <string name="step_ongoing">Ongoing (gear rented)</string>
     <string name="step_completed">Completed (order finished &amp; stock returned)</string>
     <string name="btn_ambil_pesanan">Pick Up / Accept Order</string>

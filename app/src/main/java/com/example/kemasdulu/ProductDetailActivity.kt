@@ -172,6 +172,7 @@ class ProductDetailActivity : BaseActivity() {
                         )
                     }
                     Toast.makeText(this, getString(R.string.t_ditambahkan, nama), Toast.LENGTH_SHORT).show()
+                    CartStorage.save(this)
                     startActivity(Intent(this, CartActivity::class.java))
                 }
             }

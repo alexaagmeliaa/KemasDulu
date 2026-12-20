@@ -8,6 +8,9 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
 object AppPreferences {
+    /** Batas atas stok yang bisa diatur admin. */
+    const val MAX_STOK = 99
+
     private const val PREF_NAME = "KemasDuluPrefs"
     private const val KEY_STOK = "stock_map_"
     private const val KEY_WISHLIST = "wishlist_set"
@@ -27,7 +30,7 @@ object AppPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     }
 
-    private fun currentUserSuffix(context: Context): String {
+    fun currentUserSuffix(context: Context): String {
         val email = authPrefs(context).getString("user_email", "")
             ?.trim()
             ?.lowercase()
@@ -78,8 +81,11 @@ object AppPreferences {
         return getWishlist(context).contains(productName)
     }
 
-    fun getOrders(context: Context): MutableList<OrderModel> {
-        val json = getPrefs(context).getString(userKey(context, KEY_ORDERS), null) ?: return mutableListOf()
+    fun getOrders(context: Context): MutableList<OrderModel> =
+        bacaOrders(getPrefs(context).getString(userKey(context, KEY_ORDERS), null))
+
+    private fun bacaOrders(json: String?): MutableList<OrderModel> {
+        if (json.isNullOrBlank()) return mutableListOf()
         val type = object : TypeToken<MutableList<OrderModel>>() {}.type
         val orders: MutableList<OrderModel> = Gson().fromJson(json, type) ?: mutableListOf()
         // Data lama (dibuat sebelum ada paymentStatus) otomatis dianggap belum dibayar.
@@ -87,6 +93,42 @@ object AppPreferences {
             if (order.paymentStatus.isNullOrBlank()) order.paymentStatus = OrderModel.PAYMENT_PENDING
         }
         return orders
+    }
+
+    // ==== Akses pesanan per akun (dipakai panel admin) ====
+
+    private fun ordersKeyFor(email: String): String =
+        "${KEY_ORDERS}_${email.trim().lowercase()}"
+
+    fun getOrdersFor(context: Context, email: String): MutableList<OrderModel> =
+        bacaOrders(getPrefs(context).getString(ordersKeyFor(email), null))
+
+    fun updateOrdersFor(context: Context, email: String, orders: List<OrderModel>) {
+        getPrefs(context).edit()
+            .putString(ordersKeyFor(email), Gson().toJson(orders))
+            .apply()
+    }
+
+    fun updateOrderFor(context: Context, email: String, updated: OrderModel) {
+        val orders = getOrdersFor(context, email)
+        val index = orders.indexOfFirst { it.orderId == updated.orderId }
+        if (index >= 0) orders[index] = updated else orders.add(0, updated)
+        updateOrdersFor(context, email, orders)
+    }
+
+    fun deleteOrderFor(context: Context, email: String, orderId: String) {
+        val orders = getOrdersFor(context, email)
+        orders.removeAll { it.orderId == orderId }
+        updateOrdersFor(context, email, orders)
+    }
+
+    /** Hapus seluruh data milik satu akun (dipakai admin saat menghapus akun). */
+    fun purgeUserData(context: Context, email: String) {
+        val suffix = "_${email.trim().lowercase()}"
+        val prefs = getPrefs(context)
+        val editor = prefs.edit()
+        prefs.all.keys.filter { it.endsWith(suffix) }.forEach { editor.remove(it) }
+        editor.apply()
     }
 
     fun saveOrder(context: Context, order: OrderModel) {
@@ -115,6 +157,25 @@ object AppPreferences {
     fun clearOrders(context: Context) {
         getPrefs(context).edit().remove(userKey(context, KEY_ORDERS)).apply()
         ReminderScheduler.refresh(context)
+    }
+
+    /** Hapus pesanan & draft checkout SEMUA akun (dipakai Reset Data Demo). */
+    fun resetAllUserData(context: Context): Int {
+        val prefs = getPrefs(context)
+        val editor = prefs.edit()
+        var jumlah = 0
+        prefs.all.keys.filter { key ->
+            key == KEY_ORDERS || key.startsWith("${KEY_ORDERS}_") ||
+                    key == KEY_CHECKOUT_DRAFT || key.startsWith("${KEY_CHECKOUT_DRAFT}_") ||
+                    key == "cart_items" || key.startsWith("cart_items_") ||
+                    key.startsWith("return_courier_")
+        }.forEach { key ->
+            editor.remove(key)
+            jumlah++
+        }
+        editor.apply()
+        ReminderScheduler.refresh(context)
+        return jumlah
     }
 
     // ==== Draft halaman Checkout ====

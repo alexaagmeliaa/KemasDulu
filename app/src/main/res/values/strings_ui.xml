@@ -28,7 +28,7 @@
     <string name="track_metode_bayar">Metode pembayaran: %1$s</string>
     <string name="track_total_sewa">Total Sewa</string>
     <string name="step_preparing">Sedang Dipersiapkan (admin menyiapkan alat)</string>
-    <string name="step_ready">Siap Diambil / Dikirim (demo admin otomatis)</string>
+    <string name="step_ready">Siap Diambil / Dikirim</string>
     <string name="step_ongoing">Sedang Berlangsung (alat disewa)</string>
     <string name="step_completed">Selesai (pesanan selesai &amp; stok kembali)</string>
     <string name="btn_ambil_pesanan">Ambil / Terima Pesanan</string>

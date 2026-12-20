@@ -12,10 +12,10 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.BirthDatePicker
 import com.example.kemasdulu.utils.IdentityPreferences
-import com.example.kemasdulu.utils.PasswordUtils
 
 class LoginActivity : BaseActivity() {
 
@@ -44,8 +44,7 @@ class LoginActivity : BaseActivity() {
         val tvSwitch = findViewById<TextView>(R.id.tvSwitch)
         val tvTitle = findViewById<TextView>(R.id.tvTitle)
         val tvSubtitle = findViewById<TextView>(R.id.tvSubtitle)
-
-        val prefs = getSharedPreferences("kemasdulu_auth", MODE_PRIVATE)
+        val tvAdminHint = findViewById<TextView>(R.id.tvAdminHint)
 
         // 1. Toggle Visible / Invisible Password
         btnTogglePassword.setOnClickListener {
@@ -149,16 +148,17 @@ class LoginActivity : BaseActivity() {
                 }
 
                 // Register berhasil -> simpan akun & langsung kembali ke Login
-                prefs.edit()
-                    .putBoolean("has_account", true)
-                    .putString("user_name", name)
-                    .putString("user_email", email)
-                    .putString("user_phone", phone)
-                    .putString("user_password", PasswordUtils.encode(password))
-                    .apply()
+                if (!AccountStore.register(this, name, email, phone, password)) {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.d_login_gagal))
+                        .setMessage(getString(R.string.d_email_terdaftar))
+                        .setPositiveButton("OK", null)
+                        .show()
+                    return@setOnClickListener
+                }
 
                 // NIK & tanggal lahir langsung masuk ke profil akun yang baru dibuat
-                IdentityPreferences.save(this, nik, birthIso)
+                IdentityPreferences.saveFor(this, email, nik, birthIso)
 
                 isRegister = false
                 updateScreen()
@@ -178,36 +178,53 @@ class LoginActivity : BaseActivity() {
                     return@setOnClickListener
                 }
 
-                // Cek apakah sudah pernah Register di perangkat ini
-                if (!prefs.getBoolean("has_account", false)) {
-                    AlertDialog.Builder(this)
-                        .setTitle(getString(R.string.d_akun_belum))
-                        .setMessage(getString(R.string.d_akun_belum_msg))
-                        .setPositiveButton(getString(R.string.d_daftar_sekarang)) { _, _ ->
-                            isRegister = true
-                            updateScreen()
+                when (AccountStore.login(this, email, password)) {
+                    AccountStore.LOGIN_OK -> {
+                        AppPreferences.setLoggedIn(this, true)
+                        Toast.makeText(this, getString(R.string.t_login_berhasil), Toast.LENGTH_SHORT).show()
+                        val tujuan = if (AccountStore.isAdmin(this)) {
+                            AdminDashboardActivity::class.java
+                        } else {
+                            HomeActivity::class.java
                         }
-                        .setNegativeButton(getString(R.string.d_batal), null)
-                        .show()
-                    return@setOnClickListener
+                        startActivity(Intent(this, tujuan))
+                        finish()
+                    }
+                    AccountStore.LOGIN_BANNED -> {
+                        AlertDialog.Builder(this)
+                            .setTitle(getString(R.string.d_login_gagal))
+                            .setMessage(getString(R.string.d_akun_diblokir))
+                            .setPositiveButton(getString(R.string.d_coba_lagi), null)
+                            .show()
+                    }
+                    AccountStore.LOGIN_WRONG_PASSWORD -> {
+                        AlertDialog.Builder(this)
+                            .setTitle(getString(R.string.d_login_gagal))
+                            .setMessage(getString(R.string.d_login_salah))
+                            .setPositiveButton(getString(R.string.d_coba_lagi), null)
+                            .show()
+                    }
+                    else -> {
+                        AlertDialog.Builder(this)
+                            .setTitle(getString(R.string.d_akun_belum))
+                            .setMessage(getString(R.string.d_akun_belum_msg))
+                            .setPositiveButton(getString(R.string.d_daftar_sekarang)) { _, _ ->
+                                isRegister = true
+                                updateScreen()
+                            }
+                            .setNegativeButton(getString(R.string.d_batal), null)
+                            .show()
+                    }
                 }
-
-                // Cocokkan email & password dengan data Register
-                val savedEmail = prefs.getString("user_email", "")
-                if (!email.equals(savedEmail, ignoreCase = true) || !PasswordUtils.verify(this, password)) {
-                    AlertDialog.Builder(this)
-                        .setTitle(getString(R.string.d_login_gagal))
-                        .setMessage(getString(R.string.d_login_salah))
-                        .setPositiveButton(getString(R.string.d_coba_lagi), null)
-                        .show()
-                    return@setOnClickListener
-                }
-
-                AppPreferences.setLoggedIn(this, true)
-                Toast.makeText(this, getString(R.string.t_login_berhasil), Toast.LENGTH_SHORT).show()
-                startActivity(Intent(this, HomeActivity::class.java))
-                finish()
             }
+        }
+
+        // Isi cepat akun admin demo saat teks petunjuk admin diketuk.
+        tvAdminHint.setOnClickListener {
+            etEmail.setText(AccountStore.ADMIN_EMAIL)
+            etPassword.setText(AccountStore.ADMIN_PASSWORD)
+            isRegister = false
+            updateScreen()
         }
 
         updateScreen()

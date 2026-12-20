@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Typeface
 import android.os.Build
+import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -14,6 +15,18 @@ import com.example.kemasdulu.utils.AppPreferences
 import java.util.Locale
 
 open class BaseActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Keranjang disimpan per akun; muat setiap kali layar dibuka.
+        CartStorage.load(this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Jaring pengaman: simpan perubahan keranjang sebelum layar ditinggalkan.
+        CartStorage.save(this)
+    }
 
     override fun attachBaseContext(newBase: Context) {
         val bahasa = AppPreferences.getLanguage(newBase)
