@@ -17,6 +17,7 @@ class OrdersActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_orders)
 
         findViewById<ImageView>(R.id.btnBackOrders).setOnClickListener { finish() }

@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.CartItem
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.ImageStorage
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.text.NumberFormat
 import java.util.Locale
@@ -53,7 +54,8 @@ class CartAdapter(
             onChanged()
         }
 
-        holder.ivGambar.setImageResource(item.gambar)
+        val gambarProduk = ImageStorage.muatProduk(item.gambarUri, 256)
+        if (gambarProduk != null) holder.ivGambar.setImageBitmap(gambarProduk) else holder.ivGambar.setImageResource(item.gambar)
         holder.tvNama.text = item.nama
         holder.tvHarga.text = formatRupiah(subtotal)
         holder.tvQty.text = item.qty.toString()

@@ -105,4 +105,60 @@
     <string name="stok_habis">Stok Habis</string>
     <string name="per_hari">%1$s/hari</string>
     <string name="atur_ulang">Atur ulang tanggal</string>
+
+    <!-- Ulasan & rating -->
+    <string name="review_title">Ulasan &amp; Rating</string>
+    <string name="review_none">Belum ada ulasan.</string>
+    <string name="review_summary">%1$s • %2$d ulasan</string>
+    <string name="review_empty">Belum ada ulasan untuk produk ini.</string>
+    <string name="review_form_title">Tulis Ulasan</string>
+    <string name="review_comment_hint">Tulis komentar...</string>
+    <string name="review_send">Kirim Ulasan</string>
+    <string name="review_only_buyer">Ulasan bisa ditulis setelah pesanan produk ini selesai.</string>
+    <string name="review_thanks">Terima kasih atas ulasanmu!</string>
+    <string name="review_comment_required">Komentar tidak boleh kosong.</string>
+    <string name="review_anon">Pengguna</string>
+
+    <!-- Lupa password -->
+    <string name="login_forgot">Lupa password?</string>
+    <string name="forgot_title">Lupa Password</string>
+    <string name="forgot_desc">Verifikasi memakai NIK dan tanggal lahir yang didaftarkan.</string>
+    <string name="forgot_email">Email akun</string>
+    <string name="forgot_nik">NIK (16 digit)</string>
+    <string name="forgot_birth">Tanggal lahir</string>
+    <string name="forgot_next">Lanjut</string>
+    <string name="forgot_no_account">Email tidak terdaftar.</string>
+    <string name="forgot_error">NIK atau tanggal lahir tidak cocok.</string>
+    <string name="forgot_new_title">Password Baru</string>
+    <string name="forgot_new_hint">Password baru (min. 6 karakter)</string>
+    <string name="forgot_confirm_hint">Ulangi password baru</string>
+    <string name="forgot_save">Simpan Password</string>
+    <string name="forgot_short">Password minimal 6 karakter.</string>
+    <string name="forgot_mismatch">Password tidak sama.</string>
+    <string name="forgot_success">Password berhasil diubah. Silakan login.</string>
+
+    <!-- Buku alamat -->
+    <string name="address_book_title">Buku Alamat</string>
+    <string name="address_add">Tambah Alamat</string>
+    <string name="address_empty">Belum ada alamat. Tambahkan alamat rumah atau kantor.</string>
+    <string name="address_default_badge">Utama</string>
+    <string name="address_label">Label (Rumah / Kantor)</string>
+    <string name="address_recipient">Nama penerima</string>
+    <string name="address_phone">Nomor HP</string>
+    <string name="address_full">Alamat lengkap</string>
+    <string name="address_city">Kota</string>
+    <string name="address_postal">Kode pos</string>
+    <string name="address_set_default">Jadikan alamat utama</string>
+    <string name="address_edit">Edit</string>
+    <string name="address_set_main">Jadikan Utama</string>
+    <string name="address_delete">Hapus</string>
+    <string name="address_delete_title">Hapus Alamat?</string>
+    <string name="address_delete_msg">Alamat %1$s akan dihapus.</string>
+    <string name="address_deleted">Alamat dihapus.</string>
+    <string name="address_saved">Alamat disimpan.</string>
+    <string name="address_invalid">Lengkapi label, penerima, dan alamat.</string>
+    <string name="address_form_add_title">Alamat Baru</string>
+    <string name="address_form_edit_title">Edit Alamat</string>
+    <string name="address_gps_button">Lokasi Saat Ini</string>
+    <string name="address_label_home">Rumah</string>
 </resources>

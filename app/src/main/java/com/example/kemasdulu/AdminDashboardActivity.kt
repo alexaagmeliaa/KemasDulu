@@ -34,8 +34,23 @@ class AdminDashboardActivity : BaseActivity() {
         findViewById<View>(R.id.menuAdminUsers).setOnClickListener {
             startActivity(Intent(this, AdminUsersActivity::class.java))
         }
+        findViewById<View>(R.id.menuAdminAudit).setOnClickListener {
+            startActivity(Intent(this, AdminAuditLogActivity::class.java))
+        }
+        findViewById<View>(R.id.menuAdminReport).setOnClickListener {
+            startActivity(Intent(this, AdminReportActivity::class.java))
+        }
+        findViewById<View>(R.id.menuAdminVouchers).setOnClickListener {
+            startActivity(Intent(this, AdminVouchersActivity::class.java))
+        }
         findViewById<View>(R.id.menuAdminSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        findViewById<View>(R.id.menuAdminPayment).setOnClickListener {
+            startActivity(Intent(this, AdminPaymentSettingsActivity::class.java))
+        }
+        findViewById<View>(R.id.menuAdminBanners).setOnClickListener {
+            startActivity(Intent(this, AdminBannersActivity::class.java))
         }
         findViewById<View>(R.id.btnAdminViewStore).setOnClickListener {
             startActivity(Intent(this, HomeActivity::class.java))
@@ -44,7 +59,7 @@ class AdminDashboardActivity : BaseActivity() {
             AccountStore.logout(this)
             startActivity(
                 Intent(this, LoginActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 }
             )
             finish()

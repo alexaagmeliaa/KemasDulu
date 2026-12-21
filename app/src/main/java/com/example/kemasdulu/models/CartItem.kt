@@ -14,7 +14,8 @@ data class CartItem(
     var durasiHari: Int,
     var tanggalMulaiMillis: Long,
     var qty: Int = 1,
-    var isSelected: Boolean = true
+    var isSelected: Boolean = true,
+    val gambarUri: String? = null
 ) : Serializable
 
 /**

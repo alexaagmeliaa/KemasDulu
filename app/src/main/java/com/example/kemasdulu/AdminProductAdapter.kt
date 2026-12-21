@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.Produk
+import com.example.kemasdulu.utils.ImageStorage
 import com.example.kemasdulu.utils.Labels
 import com.example.kemasdulu.utils.ProductStore
 import java.text.NumberFormat
@@ -36,7 +37,8 @@ class AdminProductAdapter(
         val item = items[position]
         val context = holder.itemView.context
 
-        holder.image.setImageResource(item.gambar)
+        val bitmap = ImageStorage.muatProduk(item.gambarUri, 256)
+        if (bitmap != null) holder.image.setImageBitmap(bitmap) else holder.image.setImageResource(item.gambar)
         holder.name.text = item.nama
         holder.meta.text = "${Labels.kategori(context, item.kategori)} • ${Labels.jenis(context, item.jenis)}"
         holder.price.text = context.getString(R.string.per_hari, formatRupiah(item.harga))

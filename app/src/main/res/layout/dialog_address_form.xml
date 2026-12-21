@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <EditText
+            android:id="@+id/etAddressLabel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/address_label"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAddressRecipient"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/address_recipient"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAddressPhone"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:hint="@string/address_phone"
+            android:inputType="phone"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etAddressFull"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:gravity="top"
+            android:hint="@string/address_full"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:padding="12dp"
+            android:textColor="@color/green_dark"
+            android:textColorHint="@color/gray"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etAddressCity"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:hint="@string/address_city"
+                android:inputType="text"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/green_dark"
+                android:textColorHint="@color/gray"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etAddressPostal"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:hint="@string/address_postal"
+                android:inputType="number"
+                android:maxLength="6"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/green_dark"
+                android:textColorHint="@color/gray"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvAddressGpsStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/x_addr_gps_unset"
+                android:textColor="@color/gray"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAddressGetGps"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_chip_on"
+                android:text="@string/address_gps_button"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/switchAddressDefault"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/address_set_default"
+            android:textColor="@color/green_dark"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvAddressError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/red_error"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

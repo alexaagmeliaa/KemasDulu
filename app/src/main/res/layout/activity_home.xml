@@ -79,6 +79,7 @@
 
             <!-- PROMOTION BANNER (AUTO SLIDE 4 GAMBAR) -->
             <FrameLayout
+                android:id="@+id/bannerContainer"
                 android:layout_width="match_parent"
                 android:layout_height="145dp"
                 android:layout_marginTop="16dp">

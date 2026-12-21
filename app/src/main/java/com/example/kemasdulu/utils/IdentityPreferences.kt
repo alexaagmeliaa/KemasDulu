@@ -34,6 +34,14 @@ object IdentityPreferences {
 
     fun getNik(context: Context): String = baca(context, KEY_NIK)
 
+    /** NIK akun tertentu (dipakai alur lupa password sebelum login). */
+    fun getNikFor(context: Context, email: String): String =
+        prefs(context).getString("${KEY_NIK}_${email.trim().lowercase()}", "") ?: ""
+
+    /** Tanggal lahir (yyyy-MM-dd) akun tertentu. */
+    fun getBirthDateFor(context: Context, email: String): String =
+        prefs(context).getString("${KEY_BIRTH}_${email.trim().lowercase()}", "") ?: ""
+
     /** Format penyimpanan: yyyy-MM-dd. Kosong jika belum diisi. */
     fun getBirthDate(context: Context): String = baca(context, KEY_BIRTH)
 

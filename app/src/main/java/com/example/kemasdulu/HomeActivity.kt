@@ -6,6 +6,10 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.ViewFlipper
+import com.example.kemasdulu.utils.BannerStore
+import com.example.kemasdulu.utils.ImageStorage
 
 class HomeActivity : BaseActivity() {
 
@@ -69,6 +73,28 @@ class HomeActivity : BaseActivity() {
         findViewById<View>(R.id.btnWishlist).setOnClickListener {
             startActivity(Intent(this, WishlistActivity::class.java))
         }
+
+        terapkanBanner()
+    }
+
+    /** Terapkan pengaturan banner dari Panel Admin (tampil/tidak & gambar kustom). */
+    private fun terapkanBanner() {
+        val flipper = findViewById<ViewFlipper>(R.id.bannerFlipper)
+        val container = findViewById<View>(R.id.bannerContainer)
+        var jumlahTampil = 0
+
+        BannerStore.semua(this).forEach { banner ->
+            val gambar = flipper.getChildAt(banner.index) as? ImageView ?: return@forEach
+            if (!banner.aktif) {
+                gambar.visibility = View.GONE
+                return@forEach
+            }
+            jumlahTampil++
+            gambar.visibility = View.VISIBLE
+            ImageStorage.muatProduk(banner.gambarUri, 1200)?.let { gambar.setImageBitmap(it) }
+        }
+
+        container.visibility = if (jumlahTampil == 0) View.GONE else View.VISIBLE
     }
 
     override fun onResume() {

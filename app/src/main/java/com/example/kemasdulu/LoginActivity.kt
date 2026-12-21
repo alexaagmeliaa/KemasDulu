@@ -25,6 +25,9 @@ class LoginActivity : BaseActivity() {
     /** Tanggal lahir terpilih saat Daftar, format yyyy-MM-dd (kosong jika belum dipilih). */
     private var birthIso: String = ""
 
+    /** Tanggal lahir pada dialog lupa password. */
+    private var birthForgotIso: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
@@ -45,6 +48,7 @@ class LoginActivity : BaseActivity() {
         val tvTitle = findViewById<TextView>(R.id.tvTitle)
         val tvSubtitle = findViewById<TextView>(R.id.tvSubtitle)
         val tvAdminHint = findViewById<TextView>(R.id.tvAdminHint)
+        val tvForgotPassword = findViewById<TextView>(R.id.tvForgotPassword)
 
         // 1. Toggle Visible / Invisible Password
         btnTogglePassword.setOnClickListener {
@@ -74,6 +78,7 @@ class LoginActivity : BaseActivity() {
             etPhone.visibility = modeDaftar
             etNik.visibility = modeDaftar
             tvBirth.visibility = modeDaftar
+            tvForgotPassword.visibility = if (isRegister) View.GONE else View.VISIBLE
 
             etName.error = null
             etEmail.error = null
@@ -227,6 +232,95 @@ class LoginActivity : BaseActivity() {
             updateScreen()
         }
 
+        tvForgotPassword.setOnClickListener { tampilkanDialogLupaPassword() }
+
         updateScreen()
+    }
+
+    private fun tampilkanDialogLupaPassword() {
+        birthForgotIso = ""
+        val isi = layoutInflater.inflate(R.layout.dialog_forgot_password, null)
+        val etEmail = isi.findViewById<EditText>(R.id.etForgotEmail)
+        val etNik = isi.findViewById<EditText>(R.id.etForgotNik)
+        val tvBirth = isi.findViewById<TextView>(R.id.tvForgotBirth)
+        val tvError = isi.findViewById<TextView>(R.id.tvForgotError)
+
+        tvBirth.setOnClickListener {
+            BirthDatePicker.tampilkan(this, "FORGOT_BIRTH_PICKER", birthForgotIso) { iso ->
+                birthForgotIso = iso
+                tvBirth.text = BirthDatePicker.formatTampil(this, birthForgotIso)
+            }
+        }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.forgot_title))
+            .setMessage(getString(R.string.forgot_desc))
+            .setView(isi)
+            .setNegativeButton(getString(R.string.d_batal), null)
+            .setPositiveButton(getString(R.string.forgot_next), null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val email = etEmail.text.toString().trim()
+                val nik = etNik.text.toString().trim()
+                val akun = AccountStore.findByEmail(this, email)
+
+                if (akun == null) {
+                    tvError.text = getString(R.string.forgot_no_account)
+                    tvError.visibility = View.VISIBLE
+                    return@setOnClickListener
+                }
+                if (nik.isEmpty() || nik != IdentityPreferences.getNikFor(this, email) ||
+                    birthForgotIso.isEmpty() ||
+                    birthForgotIso != IdentityPreferences.getBirthDateFor(this, email)
+                ) {
+                    tvError.text = getString(R.string.forgot_error)
+                    tvError.visibility = View.VISIBLE
+                    return@setOnClickListener
+                }
+
+                dialog.dismiss()
+                tampilkanDialogPasswordBaru(email)
+            }
+        }
+        dialog.show()
+    }
+
+    private fun tampilkanDialogPasswordBaru(email: String) {
+        val isi = layoutInflater.inflate(R.layout.dialog_new_password, null)
+        val etBaru = isi.findViewById<EditText>(R.id.etNewPassword)
+        val etUlang = isi.findViewById<EditText>(R.id.etConfirmPassword)
+        val tvError = isi.findViewById<TextView>(R.id.tvNewPasswordError)
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.forgot_new_title))
+            .setView(isi)
+            .setNegativeButton(getString(R.string.d_batal), null)
+            .setPositiveButton(getString(R.string.forgot_save), null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val baru = etBaru.text.toString()
+                val ulang = etUlang.text.toString()
+                when {
+                    baru.length < 6 -> {
+                        tvError.text = getString(R.string.forgot_short)
+                        tvError.visibility = View.VISIBLE
+                    }
+                    baru != ulang -> {
+                        tvError.text = getString(R.string.forgot_mismatch)
+                        tvError.visibility = View.VISIBLE
+                    }
+                    else -> {
+                        AccountStore.resetPassword(this, email, baru)
+                        dialog.dismiss()
+                        Toast.makeText(this, getString(R.string.forgot_success), Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+        dialog.show()
     }
 }

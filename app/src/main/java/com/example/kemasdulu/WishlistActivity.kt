@@ -16,6 +16,7 @@ class WishlistActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_product_list)
 
         findViewById<TextView>(R.id.tvTitle).text = getString(R.string.wishlist_title)
@@ -51,6 +52,7 @@ class WishlistActivity : BaseActivity() {
                     putExtra("EXTRA_KATEGORI", produkDipilih.kategori)
                     putExtra("EXTRA_JENIS", produkDipilih.jenis)
                     putExtra("EXTRA_GAMBAR", produkDipilih.gambar)
+                    putExtra("EXTRA_GAMBAR_URI", produkDipilih.gambarUri)
                 }
                 startActivity(intent)
             },

@@ -16,6 +16,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import com.example.kemasdulu.models.OrderModel
+import com.example.kemasdulu.utils.AdminSettings
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.PaymentConfig
 import java.io.Serializable
@@ -46,19 +47,20 @@ class BayarDendaActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_bayar_denda)
 
         findViewById<ImageView>(R.id.btnBackFine).setOnClickListener { finish() }
 
         val order = intent.serializable<OrderModel>("EXTRA_ORDER") ?: run { finish(); return }
-        val fineAmount = intent.getIntExtra("EXTRA_FINE", TrackOrderActivity.DENDA_PER_HARI)
+        val fineAmount = intent.getIntExtra("EXTRA_FINE", AdminSettings.getDendaPerHari(this))
         val lateDays = intent.getIntExtra("EXTRA_LATE_DAYS", 1).coerceAtLeast(1)
         val returnCourier = intent.getStringExtra("EXTRA_RETURN_COURIER")
 
         findViewById<TextView>(R.id.tvFineOrderId).text = getString(R.string.x_order_id, order.orderId)
         findViewById<TextView>(R.id.tvFineDays).text = getString(R.string.x_fine_days, lateDays)
         findViewById<TextView>(R.id.tvFineRate).text =
-            getString(R.string.per_hari, formatRupiah(TrackOrderActivity.DENDA_PER_HARI))
+            getString(R.string.per_hari, formatRupiah(AdminSettings.getDendaPerHari(this)))
         findViewById<TextView>(R.id.tvFineAmount).text = formatRupiah(fineAmount)
 
         ivFineProof = findViewById(R.id.ivFineProof)
@@ -140,12 +142,24 @@ class BayarDendaActivity : BaseActivity() {
 
         rbCash.visibility = if (allowCash) View.VISIBLE else View.GONE
 
-        val chipMap = mapOf(
-            PaymentConfig.supportedBanks[0].bankName to findViewById<TextView>(R.id.chipFineBca),
-            PaymentConfig.supportedBanks[1].bankName to findViewById<TextView>(R.id.chipFineBri),
-            PaymentConfig.supportedBanks[2].bankName to findViewById<TextView>(R.id.chipFineMandiri),
-            "" to findViewById<TextView>(R.id.chipFineBni).also { it.visibility = View.GONE }
+        val chipIds = listOf(
+            R.id.chipFineBca,
+            R.id.chipFineBri,
+            R.id.chipFineMandiri,
+            R.id.chipFineBni
         )
+        val chipMap = linkedMapOf<String, TextView>()
+        PaymentConfig.supportedBanks.take(chipIds.size).forEachIndexed { index, bank ->
+            val chip = findViewById<TextView>(chipIds[index])
+            chip.visibility = View.VISIBLE
+            chipMap[bank.bankName] = chip
+        }
+        chipIds.drop(PaymentConfig.supportedBanks.size).forEach {
+            findViewById<TextView>(it).visibility = View.GONE
+        }
+        if (chipMap.keys.none { it == selectedBank }) {
+            selectedBank = chipMap.keys.firstOrNull() ?: PaymentConfig.defaultBank.bankName
+        }
 
         fun updateBankUi() {
             chipMap.forEach { (bank, chip) ->
@@ -187,7 +201,7 @@ class BayarDendaActivity : BaseActivity() {
             }
         }
 
-        ivQris.setImageResource(PaymentConfig.qrisImage)
+        PaymentConfig.muatQris(this, ivQris)
         updateBankUi()
 
         fun refreshPaymentDetail() {

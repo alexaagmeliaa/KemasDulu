@@ -1,6 +1,5 @@
 package com.example.kemasdulu
 
-import com.example.kemasdulu.utils.Labels
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -11,36 +10,31 @@ import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
 import android.os.Looper
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.kemasdulu.models.AddressModel
+import com.example.kemasdulu.utils.AddressStore
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.Labels
 import java.util.Locale
-import kotlin.math.atan2
-import kotlin.math.ceil
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.sqrt
 
+/** Buku alamat akun: daftar alamat (Rumah/Kantor), alamat utama, tambah/edit/hapus. */
 class AddressActivity : BaseActivity() {
 
-    companion object {
-        private const val STORE_LAT = -6.89806
-        private const val STORE_LNG = 107.63739
-    }
+    private lateinit var adapter: AddressAdapter
 
-    private lateinit var etAddressFull: EditText
-    private lateinit var tvAddressGpsStatus: TextView
-    private lateinit var tvAddressDistanceInfo: TextView
-    private lateinit var btnGetGpsLocation: Button
-    private lateinit var btnSaveAddress: Button
-
-    private var savedLat: Double? = null
-    private var savedLng: Double? = null
+    /** Callback ke form yang sedang terbuka saat lokasi GPS ditemukan. */
+    private var onLokasiDitemukan: ((Double, Double, String?) -> Unit)? = null
 
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -50,50 +44,164 @@ class AddressActivity : BaseActivity() {
         if (granted) {
             ambilLokasiGps()
         } else {
-            Toast.makeText(
-                this,
-                getString(R.string.x_addr_perm_denied),
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, getString(R.string.x_addr_perm_denied), Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_address)
 
         findViewById<ImageView>(R.id.btnBackAddress).setOnClickListener { finish() }
+        findViewById<View>(R.id.btnAddAddress).setOnClickListener { tampilkanForm(null) }
 
-        etAddressFull = findViewById(R.id.etAddressFull)
-        tvAddressGpsStatus = findViewById(R.id.tvAddressGpsStatus)
-        tvAddressDistanceInfo = findViewById(R.id.tvAddressDistanceInfo)
-        btnGetGpsLocation = findViewById(R.id.btnGetGpsLocation)
-        btnSaveAddress = findViewById(R.id.btnSaveAddress)
+        adapter = AddressAdapter(emptyList()) { alamat -> tampilkanAksi(alamat) }
+        findViewById<RecyclerView>(R.id.rvAddressBook).apply {
+            layoutManager = LinearLayoutManager(this@AddressActivity)
+            adapter = this@AddressActivity.adapter
+        }
+    }
 
-        // Muat alamat & koordinat khusus akun yang sedang login
-        val alamatTersimpan = AppPreferences.getProfileAddress(this)
-        savedLat = AppPreferences.getSavedCoord(this, AppPreferences.KEY_PROFILE_LAT)
-        savedLng = AppPreferences.getSavedCoord(this, AppPreferences.KEY_PROFILE_LNG)
+    override fun onResume() {
+        super.onResume()
+        muat()
+    }
 
-        etAddressFull.setText(alamatTersimpan)
-        perbaruiInfoGps()
+    private fun muat() {
+        val data = AddressStore.semua(this)
+        adapter.updateData(data)
+        findViewById<TextView>(R.id.tvAddressEmpty).visibility =
+            if (data.isEmpty()) View.VISIBLE else View.GONE
+        findViewById<RecyclerView>(R.id.rvAddressBook).visibility =
+            if (data.isEmpty()) View.GONE else View.VISIBLE
+    }
 
-        btnGetGpsLocation.setOnClickListener {
+    private fun tampilkanAksi(alamat: AddressModel) {
+        val opsi = mutableListOf<Pair<String, () -> Unit>>()
+        opsi.add(getString(R.string.address_edit) to { tampilkanForm(alamat) })
+        if (!alamat.isDefault) {
+            opsi.add(getString(R.string.address_set_main) to {
+                AddressStore.setDefault(this, alamat.id)
+                muat()
+            })
+        }
+        opsi.add(getString(R.string.address_delete) to { konfirmasiHapus(alamat) })
+
+        AlertDialog.Builder(this)
+            .setTitle(alamat.label)
+            .setItems(opsi.map { it.first }.toTypedArray()) { _, which ->
+                opsi[which].second()
+            }
+            .setNegativeButton(R.string.admin_close, null)
+            .show()
+    }
+
+    private fun tampilkanForm(alamat: AddressModel?) {
+        val isi = layoutInflater.inflate(R.layout.dialog_address_form, null)
+        val etLabel = isi.findViewById<EditText>(R.id.etAddressLabel)
+        val etRecipient = isi.findViewById<EditText>(R.id.etAddressRecipient)
+        val etPhone = isi.findViewById<EditText>(R.id.etAddressPhone)
+        val etFull = isi.findViewById<EditText>(R.id.etAddressFull)
+        val etCity = isi.findViewById<EditText>(R.id.etAddressCity)
+        val etPostal = isi.findViewById<EditText>(R.id.etAddressPostal)
+        val tvGps = isi.findViewById<TextView>(R.id.tvAddressGpsStatus)
+        val btnGps = isi.findViewById<Button>(R.id.btnAddressGetGps)
+        val switchDefault = isi.findViewById<Switch>(R.id.switchAddressDefault)
+        val tvError = isi.findViewById<TextView>(R.id.tvAddressError)
+
+        var lat: Double? = alamat?.lat
+        var lng: Double? = alamat?.lng
+
+        etLabel.setText(alamat?.label.orEmpty())
+        etRecipient.setText(alamat?.recipient ?: AppPreferences.getProfileName(this))
+        etPhone.setText(alamat?.phone ?: AppPreferences.getProfilePhone(this))
+        etFull.setText(alamat?.fullAddress.orEmpty())
+        etCity.setText(alamat?.city.orEmpty())
+        etPostal.setText(alamat?.postalCode.orEmpty())
+        switchDefault.isChecked = alamat?.isDefault ?: AddressStore.semua(this).isEmpty()
+
+        fun renderGps() {
+            val la = lat
+            val ln = lng
+            tvGps.text = if (la == null || ln == null) {
+                getString(R.string.x_addr_gps_unset)
+            } else {
+                String.format(Locale.US, getString(R.string.x_addr_gps_active), la, ln)
+            }
+        }
+        renderGps()
+
+        btnGps.setOnClickListener {
+            onLokasiDitemukan = { la, ln, alamatGeo ->
+                lat = la
+                lng = ln
+                if (!alamatGeo.isNullOrBlank()) {
+                    etFull.setText(alamatGeo)
+                    etFull.setSelection(alamatGeo.length)
+                }
+                renderGps()
+            }
             cekIzinDanAmbilLokasi()
         }
 
-        btnSaveAddress.setOnClickListener {
-            val alamat = etAddressFull.text.toString().trim()
-            if (alamat.isEmpty()) {
-                etAddressFull.error = getString(R.string.x_addr_required)
-                etAddressFull.requestFocus()
-                return@setOnClickListener
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(if (alamat == null) R.string.address_form_add_title else R.string.address_form_edit_title)
+            .setView(isi)
+            .setNegativeButton(R.string.admin_cancel, null)
+            .setPositiveButton(R.string.admin_save, null)
+            .create()
+
+        dialog.setOnDismissListener { onLokasiDitemukan = null }
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val label = etLabel.text.toString().trim()
+                val recipient = etRecipient.text.toString().trim()
+                val full = etFull.text.toString().trim()
+
+                if (label.isEmpty() || recipient.isEmpty() || full.isEmpty()) {
+                    tvError.text = getString(R.string.address_invalid)
+                    tvError.visibility = View.VISIBLE
+                    return@setOnClickListener
+                }
+
+                val data = AddressModel(
+                    id = alamat?.id.orEmpty(),
+                    label = label,
+                    recipient = recipient,
+                    phone = etPhone.text.toString().trim(),
+                    fullAddress = full,
+                    city = etCity.text.toString().trim(),
+                    postalCode = etPostal.text.toString().trim(),
+                    lat = lat,
+                    lng = lng,
+                    isDefault = switchDefault.isChecked
+                )
+
+                if (alamat == null) AddressStore.tambah(this, data) else AddressStore.update(this, data)
+                Toast.makeText(this, getString(R.string.address_saved), Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+                muat()
             }
-            AppPreferences.saveProfileAddress(this, alamat, savedLat, savedLng)
-            Toast.makeText(this, getString(R.string.x_addr_saved), Toast.LENGTH_SHORT).show()
-            finish()
         }
+        dialog.show()
     }
+
+    private fun konfirmasiHapus(alamat: AddressModel) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.address_delete_title)
+            .setMessage(getString(R.string.address_delete_msg, alamat.label))
+            .setNegativeButton(R.string.admin_cancel, null)
+            .setPositiveButton(R.string.admin_delete) { _, _ ->
+                AddressStore.hapus(this, alamat.id)
+                Toast.makeText(this, getString(R.string.address_deleted), Toast.LENGTH_SHORT).show()
+                muat()
+            }
+            .show()
+    }
+
+    // ================= LOKASI GPS =================
 
     private fun cekIzinDanAmbilLokasi() {
         val fineGranted = ContextCompat.checkSelfPermission(
@@ -118,21 +226,22 @@ class AddressActivity : BaseActivity() {
     @SuppressLint("MissingPermission")
     @Suppress("DEPRECATION")
     private fun ambilLokasiGps() {
+        if (onLokasiDitemukan == null) return
+
         val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
         if (lm == null) {
             Toast.makeText(this, getString(R.string.x_addr_loc_unavailable), Toast.LENGTH_SHORT).show()
             return
         }
 
-        val gpsEnabled = runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)
-        val netEnabled = runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)
+        val gpsEnabled = runCatching { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) }
+            .getOrDefault(false)
+        val netEnabled = runCatching { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }
+            .getOrDefault(false)
         if (!gpsEnabled && !netEnabled) {
             Toast.makeText(this, getString(R.string.x_addr_enable_gps), Toast.LENGTH_SHORT).show()
             return
         }
-
-        tvAddressGpsStatus.text = getString(R.string.x_addr_gps_searching)
-        btnGetGpsLocation.isEnabled = false
 
         val bestLast = listOfNotNull(
             runCatching { lm.getLastKnownLocation(LocationManager.GPS_PROVIDER) }.getOrNull(),
@@ -150,6 +259,7 @@ class AddressActivity : BaseActivity() {
                 lm.removeUpdates(this)
                 terapkanLokasi(location)
             }
+
             override fun onProviderDisabled(provider: String) {}
             override fun onProviderEnabled(provider: String) {}
         }
@@ -157,70 +267,28 @@ class AddressActivity : BaseActivity() {
         runCatching {
             lm.requestSingleUpdate(provider, listener, Looper.getMainLooper())
         }.onFailure {
-            btnGetGpsLocation.isEnabled = true
             if (bestLast != null) {
                 terapkanLokasi(bestLast)
             } else {
-                tvAddressGpsStatus.text = getString(R.string.x_addr_gps_failed)
+                Toast.makeText(this, getString(R.string.x_addr_gps_failed), Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun terapkanLokasi(location: Location) {
-        savedLat = location.latitude
-        savedLng = location.longitude
-        btnGetGpsLocation.isEnabled = true
-        perbaruiInfoGps()
+        onLokasiDitemukan?.invoke(location.latitude, location.longitude, null)
 
-        // Isi otomatis kolom alamat dari koordinat jika masih kosong atau ingin diperbarui
         Thread {
             val alamatGeo = runCatching {
                 val geocoder = Geocoder(this, Labels.locale(this))
                 @Suppress("DEPRECATION")
-                val list = geocoder.getFromLocation(location.latitude, location.longitude, 1)
-                list?.firstOrNull()?.getAddressLine(0)
+                geocoder.getFromLocation(location.latitude, location.longitude, 1)
+                    ?.firstOrNull()?.getAddressLine(0)
             }.getOrNull()
 
             runOnUiThread {
-                if (!alamatGeo.isNullOrBlank()) {
-                    etAddressFull.setText(alamatGeo)
-                    etAddressFull.setSelection(alamatGeo.length)
-                }
+                onLokasiDitemukan?.invoke(location.latitude, location.longitude, alamatGeo)
             }
         }.start()
-    }
-
-    private fun perbaruiInfoGps() {
-        val lat = savedLat
-        val lng = savedLng
-        if (lat == null || lng == null) {
-            tvAddressGpsStatus.text = getString(R.string.x_addr_gps_unset)
-            tvAddressDistanceInfo.text = getString(R.string.x_addr_gps_hint)
-            return
-        }
-
-        tvAddressGpsStatus.text = String.format(Locale.US, getString(R.string.x_addr_gps_active), lat, lng)
-        val jarakKm = hitungJarakKm(STORE_LAT, STORE_LNG, lat, lng)
-        val kmEkstra = ceil((jarakKm - 4.0).coerceAtLeast(0.0)).toInt()
-        val estGoSend = 12000 + kmEkstra * 2500
-        val estGrab = 11000 + kmEkstra * 2500
-
-        tvAddressDistanceInfo.text = String.format(
-            Locale("id", "ID"),
-            getString(R.string.x_addr_distance),
-            jarakKm,
-            estGoSend,
-            estGrab
-        ).replace(',', '.')
-    }
-
-    private fun hitungJarakKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
-        val r = 6371.0
-        val dLat = Math.toRadians(lat2 - lat1)
-        val dLon = Math.toRadians(lon2 - lon1)
-        val a = sin(dLat / 2) * sin(dLat / 2) +
-                cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-                sin(dLon / 2) * sin(dLon / 2)
-        return r * 2 * atan2(sqrt(a), sqrt(1 - a))
     }
 }

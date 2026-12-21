@@ -16,7 +16,12 @@ data class OrderModel(
     val rentalDays: Int,
     var isLate: Boolean = false,
     var fineAmount: Int = 0,
-    var paymentStatus: String = PAYMENT_PENDING
+    var paymentStatus: String = PAYMENT_PENDING,
+    /** Path gambar bukti transfer yang diunggah pembeli (opsional). */
+    var paymentProofUri: String? = null,
+    /** Voucher yang dipakai saat checkout (opsional). */
+    var voucherCode: String? = null,
+    var discountAmount: Int = 0
 ) : Serializable {
     companion object {
         // Status pesanan

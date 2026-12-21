@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kemasdulu.models.Produk
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.ImageStorage
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -34,7 +35,8 @@ class ProdukAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = listProduk[position]
-        holder.ivGambar.setImageResource(item.gambar)
+        val bitmap = ImageStorage.muatProduk(item.gambarUri, 512)
+        if (bitmap != null) holder.ivGambar.setImageBitmap(bitmap) else holder.ivGambar.setImageResource(item.gambar)
         holder.tvNama.text = item.nama
         holder.tvHarga.text = holder.itemView.context.getString(R.string.per_hari, formatRupiah(item.harga))
 

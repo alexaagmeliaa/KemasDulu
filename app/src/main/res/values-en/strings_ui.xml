@@ -105,4 +105,60 @@
     <string name="stok_habis">Out of Stock</string>
     <string name="per_hari">%1$s/day</string>
     <string name="atur_ulang">Reschedule dates</string>
+
+    <!-- Reviews & ratings -->
+    <string name="review_title">Reviews &amp; Ratings</string>
+    <string name="review_none">No reviews yet.</string>
+    <string name="review_summary">%1$s • %2$d review(s)</string>
+    <string name="review_empty">No reviews for this product yet.</string>
+    <string name="review_form_title">Write a Review</string>
+    <string name="review_comment_hint">Write a comment...</string>
+    <string name="review_send">Submit Review</string>
+    <string name="review_only_buyer">You can review this product after your order is completed.</string>
+    <string name="review_thanks">Thanks for your review!</string>
+    <string name="review_comment_required">The comment cannot be empty.</string>
+    <string name="review_anon">User</string>
+
+    <!-- Forgot password -->
+    <string name="login_forgot">Forgot password?</string>
+    <string name="forgot_title">Forgot Password</string>
+    <string name="forgot_desc">Verify using the NIK and birth date you registered with.</string>
+    <string name="forgot_email">Account email</string>
+    <string name="forgot_nik">NIK (16 digits)</string>
+    <string name="forgot_birth">Birth date</string>
+    <string name="forgot_next">Continue</string>
+    <string name="forgot_no_account">Email is not registered.</string>
+    <string name="forgot_error">NIK or birth date does not match.</string>
+    <string name="forgot_new_title">New Password</string>
+    <string name="forgot_new_hint">New password (min. 6 characters)</string>
+    <string name="forgot_confirm_hint">Repeat the new password</string>
+    <string name="forgot_save">Save Password</string>
+    <string name="forgot_short">Password must be at least 6 characters.</string>
+    <string name="forgot_mismatch">Passwords do not match.</string>
+    <string name="forgot_success">Password changed. Please log in.</string>
+
+    <!-- Address book -->
+    <string name="address_book_title">Address Book</string>
+    <string name="address_add">Add Address</string>
+    <string name="address_empty">No addresses yet. Add your home or office address.</string>
+    <string name="address_default_badge">Default</string>
+    <string name="address_label">Label (Home / Office)</string>
+    <string name="address_recipient">Recipient name</string>
+    <string name="address_phone">Phone number</string>
+    <string name="address_full">Full address</string>
+    <string name="address_city">City</string>
+    <string name="address_postal">Postal code</string>
+    <string name="address_set_default">Set as default address</string>
+    <string name="address_edit">Edit</string>
+    <string name="address_set_main">Set as Default</string>
+    <string name="address_delete">Delete</string>
+    <string name="address_delete_title">Delete Address?</string>
+    <string name="address_delete_msg">Address %1$s will be deleted.</string>
+    <string name="address_deleted">Address deleted.</string>
+    <string name="address_saved">Address saved.</string>
+    <string name="address_invalid">Complete the label, recipient, and address.</string>
+    <string name="address_form_add_title">New Address</string>
+    <string name="address_form_edit_title">Edit Address</string>
+    <string name="address_gps_button">Current Location</string>
+    <string name="address_label_home">Home</string>
 </resources>

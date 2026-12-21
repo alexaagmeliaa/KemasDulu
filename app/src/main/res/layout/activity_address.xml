@@ -6,7 +6,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
@@ -17,131 +16,53 @@
             android:id="@+id/btnBackAddress"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="@string/auto_005"
+            android:contentDescription="@string/admin_back"
             android:src="@drawable/ic_back" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:text="@string/x_addr_title"
+            android:layout_weight="1"
+            android:text="@string/address_book_title"
             android:textColor="@color/green_dark"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp"
-        android:scrollbars="none">
+        android:layout_weight="1">
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAddressBook"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="14dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="none" />
 
-            <!-- FORM ALAMAT -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+        <TextView
+            android:id="@+id/tvAddressEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/address_empty"
+            android:textColor="@color/gray"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </FrameLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/x_addr_detail"
-                    android:textColor="@color/green_dark"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/x_addr_info"
-                    android:textColor="@color/gray"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/etAddressFull"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_chip_off"
-                    android:gravity="top|start"
-                    android:hint="@string/x_addr_hint"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="3"
-                    android:padding="12dp"
-                    android:textColor="@color/green_dark"
-                    android:textColorHint="@color/gray"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- TITIK LOKASI GPS -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/x_addr_gps_title"
-                    android:textColor="@color/green_dark"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvAddressGpsStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/x_addr_gps_none"
-                    android:textColor="@color/orange"
-                    android:textSize="12.5sp" />
-
-                <TextView
-                    android:id="@+id/tvAddressDistanceInfo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/x_addr_dist_default"
-                    android:textColor="@color/gray"
-                    android:textSize="12sp" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnGetGpsLocation"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_chip_off"
-                    android:text="@string/x_addr_get_gps"
-                    android:textAllCaps="false"
-                    android:textColor="@color/green_dark"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnSaveAddress"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_gradient_green"
-                android:text="@string/x_addr_save"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-    </ScrollView>
+    <Button
+        android:id="@+id/btnAddAddress"
+        style="@style/BtnPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_margin="16dp"
+        android:text="@string/address_add"
+        android:textAllCaps="false" />
 </LinearLayout>

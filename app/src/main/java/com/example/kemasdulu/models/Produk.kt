@@ -7,5 +7,7 @@ data class Produk(
     val kategori: String,
     val jenis: String,
     val gambar: Int,
-    val stokAwal: Int = 5
+    val stokAwal: Int = 5,
+    /** Path gambar milik admin (opsional). Jika null, pakai [gambar]. */
+    val gambarUri: String? = null
 )

@@ -54,6 +54,9 @@
     <string name="admin_product_price">Harga sewa per hari (Rp)</string>
     <string name="admin_product_stock">Stok</string>
     <string name="admin_product_description">Deskripsi</string>
+    <string name="admin_product_image">Gambar produk</string>
+    <string name="admin_product_pick_image">Pilih Gambar</string>
+    <string name="admin_product_image_failed">Gambar gagal disimpan.</string>
     <string name="admin_product_hidden_switch">Sembunyikan dari toko</string>
     <string name="admin_product_stock_label">Stok: %1$d</string>
     <string name="admin_product_hidden">Nonaktif</string>
@@ -116,4 +119,176 @@
 
     <!-- Profil -->
     <string name="profile_admin_panel">Panel Admin</string>
+
+    <!-- Tarif denda -->
+    <string name="admin_fine_title">Tarif Denda Keterlambatan</string>
+    <string name="admin_fine_desc">Denda per hari untuk pengembalian terlambat.</string>
+    <string name="admin_fine_value">%1$s / hari</string>
+    <string name="admin_fine_hint">Denda per hari (Rp)</string>
+    <string name="admin_fine_saved">Tarif denda diperbarui.</string>
+    <string name="admin_fine_invalid">Masukkan nominal yang valid (0 - 1.000.000).</string>
+
+    <!-- Audit log -->
+    <string name="admin_menu_audit">Riwayat Aktivitas</string>
+    <string name="admin_menu_audit_sub">Catatan perubahan yang dilakukan admin</string>
+    <string name="admin_audit_title">Riwayat Aktivitas Admin</string>
+    <string name="admin_audit_empty">Belum ada aktivitas admin.</string>
+    <string name="admin_audit_actor">Oleh: %1$s</string>
+    <string name="admin_audit_clear">Hapus riwayat</string>
+    <string name="admin_audit_clear_title">Hapus Riwayat?</string>
+    <string name="admin_audit_clear_msg">Seluruh catatan aktivitas admin akan dihapus.</string>
+    <string name="admin_audit_cleared">Riwayat aktivitas dihapus.</string>
+
+    <!-- Label audit -->
+    <string name="audit_product_added">Produk ditambahkan</string>    <string name="audit_product_updated">Produk diubah</string>
+    <string name="audit_product_removed">Produk dihapus</string>
+    <string name="audit_catalog_reset">Katalog diatur ulang</string>
+    <string name="audit_order_status">Status pesanan diubah</string>
+    <string name="audit_order_payment">Pembayaran pesanan diubah</string>
+    <string name="audit_order_deleted">Pesanan dihapus</string>
+    <string name="audit_user_role">Role pengguna diubah</string>
+    <string name="audit_user_blocked">Akun diblokir</string>
+    <string name="audit_user_unblocked">Blokir akun dibuka</string>
+    <string name="audit_user_reset_pw">Password pengguna direset</string>
+    <string name="audit_user_deleted">Akun pengguna dihapus</string>
+    <string name="audit_fine_changed">Tarif denda diubah</string>
+
+    <!-- Detail pesanan admin -->
+    <string name="admin_order_detail_title">Detail Pesanan</string>
+    <string name="admin_order_items_title">Item Pesanan</string>
+    <string name="admin_order_fulfillment">Pengiriman</string>
+    <string name="admin_order_identity">Identitas Jaminan</string>
+    <string name="admin_order_identity_type">Jenis identitas: %1$s</string>
+    <string name="admin_order_identity_empty">Penyewa tidak mengunggah foto identitas.</string>
+    <string name="admin_order_identity_tap">Ketuk foto untuk memperbesar.</string>
+    <string name="admin_order_total">Total Pembayaran</string>
+    <string name="admin_order_item_line">%1$d x • %2$d hari • %3$s</string>
+    <string name="admin_order_not_found">Pesanan tidak ditemukan.</string>
+
+    <!-- Notifikasi status pesanan -->
+    <string name="notif_order_channel">Status Pesanan</string>
+    <string name="notif_order_title">Status pesanan diperbarui</string>
+    <string name="notif_order_text">Pesanan %1$s: %2$s</string>
+
+    <!-- Laporan penjualan -->
+    <string name="admin_menu_report">Laporan Penjualan</string>
+    <string name="admin_menu_report_sub">Statistik, grafik pendapatan, ekspor CSV/PDF</string>
+    <string name="admin_report_title">Laporan Penjualan</string>
+    <string name="admin_report_revenue">Pendapatan</string>
+    <string name="admin_report_orders">Pesanan</string>
+    <string name="admin_report_paid">Lunas</string>
+    <string name="admin_report_avg">Rata-rata / pesanan</string>
+    <string name="admin_report_chart_title">Pendapatan 7 Hari Terakhir</string>
+    <string name="admin_report_top_products">Produk Terlaris</string>
+    <string name="admin_report_no_data">Belum ada data.</string>
+    <string name="admin_report_product_row">%1$d terjual • %2$s</string>
+    <string name="admin_report_export_csv">Ekspor CSV</string>
+    <string name="admin_report_export_pdf">Ekspor PDF</string>
+    <string name="admin_report_exported">Laporan berhasil diekspor.</string>
+    <string name="admin_report_export_failed">Gagal mengekspor laporan.</string>
+    <string name="admin_report_pdf_title">Laporan Penjualan KemasDulu</string>
+    <string name="admin_report_pdf_date">Dibuat: %1$s</string>
+    <string name="admin_report_pdf_summary">Total pesanan: %1$d • Lunas: %2$d • Pendapatan: %3$s</string>
+    <string name="admin_report_pdf_orders">Daftar Pesanan</string>
+    <string name="audit_export">Laporan diekspor</string>
+
+    <!-- Bukti pembayaran -->
+    <string name="payment_proof_title">Bukti Pembayaran</string>
+    <string name="payment_proof_empty">Belum ada bukti diunggah.</string>
+    <string name="payment_proof_uploaded">Bukti pembayaran sudah diunggah.</string>
+    <string name="payment_proof_upload">Unggah Bukti Transfer</string>
+    <string name="payment_proof_change">Ganti Bukti</string>
+    <string name="payment_proof_saved">Bukti pembayaran tersimpan.</string>
+    <string name="payment_proof_failed">Gagal menyimpan bukti pembayaran.</string>
+    <string name="admin_order_proof">Bukti Pembayaran</string>
+    <string name="admin_order_proof_empty">Pembeli belum mengunggah bukti pembayaran.</string>
+
+    <!-- Voucher & promo -->
+    <string name="admin_menu_vouchers">Voucher &amp; Promo</string>
+    <string name="admin_menu_vouchers_sub">Kelola kode diskon untuk pelanggan</string>
+    <string name="admin_vouchers_title">Voucher &amp; Promo</string>
+    <string name="admin_voucher_add">Tambah</string>
+    <string name="admin_voucher_add_title">Voucher Baru</string>
+    <string name="admin_voucher_empty">Belum ada voucher.</string>
+    <string name="admin_voucher_code">Kode voucher</string>
+    <string name="admin_voucher_type">Tipe diskon</string>
+    <string name="admin_voucher_percent">Persen (%)</string>
+    <string name="admin_voucher_nominal">Nominal (Rp)</string>
+    <string name="admin_voucher_value">Nilai diskon</string>
+    <string name="admin_voucher_min">Minimal belanja (Rp)</string>
+    <string name="admin_voucher_active_switch">Voucher aktif</string>
+    <string name="admin_voucher_active">Aktif</string>
+    <string name="admin_voucher_inactive">Nonaktif</string>
+    <string name="admin_voucher_percent_value">Diskon %1$d%%</string>
+    <string name="admin_voucher_nominal_value">Diskon %1$s</string>
+    <string name="admin_voucher_min_label">Min. belanja %1$s</string>
+    <string name="admin_voucher_invalid">Lengkapi data voucher dengan benar.</string>
+    <string name="admin_voucher_duplicate">Kode voucher sudah ada.</string>
+    <string name="admin_voucher_added">Voucher berhasil ditambahkan.</string>
+    <string name="admin_voucher_activate">Aktifkan</string>
+    <string name="admin_voucher_deactivate">Nonaktifkan</string>
+    <string name="admin_voucher_delete_title">Hapus Voucher?</string>
+    <string name="admin_voucher_delete_msg">Voucher %1$s akan dihapus.</string>
+    <string name="admin_voucher_deleted">Voucher dihapus.</string>
+    <string name="audit_voucher_added">Voucher ditambahkan</string>
+    <string name="audit_voucher_deleted">Voucher dihapus</string>
+    <string name="audit_voucher_toggled">Status voucher diubah</string>
+
+    <!-- Voucher di checkout -->
+    <string name="voucher_hint">Kode voucher</string>
+    <string name="voucher_apply">Pakai</string>
+    <string name="voucher_discount">Diskon voucher</string>
+    <string name="voucher_applied">Voucher %1$s: -%2$s</string>
+    <string name="voucher_not_found">Kode voucher tidak ditemukan.</string>
+    <string name="voucher_inactive">Voucher tidak aktif.</string>
+    <string name="voucher_min">Minimal belanja %1$s.</string>
+
+    <!-- Rekening & QRIS -->
+    <string name="admin_menu_payment">Rekening &amp; QRIS</string>
+    <string name="admin_menu_payment_sub">Kelola rekening bank dan gambar QRIS</string>
+    <string name="admin_payment_title">Rekening &amp; QRIS</string>
+    <string name="admin_payment_banks">Rekening Bank</string>
+    <string name="admin_payment_add_bank">Tambah Rekening</string>
+    <string name="admin_payment_max_banks">Maksimal 4 rekening.</string>
+    <string name="admin_payment_min_banks">Minimal satu rekening harus ada.</string>
+    <string name="admin_payment_qris">Gambar QRIS</string>
+    <string name="admin_payment_change_qris">Ganti QRIS</string>
+    <string name="admin_payment_remove_qris">Hapus QRIS Kustom</string>
+    <string name="admin_payment_reset">Atur Ulang Rekening &amp; QRIS</string>
+    <string name="admin_payment_reset_title">Atur Ulang Pembayaran?</string>
+    <string name="admin_payment_reset_msg">Rekening dan QRIS akan kembali ke pengaturan bawaan.</string>
+    <string name="admin_payment_reset_done">Pengaturan pembayaran diatur ulang.</string>
+    <string name="admin_payment_bank_saved">Rekening disimpan.</string>
+    <string name="admin_payment_bank_deleted">Rekening dihapus.</string>
+    <string name="admin_payment_bank_delete_title">Hapus Rekening?</string>
+    <string name="admin_payment_bank_delete_msg">Rekening %1$s akan dihapus.</string>
+    <string name="admin_payment_qris_saved">Gambar QRIS disimpan.</string>
+    <string name="admin_payment_qris_failed">Gagal menyimpan gambar QRIS.</string>
+    <string name="admin_payment_qris_removed">QRIS kustom dihapus.</string>
+    <string name="admin_bank_add_title">Rekening Baru</string>
+    <string name="admin_bank_edit_title">Edit Rekening</string>
+    <string name="admin_bank_name">Nama bank</string>
+    <string name="admin_bank_number">Nomor rekening</string>
+    <string name="admin_bank_holder">Atas nama</string>
+    <string name="admin_bank_invalid">Lengkapi data rekening.</string>
+    <string name="audit_bank_saved">Rekening bank disimpan</string>
+    <string name="audit_bank_deleted">Rekening bank dihapus</string>
+    <string name="audit_qris_changed">Gambar QRIS diubah</string>
+    <string name="audit_payment_reset">Pengaturan pembayaran diatur ulang</string>
+
+    <!-- Banner & promo -->
+    <string name="admin_menu_banners">Banner &amp; Promo</string>
+    <string name="admin_menu_banners_sub">Kelola banner di halaman Beranda</string>
+    <string name="admin_banners_title">Banner &amp; Promo</string>
+    <string name="admin_banner_n">Banner %1$d</string>
+    <string name="admin_banner_active">Tampil</string>
+    <string name="admin_banner_inactive">Disembunyikan</string>
+    <string name="admin_banner_change">Ganti Gambar</string>
+    <string name="admin_banners_reset">Atur Ulang Banner</string>
+    <string name="admin_banners_reset_title">Atur Ulang Banner?</string>
+    <string name="admin_banners_reset_msg">Semua banner kembali ke gambar bawaan dan ditampilkan.</string>
+    <string name="admin_banners_reset_done">Banner diatur ulang.</string>
+    <string name="admin_banner_image_saved">Gambar banner disimpan.</string>
+    <string name="admin_banner_image_failed">Gagal menyimpan gambar banner.</string>
+    <string name="audit_banner_changed">Banner diubah</string>
 </resources>

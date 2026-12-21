@@ -75,6 +75,7 @@ class ProductListActivity : BaseActivity() {
                 putExtra("EXTRA_KATEGORI", produkDipilih.kategori)
                 putExtra("EXTRA_JENIS", produkDipilih.jenis)
                 putExtra("EXTRA_GAMBAR", produkDipilih.gambar)
+                putExtra("EXTRA_GAMBAR_URI", produkDipilih.gambarUri)
             }
             startActivity(intentDetail)
         }

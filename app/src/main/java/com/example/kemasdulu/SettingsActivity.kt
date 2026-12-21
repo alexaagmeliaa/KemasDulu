@@ -18,9 +18,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.kemasdulu.models.CartStorage
 import com.example.kemasdulu.utils.AccountStore
+import com.example.kemasdulu.utils.AdminSettings
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.AuditLog
 import com.example.kemasdulu.utils.ProductStore
 import com.example.kemasdulu.utils.ReminderScheduler
+import java.text.NumberFormat
+import java.util.Locale
 
 class SettingsActivity : BaseActivity() {
 
@@ -94,6 +98,16 @@ class SettingsActivity : BaseActivity() {
                 .show()
         }
 
+        // Tarif denda hanya bisa diubah admin.
+        val layoutAdminFine = findViewById<View>(R.id.layoutAdminFine)
+        if (AccountStore.isAdmin(this)) {
+            layoutAdminFine.visibility = View.VISIBLE
+            perbaruiTarifDenda()
+            layoutAdminFine.setOnClickListener { tampilkanDialogDenda() }
+        } else {
+            layoutAdminFine.visibility = View.GONE
+        }
+
         findViewById<Button>(R.id.btnResetDemoData).setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle(getString(R.string.s_reset_title))
@@ -113,7 +127,7 @@ class SettingsActivity : BaseActivity() {
         }
     }
 
-    /** Stok kembali ke 5 + hapus riwayat order & draft checkout milik akun yang sedang aktif. */
+    /** Stok kembali ke 5 + hapus pesanan, draft, dan keranjang semua akun. */
     private fun resetDataDemo() {
         val allProducts = ProductStore.getAll(this).map { it.nama }
         AppPreferences.resetAllStock(this, allProducts)
@@ -121,6 +135,52 @@ class SettingsActivity : BaseActivity() {
         CartStorage.items.clear()
         ReminderScheduler.refresh(this)
         Toast.makeText(this, getString(R.string.s_demo_reset_all), Toast.LENGTH_LONG).show()
+    }
+
+    private fun perbaruiTarifDenda() {
+        findViewById<TextView>(R.id.tvAdminFineValue).text =
+            getString(R.string.admin_fine_value, formatRupiah(AdminSettings.getDendaPerHari(this)))
+    }
+
+    private fun tampilkanDialogDenda() {
+        val isi = layoutInflater.inflate(R.layout.dialog_admin_input, null)
+        val etInput = isi.findViewById<EditText>(R.id.etAdminInput)
+        val tvHint = isi.findViewById<TextView>(R.id.tvAdminInputHint)
+        val tvError = isi.findViewById<TextView>(R.id.tvAdminInputError)
+
+        tvHint.text = getString(R.string.admin_fine_hint)
+        etInput.hint = getString(R.string.admin_fine_hint)
+        etInput.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        etInput.setText(AdminSettings.getDendaPerHari(this).toString())
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.admin_fine_title)
+            .setView(isi)
+            .setNegativeButton(R.string.admin_cancel, null)
+            .setPositiveButton(R.string.admin_save, null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val nilai = etInput.text.toString().toIntOrNull()
+                if (nilai == null || nilai < 0 || nilai > 1_000_000) {
+                    tvError.text = getString(R.string.admin_fine_invalid)
+                    tvError.visibility = View.VISIBLE
+                    return@setOnClickListener
+                }
+                AdminSettings.setDendaPerHari(this, nilai)
+                AuditLog.catat(this, getString(R.string.audit_fine_changed), formatRupiah(nilai))
+                perbaruiTarifDenda()
+                Toast.makeText(this, getString(R.string.admin_fine_saved), Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
+    }
+
+    private fun formatRupiah(angka: Int): String {
+        val format = NumberFormat.getNumberInstance(Locale("in", "ID"))
+        return "Rp ${format.format(angka)}"
     }
 
     private fun tampilkanUbahPassword() {

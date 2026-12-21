@@ -159,6 +159,18 @@
                 android:contentDescription="@string/auto_084"/>
         </FrameLayout>
 
+        <!-- LUPA PASSWORD -->
+        <TextView
+            android:id="@+id/tvForgotPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:padding="8dp"
+            android:text="@string/login_forgot"
+            android:textColor="@color/green_dark"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+
         <!-- TOMBOL LOGIN / DAFTAR -->
         <Button
             android:id="@+id/btnLogin"

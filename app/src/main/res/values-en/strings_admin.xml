@@ -54,6 +54,9 @@
     <string name="admin_product_price">Rental price per day (Rp)</string>
     <string name="admin_product_stock">Stock</string>
     <string name="admin_product_description">Description</string>
+    <string name="admin_product_image">Product image</string>
+    <string name="admin_product_pick_image">Pick Image</string>
+    <string name="admin_product_image_failed">Failed to save the image.</string>
     <string name="admin_product_hidden_switch">Hide from store</string>
     <string name="admin_product_stock_label">Stock: %1$d</string>
     <string name="admin_product_hidden">Inactive</string>
@@ -116,4 +119,177 @@
 
     <!-- Profile -->
     <string name="profile_admin_panel">Admin Panel</string>
+
+    <!-- Fine rate -->
+    <string name="admin_fine_title">Late Return Fine Rate</string>
+    <string name="admin_fine_desc">Fine per day for late returns.</string>
+    <string name="admin_fine_value">%1$s / day</string>
+    <string name="admin_fine_hint">Fine per day (Rp)</string>
+    <string name="admin_fine_saved">Fine rate updated.</string>
+    <string name="admin_fine_invalid">Enter a valid amount (0 - 1,000,000).</string>
+
+    <!-- Audit log -->
+    <string name="admin_menu_audit">Activity History</string>
+    <string name="admin_menu_audit_sub">Log of changes made by admins</string>
+    <string name="admin_audit_title">Admin Activity History</string>
+    <string name="admin_audit_empty">No admin activity yet.</string>
+    <string name="admin_audit_actor">By: %1$s</string>
+    <string name="admin_audit_clear">Clear history</string>
+    <string name="admin_audit_clear_title">Clear History?</string>
+    <string name="admin_audit_clear_msg">All admin activity records will be deleted.</string>
+    <string name="admin_audit_cleared">Activity history cleared.</string>
+
+    <!-- Audit labels -->
+    <string name="audit_product_added">Product added</string>
+    <string name="audit_product_updated">Product updated</string>
+    <string name="audit_product_removed">Product removed</string>
+    <string name="audit_catalog_reset">Catalog reset</string>
+    <string name="audit_order_status">Order status changed</string>
+    <string name="audit_order_payment">Order payment changed</string>
+    <string name="audit_order_deleted">Order deleted</string>
+    <string name="audit_user_role">User role changed</string>
+    <string name="audit_user_blocked">Account blocked</string>
+    <string name="audit_user_unblocked">Account unblocked</string>
+    <string name="audit_user_reset_pw">User password reset</string>
+    <string name="audit_user_deleted">User account deleted</string>
+    <string name="audit_fine_changed">Fine rate changed</string>
+
+    <!-- Admin order detail -->
+    <string name="admin_order_detail_title">Order Detail</string>
+    <string name="admin_order_items_title">Order Items</string>
+    <string name="admin_order_fulfillment">Fulfillment</string>
+    <string name="admin_order_identity">Guarantee Identity</string>
+    <string name="admin_order_identity_type">Identity type: %1$s</string>
+    <string name="admin_order_identity_empty">The renter did not upload an identity photo.</string>
+    <string name="admin_order_identity_tap">Tap the photo to enlarge.</string>
+    <string name="admin_order_total">Total Payment</string>
+    <string name="admin_order_item_line">%1$d x • %2$d day(s) • %3$s</string>
+    <string name="admin_order_not_found">Order not found.</string>
+
+    <!-- Order status notification -->
+    <string name="notif_order_channel">Order Status</string>
+    <string name="notif_order_title">Order status updated</string>
+    <string name="notif_order_text">Order %1$s: %2$s</string>
+
+    <!-- Sales report -->
+    <string name="admin_menu_report">Sales Report</string>
+    <string name="admin_menu_report_sub">Statistics, revenue chart, CSV/PDF export</string>
+    <string name="admin_report_title">Sales Report</string>
+    <string name="admin_report_revenue">Revenue</string>
+    <string name="admin_report_orders">Orders</string>
+    <string name="admin_report_paid">Paid</string>
+    <string name="admin_report_avg">Average / order</string>
+    <string name="admin_report_chart_title">Revenue - Last 7 Days</string>
+    <string name="admin_report_top_products">Best-Selling Products</string>
+    <string name="admin_report_no_data">No data yet.</string>
+    <string name="admin_report_product_row">%1$d sold • %2$s</string>
+    <string name="admin_report_export_csv">Export CSV</string>
+    <string name="admin_report_export_pdf">Export PDF</string>
+    <string name="admin_report_exported">Report exported successfully.</string>
+    <string name="admin_report_export_failed">Failed to export the report.</string>
+    <string name="admin_report_pdf_title">KemasDulu Sales Report</string>
+    <string name="admin_report_pdf_date">Generated: %1$s</string>
+    <string name="admin_report_pdf_summary">Total orders: %1$d • Paid: %2$d • Revenue: %3$s</string>
+    <string name="admin_report_pdf_orders">Order List</string>
+    <string name="audit_export">Report exported</string>
+
+    <!-- Payment proof -->
+    <string name="payment_proof_title">Payment Proof</string>
+    <string name="payment_proof_empty">No proof uploaded yet.</string>
+    <string name="payment_proof_uploaded">Payment proof uploaded.</string>
+    <string name="payment_proof_upload">Upload Transfer Proof</string>
+    <string name="payment_proof_change">Change Proof</string>
+    <string name="payment_proof_saved">Payment proof saved.</string>
+    <string name="payment_proof_failed">Failed to save the payment proof.</string>
+    <string name="admin_order_proof">Payment Proof</string>
+    <string name="admin_order_proof_empty">The buyer has not uploaded a payment proof.</string>
+
+    <!-- Vouchers & promos -->
+    <string name="admin_menu_vouchers">Vouchers &amp; Promos</string>
+    <string name="admin_menu_vouchers_sub">Manage discount codes for customers</string>
+    <string name="admin_vouchers_title">Vouchers &amp; Promos</string>
+    <string name="admin_voucher_add">Add</string>
+    <string name="admin_voucher_add_title">New Voucher</string>
+    <string name="admin_voucher_empty">No vouchers yet.</string>
+    <string name="admin_voucher_code">Voucher code</string>
+    <string name="admin_voucher_type">Discount type</string>
+    <string name="admin_voucher_percent">Percent (%)</string>
+    <string name="admin_voucher_nominal">Amount (Rp)</string>
+    <string name="admin_voucher_value">Discount value</string>
+    <string name="admin_voucher_min">Minimum spend (Rp)</string>
+    <string name="admin_voucher_active_switch">Voucher active</string>
+    <string name="admin_voucher_active">Active</string>
+    <string name="admin_voucher_inactive">Inactive</string>
+    <string name="admin_voucher_percent_value">%1$d%% off</string>
+    <string name="admin_voucher_nominal_value">%1$s off</string>
+    <string name="admin_voucher_min_label">Min. spend %1$s</string>
+    <string name="admin_voucher_invalid">Complete the voucher data correctly.</string>
+    <string name="admin_voucher_duplicate">Voucher code already exists.</string>
+    <string name="admin_voucher_added">Voucher added.</string>
+    <string name="admin_voucher_activate">Activate</string>
+    <string name="admin_voucher_deactivate">Deactivate</string>
+    <string name="admin_voucher_delete_title">Delete Voucher?</string>
+    <string name="admin_voucher_delete_msg">Voucher %1$s will be deleted.</string>
+    <string name="admin_voucher_deleted">Voucher deleted.</string>
+    <string name="audit_voucher_added">Voucher added</string>
+    <string name="audit_voucher_deleted">Voucher deleted</string>
+    <string name="audit_voucher_toggled">Voucher status changed</string>
+
+    <!-- Voucher at checkout -->
+    <string name="voucher_hint">Voucher code</string>
+    <string name="voucher_apply">Apply</string>
+    <string name="voucher_discount">Voucher discount</string>
+    <string name="voucher_applied">Voucher %1$s: -%2$s</string>
+    <string name="voucher_not_found">Voucher code not found.</string>
+    <string name="voucher_inactive">Voucher is inactive.</string>
+    <string name="voucher_min">Minimum spend %1$s.</string>
+
+    <!-- Bank accounts & QRIS -->
+    <string name="admin_menu_payment">Accounts &amp; QRIS</string>
+    <string name="admin_menu_payment_sub">Manage bank accounts and the QRIS image</string>
+    <string name="admin_payment_title">Accounts &amp; QRIS</string>
+    <string name="admin_payment_banks">Bank Accounts</string>
+    <string name="admin_payment_add_bank">Add Account</string>
+    <string name="admin_payment_max_banks">Maximum 4 accounts.</string>
+    <string name="admin_payment_min_banks">At least one account is required.</string>
+    <string name="admin_payment_qris">QRIS Image</string>
+    <string name="admin_payment_change_qris">Change QRIS</string>
+    <string name="admin_payment_remove_qris">Remove Custom QRIS</string>
+    <string name="admin_payment_reset">Reset Accounts &amp; QRIS</string>
+    <string name="admin_payment_reset_title">Reset Payment Settings?</string>
+    <string name="admin_payment_reset_msg">Bank accounts and QRIS will return to the defaults.</string>
+    <string name="admin_payment_reset_done">Payment settings reset.</string>
+    <string name="admin_payment_bank_saved">Account saved.</string>
+    <string name="admin_payment_bank_deleted">Account deleted.</string>
+    <string name="admin_payment_bank_delete_title">Delete Account?</string>
+    <string name="admin_payment_bank_delete_msg">Account %1$s will be deleted.</string>
+    <string name="admin_payment_qris_saved">QRIS image saved.</string>
+    <string name="admin_payment_qris_failed">Failed to save the QRIS image.</string>
+    <string name="admin_payment_qris_removed">Custom QRIS removed.</string>
+    <string name="admin_bank_add_title">New Account</string>
+    <string name="admin_bank_edit_title">Edit Account</string>
+    <string name="admin_bank_name">Bank name</string>
+    <string name="admin_bank_number">Account number</string>
+    <string name="admin_bank_holder">Account holder</string>
+    <string name="admin_bank_invalid">Complete the account data.</string>
+    <string name="audit_bank_saved">Bank account saved</string>
+    <string name="audit_bank_deleted">Bank account deleted</string>
+    <string name="audit_qris_changed">QRIS image changed</string>
+    <string name="audit_payment_reset">Payment settings reset</string>
+
+    <!-- Banners & promos -->
+    <string name="admin_menu_banners">Banners &amp; Promos</string>
+    <string name="admin_menu_banners_sub">Manage the banners on the Home page</string>
+    <string name="admin_banners_title">Banners &amp; Promos</string>
+    <string name="admin_banner_n">Banner %1$d</string>
+    <string name="admin_banner_active">Visible</string>
+    <string name="admin_banner_inactive">Hidden</string>
+    <string name="admin_banner_change">Change Image</string>
+    <string name="admin_banners_reset">Reset Banners</string>
+    <string name="admin_banners_reset_title">Reset Banners?</string>
+    <string name="admin_banners_reset_msg">All banners return to the default images and become visible.</string>
+    <string name="admin_banners_reset_done">Banners reset.</string>
+    <string name="admin_banner_image_saved">Banner image saved.</string>
+    <string name="admin_banner_image_failed">Failed to save the banner image.</string>
+    <string name="audit_banner_changed">Banner changed</string>
 </resources>

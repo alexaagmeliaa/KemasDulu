@@ -16,8 +16,9 @@ import com.example.kemasdulu.models.UserAccount
 import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AdminData
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.AuditLog
 
-/** Admin: daftar akun, ubah role, reset password, blokir, dan hapus akun. */
+/** Admin: daftar akun, reset password, blokir, dan hapus akun. */
 class AdminUsersActivity : BaseActivity() {
 
     private lateinit var adapter: AdminUserAdapter
@@ -83,18 +84,6 @@ class AdminUsersActivity : BaseActivity() {
         val dilindungi = akun.builtIn ||
                 akun.email.equals(AccountStore.currentEmail(this), ignoreCase = true)
 
-        if (!dilindungi) {
-            if (akun.role == UserAccount.ROLE_ADMIN) {
-                aksi.add(getString(R.string.admin_user_demote) to {
-                    ubahRole(akun, UserAccount.ROLE_USER)
-                })
-            } else {
-                aksi.add(getString(R.string.admin_user_promote) to {
-                    ubahRole(akun, UserAccount.ROLE_ADMIN)
-                })
-            }
-        }
-
         aksi.add(getString(R.string.admin_user_reset_pw) to { resetPassword(akun) })
 
         if (!dilindungi) {
@@ -115,14 +104,13 @@ class AdminUsersActivity : BaseActivity() {
             .show()
     }
 
-    private fun ubahRole(akun: UserAccount, role: String) {
-        AccountStore.setRole(this, akun.email, role)
-        Toast.makeText(this, getString(R.string.admin_user_role_changed), Toast.LENGTH_SHORT).show()
-        muatAkun()
-    }
-
     private fun ubahBlokir(akun: UserAccount, blokir: Boolean) {
         AccountStore.setBanned(this, akun.email, blokir)
+        AuditLog.catat(
+            this,
+            getString(if (blokir) R.string.audit_user_blocked else R.string.audit_user_unblocked),
+            akun.email
+        )
         Toast.makeText(
             this,
             getString(if (blokir) R.string.admin_user_blocked else R.string.admin_user_unblocked),
@@ -152,6 +140,7 @@ class AdminUsersActivity : BaseActivity() {
                     return@setOnClickListener
                 }
                 AccountStore.resetPassword(this, akun.email, baru)
+                AuditLog.catat(this, getString(R.string.audit_user_reset_pw), akun.email)
                 Toast.makeText(
                     this,
                     getString(R.string.admin_reset_pw_done),
@@ -182,6 +171,7 @@ class AdminUsersActivity : BaseActivity() {
                     }
                 AppPreferences.purgeUserData(this, akun.email)
                 AccountStore.deleteAccount(this, akun.email)
+                AuditLog.catat(this, getString(R.string.audit_user_deleted), akun.email)
                 Toast.makeText(this, getString(R.string.admin_user_deleted), Toast.LENGTH_SHORT).show()
                 muatAkun()
             }

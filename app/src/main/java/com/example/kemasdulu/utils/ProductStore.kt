@@ -29,7 +29,8 @@ object ProductStore {
     data class ProdukOverride(
         val harga: Int? = null,
         val deskripsi: String? = null,
-        val hidden: Boolean = false
+        val hidden: Boolean = false,
+        val gambarUri: String? = null
     )
 
     data class ProdukTambahan(
@@ -37,7 +38,8 @@ object ProductStore {
         val harga: Int,
         val deskripsi: String,
         val kategori: String,
-        val jenis: String
+        val jenis: String,
+        val gambarUri: String? = null
     )
 
     val daftarKategori = listOf(
@@ -70,7 +72,7 @@ object ProductStore {
     }
 
     /** Gambar untuk produk tambahan, mengikuti kategorinya. */
-    private fun gambarKategori(kategori: String): Int = when (kategori) {
+    fun gambarKategori(kategori: String): Int = when (kategori) {
         "Backpacks" -> R.drawable.backpack_categories
         "Sleeping Gear" -> R.drawable.sleepinggear_categories
         "Cooking Gear" -> R.drawable.cookinggear_categories
@@ -84,13 +86,22 @@ object ProductStore {
         val overrides = bacaOverrides(context)
         val dasar = ProductRepository.allProducts
         val tambahan = bacaCustom(context).map {
-            Produk(it.nama, it.harga, it.deskripsi, it.kategori, it.jenis, gambarKategori(it.kategori))
+            Produk(
+                it.nama,
+                it.harga,
+                it.deskripsi,
+                it.kategori,
+                it.jenis,
+                gambarKategori(it.kategori),
+                gambarUri = it.gambarUri
+            )
         }
         return (dasar + tambahan).map { produk ->
             val ov = overrides[produk.nama] ?: return@map produk
             produk.copy(
                 harga = ov.harga ?: produk.harga,
-                deskripsi = ov.deskripsi ?: produk.deskripsi
+                deskripsi = ov.deskripsi ?: produk.deskripsi,
+                gambarUri = ov.gambarUri ?: produk.gambarUri
             )
         }
     }
@@ -129,7 +140,16 @@ object ProductStore {
         hidden: Boolean
     ) {
         val overrides = bacaOverrides(context)
-        overrides[nama] = ProdukOverride(harga, deskripsi, hidden)
+        val lama = overrides[nama] ?: ProdukOverride()
+        overrides[nama] = lama.copy(harga = harga, deskripsi = deskripsi, hidden = hidden)
+        simpanOverrides(context, overrides)
+    }
+
+    /** Pasang / ganti gambar produk milik admin (null = kembali ke gambar bawaan). */
+    fun setGambar(context: Context, nama: String, gambarUri: String?) {
+        val overrides = bacaOverrides(context)
+        val lama = overrides[nama] ?: ProdukOverride()
+        overrides[nama] = lama.copy(gambarUri = gambarUri)
         simpanOverrides(context, overrides)
     }
 
@@ -140,11 +160,12 @@ object ProductStore {
         harga: Int,
         deskripsi: String,
         kategori: String,
-        jenis: String
+        jenis: String,
+        gambarUri: String? = null
     ): Boolean {
         if (getAll(context).any { it.nama.equals(nama.trim(), ignoreCase = true) }) return false
         val custom = bacaCustom(context)
-        custom.add(ProdukTambahan(nama.trim(), harga, deskripsi, kategori, jenis))
+        custom.add(ProdukTambahan(nama.trim(), harga, deskripsi, kategori, jenis, gambarUri))
         simpanCustom(context, custom)
         return true
     }

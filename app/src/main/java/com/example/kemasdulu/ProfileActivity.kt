@@ -15,6 +15,7 @@ class ProfileActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_profile_menu)
 
         val tvName = findViewById<TextView>(R.id.tvProfileName)
@@ -63,7 +64,7 @@ class ProfileActivity : BaseActivity() {
             AccountStore.logout(this)
             Toast.makeText(this, getString(R.string.t_logout), Toast.LENGTH_SHORT).show()
             val intent = Intent(this, LoginActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
             startActivity(intent)
             finish()

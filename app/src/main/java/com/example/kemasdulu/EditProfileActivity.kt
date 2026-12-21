@@ -58,6 +58,7 @@ class EditProfileActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_edit_profile)
 
         findViewById<ImageView>(R.id.btnBackEditProfile).setOnClickListener { finish() }

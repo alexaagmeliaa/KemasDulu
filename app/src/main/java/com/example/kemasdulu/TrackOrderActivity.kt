@@ -25,6 +25,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.kemasdulu.models.OrderModel
+import com.example.kemasdulu.utils.AdminSettings
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.DriverMapView
 import com.example.kemasdulu.utils.OrderLabels
@@ -47,6 +48,7 @@ class TrackOrderActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_track_order)
 
         findViewById<ImageView>(R.id.btnBackTrack).setOnClickListener { finish() }
@@ -419,7 +421,7 @@ class TrackOrderActivity : BaseActivity() {
         }
 
         if (hariTelat > 0 && !order.isLate) {
-            val denda = hariTelat * DENDA_PER_HARI
+            val denda = hariTelat * AdminSettings.getDendaPerHari(this)
             val infoMetode = if (returnCourier != null) {
                 getString(R.string.x_fine_after_courier, returnCourier)
             } else {
@@ -568,7 +570,7 @@ class TrackOrderActivity : BaseActivity() {
         when {
             order.paymentMethod == "QRIS" -> {
                 ivQris.visibility = View.VISIBLE
-                ivQris.setImageResource(PaymentConfig.qrisImage)
+                PaymentConfig.muatQris(this, ivQris)
                 tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
                         getString(R.string.d_info_qris)
             }
@@ -958,7 +960,6 @@ class TrackOrderActivity : BaseActivity() {
 
     companion object {
         const val EXTRA_ORDER_ID = "EXTRA_ORDER_ID"
-        const val DENDA_PER_HARI = 25000
         private const val HARI_MILLIS = 86400000L
     }
 }

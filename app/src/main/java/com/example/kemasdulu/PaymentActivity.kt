@@ -11,12 +11,15 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.ImageStorage
 import com.example.kemasdulu.utils.OrderLabels
 import com.example.kemasdulu.utils.PaymentConfig
+import java.io.File
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -29,6 +32,20 @@ import java.util.Locale
 class PaymentActivity : BaseActivity() {
 
     private lateinit var order: OrderModel
+
+    private val pilihBuktiBayar =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri == null) return@registerForActivityResult
+            val path = ImageStorage.simpanBuktiBayar(this, uri)
+            if (path == null) {
+                Toast.makeText(this, getString(R.string.payment_proof_failed), Toast.LENGTH_SHORT).show()
+                return@registerForActivityResult
+            }
+            order.paymentProofUri = path
+            AppPreferences.updateOrder(this, order)
+            renderBuktiBayar()
+            Toast.makeText(this, getString(R.string.payment_proof_saved), Toast.LENGTH_SHORT).show()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +64,11 @@ class PaymentActivity : BaseActivity() {
         })
 
         render()
+        renderBuktiBayar()
 
+        findViewById<AppCompatButton>(R.id.btnUploadProof).setOnClickListener {
+            pilihBuktiBayar.launch("image/*")
+        }
         findViewById<AppCompatButton>(R.id.btnTandaiBayar).setOnClickListener { konfirmasiTandaiBayar() }
         findViewById<AppCompatButton>(R.id.btnBatalkanBayar).setOnClickListener { konfirmasiBatalkanPembayaran() }
     }
@@ -77,7 +98,7 @@ class PaymentActivity : BaseActivity() {
         when {
             order.paymentMethod == "QRIS" -> {
                 ivQris.visibility = View.VISIBLE
-                ivQris.setImageResource(PaymentConfig.qrisImage)
+                PaymentConfig.muatQris(this, ivQris)
                 tvInfo.text = getString(R.string.d_info_qris)
             }
             PaymentConfig.isTransferMethod(order.paymentMethod) -> {
@@ -116,6 +137,25 @@ class PaymentActivity : BaseActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private fun renderBuktiBayar() {
+        val iv = findViewById<ImageView>(R.id.ivPaymentProof)
+        val status = findViewById<TextView>(R.id.tvPaymentProofStatus)
+        val btn = findViewById<AppCompatButton>(R.id.btnUploadProof)
+
+        val file = order.paymentProofUri?.let { File(it) }
+        val bitmap = file?.takeIf { it.exists() }?.let { ImageStorage.muatSampel(it, 800) }
+        if (bitmap != null) {
+            iv.visibility = View.VISIBLE
+            iv.setImageBitmap(bitmap)
+            status.text = getString(R.string.payment_proof_uploaded)
+            btn.text = getString(R.string.payment_proof_change)
+        } else {
+            iv.visibility = View.GONE
+            status.text = getString(R.string.payment_proof_empty)
+            btn.text = getString(R.string.payment_proof_upload)
         }
     }
 

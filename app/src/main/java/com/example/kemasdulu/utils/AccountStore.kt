@@ -58,7 +58,7 @@ object AccountStore {
 
     /**
      * Pastikan daftar akun sudah ada: migrasi akun lama, seed akun admin bawaan,
-     * dan jamin minimal satu akun ber-role admin.
+     * dan jamin hanya akun admin bawaan yang ber-role admin.
      */
     @Synchronized
     fun ensureSeeded(context: Context) {
@@ -97,9 +97,17 @@ object AccountStore {
             berubah = true
         }
 
-        if (accounts.none { it.role == UserAccount.ROLE_ADMIN }) {
-            accounts.firstOrNull()?.role = UserAccount.ROLE_ADMIN
-            berubah = true
+        // Hanya satu admin: akun admin bawaan. Akun lain yang pernah diangkat
+        // menjadi admin dikembalikan menjadi pelanggan.
+        accounts.forEach { akun ->
+            val adminBawaan = akun.email.equals(ADMIN_EMAIL, ignoreCase = true)
+            if (adminBawaan && akun.role != UserAccount.ROLE_ADMIN) {
+                akun.role = UserAccount.ROLE_ADMIN
+                berubah = true
+            } else if (!adminBawaan && akun.role == UserAccount.ROLE_ADMIN) {
+                akun.role = UserAccount.ROLE_USER
+                berubah = true
+            }
         }
 
         if (berubah) simpan(context, accounts)
@@ -221,15 +229,6 @@ object AccountStore {
     }
 
     // ================= Aksi admin =================
-
-    fun setRole(context: Context, email: String, role: String): Boolean {
-        val target = findByEmail(context, email) ?: return false
-        if (target.builtIn) return false
-        if (target.email.equals(currentEmail(context), ignoreCase = true)) return false
-        target.role = role
-        updateAccount(context, target)
-        return true
-    }
 
     fun setBanned(context: Context, email: String, banned: Boolean): Boolean {
         val target = findByEmail(context, email) ?: return false

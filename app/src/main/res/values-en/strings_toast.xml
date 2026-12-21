@@ -43,5 +43,6 @@
     <string name="v_identitas_rusak">Identity file cannot be read. Upload the photo again.</string>
     <string name="v_metode_kosong">Choose a payment method!</string>
     <string name="v_produk_nonaktif">%1$s is no longer available. Remove it from your cart first.</string>
+    <string name="v_stok_tanggal">Not enough stock for %1$s on the selected dates (available: %2$d).</string>
     <string name="v_sk_belum">Read and agree to the Terms &amp; Conditions first!</string>
 </resources>

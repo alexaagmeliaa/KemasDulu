@@ -11,7 +11,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.kemasdulu.models.CartStorage
+import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.PaymentConfig
 import java.util.Locale
 
 open class BaseActivity : AppCompatActivity() {
@@ -20,12 +22,30 @@ open class BaseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         // Keranjang disimpan per akun; muat setiap kali layar dibuka.
         CartStorage.load(this)
+        // Rekening & QRIS bisa diubah admin, jadi selalu baca pengaturan terbaru.
+        PaymentConfig.refresh(this)
     }
 
     override fun onPause() {
         super.onPause()
         // Jaring pengaman: simpan perubahan keranjang sebelum layar ditinggalkan.
         CartStorage.save(this)
+    }
+
+    /**
+     * Halaman yang wajib akun: jika sesi sudah tidak ada (misalnya habis logout),
+     * arahkan ke Login dan kosongkan tumpukan aktivitas.
+     * @return true jika boleh lanjut, false jika layar sudah dialihkan.
+     */
+    protected fun requireLogin(): Boolean {
+        if (AccountStore.isLoggedIn(this)) return true
+        startActivity(
+            Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+        )
+        finish()
+        return false
     }
 
     override fun attachBaseContext(newBase: Context) {

@@ -20,9 +20,7 @@ object ImageStorage {
      */
     fun simpanFotoProfil(context: Context, uri: Uri): File? {
         return try {
-            val asli = context.contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it)
-            } ?: return null
+            val asli = decodeSampled(context, uri, 1024) ?: return null
 
             val sisi = minOf(asli.width, asli.height)
             if (sisi <= 0) return null
@@ -39,6 +37,8 @@ object ImageStorage {
                 hasil.compress(Bitmap.CompressFormat.JPEG, 90, out)
             }
             file
+        } catch (e: OutOfMemoryError) {
+            null
         } catch (e: Exception) {
             null
         }
@@ -80,5 +80,84 @@ object ImageStorage {
         val radius = sisi / 2f
         canvas.drawCircle(radius, radius, radius, paint)
         return hasil
+    }
+
+    /** Simpan gambar produk pilihan admin ke penyimpanan privat (maks 1024px). */
+    fun simpanGambarProduk(context: Context, uri: Uri): String? =
+        simpanGambar(context, uri, "products", "product", 1024)
+
+    /** Simpan bukti transfer / pembayaran ke penyimpanan privat. */
+    fun simpanBuktiBayar(context: Context, uri: Uri): String? =
+        simpanGambar(context, uri, "payment_proofs", "proof", 1600)
+
+    /** Simpan gambar QRIS milik admin. */
+    fun simpanGambarQris(context: Context, uri: Uri): String? =
+        simpanGambar(context, uri, "settings", "qris", 1200)
+
+    /** Simpan gambar banner promo milik admin. */
+    fun simpanGambarBanner(context: Context, uri: Uri): String? =
+        simpanGambar(context, uri, "banners", "banner", 1200)
+
+    private fun simpanGambar(
+        context: Context,
+        uri: Uri,
+        folder: String,
+        prefix: String,
+        maksDim: Int
+    ): String? {
+        return try {
+            val asli = decodeSampled(context, uri, maksDim) ?: return null
+
+            val sisiTerpanjang = maxOf(asli.width, asli.height)
+            val hasil = if (sisiTerpanjang > maksDim) {
+                val skala = maksDim.toFloat() / sisiTerpanjang
+                Bitmap.createScaledBitmap(
+                    asli,
+                    (asli.width * skala).toInt().coerceAtLeast(1),
+                    (asli.height * skala).toInt().coerceAtLeast(1),
+                    true
+                )
+            } else {
+                asli
+            }
+
+            val dir = File(context.filesDir, folder).apply { if (!exists()) mkdirs() }
+            val file = File(dir, "${prefix}_${System.currentTimeMillis()}.jpg")
+            FileOutputStream(file).use { out ->
+                hasil.compress(Bitmap.CompressFormat.JPEG, 88, out)
+            }
+            file.absolutePath
+        } catch (e: OutOfMemoryError) {
+            null
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Decode gambar dari galeri dengan sampling agar foto beresolusi besar
+     * tidak menghabiskan memori (penyebab force close di perangkat tertentu).
+     */
+    private fun decodeSampled(context: Context, uri: Uri, maksDim: Int): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, bounds)
+        }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maksDim) {
+            sample *= 2
+        }
+
+        return context.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+        }
+    }
+
+    /** Muat gambar produk dari path milik admin, atau null jika tidak ada. */
+    fun muatProduk(path: String?, ukuranMaks: Int): Bitmap? {
+        if (path.isNullOrBlank()) return null
+        return muatSampel(File(path), ukuranMaks)
     }
 }

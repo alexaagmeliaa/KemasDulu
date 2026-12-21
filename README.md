@@ -25,13 +25,40 @@ Akun admin bawaan (dibuat otomatis):
 Di layar login ada petunjuk admin yang bisa diketuk untuk mengisi email & password otomatis. Setelah login sebagai admin, aplikasi langsung membuka **Panel Admin**.
 
 Halaman khusus admin:
-- **Panel Admin** (`AdminDashboardActivity`) - ringkasan jumlah produk, pengguna, pesanan, dan pendapatan.
-- **Kelola Produk** (`AdminProductsActivity`) - tambah produk, ubah harga/stok/deskripsi, sembunyikan produk dari toko, dan atur ulang katalog.
-- **Kelola Pesanan** (`AdminOrdersActivity`) - melihat pesanan dari semua akun, mengubah status, menandai lunas/belum dibayar, dan menghapus pesanan.
+- **Panel Admin** (`AdminDashboardActivity`) - ringkasan jumlah produk, pengguna, pesanan, pendapatan, dan menu semua halaman kelola.
+- **Kelola Produk** (`AdminProductsActivity`) - tambah produk (termasuk gambar sendiri dari galeri), ubah harga/stok/deskripsi, sembunyikan produk dari toko, dan atur ulang katalog.
+- **Kelola Pesanan** (`AdminOrdersActivity` + `AdminOrderDetailActivity`) - melihat pesanan dari semua akun, detail lengkap dengan foto identitas & bukti transfer, mengubah status, menandai lunas/belum dibayar, dan menghapus pesanan.
 - **Kelola Pengguna** (`AdminUsersActivity`) - menjadikan admin/pelanggan, reset password, blokir akun, dan hapus akun beserta datanya.
-- **Pengaturan Aplikasi** - bahasa, notifikasi, dan reset data demo.
+- **Laporan Penjualan** (`AdminReportActivity`) - ringkasan pendapatan, grafik 7 hari, produk terlaris, ekspor CSV & PDF.
+- **Voucher & Promo** (`AdminVouchersActivity`) - membuat kode diskon persen/nominal, minimal belanja, aktif/nonaktif.
+- **Rekening & QRIS** (`AdminPaymentSettingsActivity`) - mengubah rekening bank dan gambar QRIS yang dipakai di alur pembayaran.
+- **Banner & Promo** (`AdminBannersActivity`) - menampilkan/menyembunyikan dan mengganti gambar 4 banner Beranda.
+- **Riwayat Aktivitas** (`AdminAuditLogActivity`) - audit log aksi admin.
+- **Pengaturan Aplikasi** - bahasa, notifikasi, tarif denda, dan reset data demo.
 
 Menu **Panel Admin** juga muncul di halaman Profil saat login sebagai admin. Akun & role disimpan lokal di `SharedPreferences` (`kemasdulu_auth`), sedangkan perubahan katalog admin di `kemasdulu_admin`.
+
+## Pembaruan Fitur
+
+**Admin**
+- Gambar produk sendiri saat menambah/mengubah produk.
+- Halaman detail pesanan dengan foto identitas jaminan dan bukti pembayaran (bisa diperbesar).
+- Laporan penjualan + ekspor CSV/PDF + grafik pendapatan 7 hari.
+- Verifikasi pembayaran manual (tandai lunas/belum dibayar) dari detail pesanan.
+- Audit log aktivitas admin.
+- Kelola banner Beranda, rekening bank, QRIS, dan tarif denda.
+
+**Pelanggan**
+- Keranjang tersimpan per akun (tidak hilang saat aplikasi ditutup).
+- Buku alamat (Rumah/Kantor) dengan alamat utama yang dipakai checkout.
+- Lupa password dengan verifikasi NIK + tanggal lahir.
+- Ulasan & rating produk (bisa ditulis setelah pesanan selesai).
+- Voucher/promo di halaman checkout.
+- Pengecekan ketersediaan stok per tanggal sewa.
+
+**UI/UX**
+- Notifikasi lokal saat admin mengubah status pesanan.
+- Terjemahan Indonesia/Inggris lengkap (933 string, 0 yang belum diterjemahkan).
 
 ## Cara Menjalankan Proyek
 1. Clone repository ini atau buka folder proyek di **Android Studio**.

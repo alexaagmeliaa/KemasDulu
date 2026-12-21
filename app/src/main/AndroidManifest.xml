@@ -67,7 +67,13 @@
         <activity android:name=".AdminDashboardActivity" />
         <activity android:name=".AdminProductsActivity" />
         <activity android:name=".AdminOrdersActivity" />
+        <activity android:name=".AdminOrderDetailActivity" />
+        <activity android:name=".AdminReportActivity" />
+        <activity android:name=".AdminVouchersActivity" />
+        <activity android:name=".AdminPaymentSettingsActivity" />
+        <activity android:name=".AdminBannersActivity" />
         <activity android:name=".AdminUsersActivity" />
+        <activity android:name=".AdminAuditLogActivity" />
 
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"

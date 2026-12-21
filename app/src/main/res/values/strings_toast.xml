@@ -43,5 +43,6 @@
     <string name="v_identitas_rusak">File identitas tidak dapat dibaca. Unggah ulang foto identitas.</string>
     <string name="v_metode_kosong">Pilih metode pembayaran!</string>
     <string name="v_produk_nonaktif">Produk %1$s sudah tidak tersedia. Hapus dari keranjang terlebih dahulu.</string>
+    <string name="v_stok_tanggal">Stok %1$s tidak cukup untuk tanggal yang dipilih (tersedia %2$d).</string>
     <string name="v_sk_belum">Baca dan setujui Syarat &amp; Ketentuan terlebih dahulu!</string>
 </resources>

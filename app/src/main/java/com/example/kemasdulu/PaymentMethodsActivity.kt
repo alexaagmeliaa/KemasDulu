@@ -35,6 +35,7 @@ class PaymentMethodsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_payment_methods)
 
         findViewById<ImageView>(R.id.btnBackPaymentMethods).setOnClickListener { finish() }

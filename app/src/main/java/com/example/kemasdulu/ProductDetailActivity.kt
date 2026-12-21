@@ -9,21 +9,31 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.kemasdulu.models.CartItem
 import com.example.kemasdulu.models.CartStorage
+import com.example.kemasdulu.models.OrderModel
+import com.example.kemasdulu.utils.AccountStore
 import com.example.kemasdulu.utils.AppPreferences
+import com.example.kemasdulu.utils.ImageStorage
 import com.example.kemasdulu.utils.RentalDatePicker
+import com.example.kemasdulu.utils.ReviewStore
+import com.example.kemasdulu.utils.ProductReview
+import com.example.kemasdulu.utils.StockAvailability
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.math.roundToInt
 
 class ProductDetailActivity : BaseActivity() {
 
@@ -42,9 +52,11 @@ class ProductDetailActivity : BaseActivity() {
         val kategori = intent.getStringExtra("EXTRA_KATEGORI") ?: "Tents"
         val jenis = intent.getStringExtra("EXTRA_JENIS") ?: "2 Orang"
         val gambar = intent.getIntExtra("EXTRA_GAMBAR", R.drawable.naturehike_cloudup2p)
+        val gambarUri = intent.getStringExtra("EXTRA_GAMBAR_URI")
 
         val ivDetailGambar = findViewById<ImageView>(R.id.ivDetailGambar)
-        ivDetailGambar.setImageResource(gambar)
+        val gambarKustom = ImageStorage.muatProduk(gambarUri, 1024)
+        if (gambarKustom != null) ivDetailGambar.setImageBitmap(gambarKustom) else ivDetailGambar.setImageResource(gambar)
         findViewById<TextView>(R.id.tvDetailNama).text = nama
         findViewById<TextView>(R.id.tvDetailHarga).text = getString(R.string.pd_price_per_day, formatRupiah(harga))
         findViewById<TextView>(R.id.tvDetailDeskripsi).text = Labels.deskripsi(this, nama, deskripsi)
@@ -83,7 +95,7 @@ class ProductDetailActivity : BaseActivity() {
                 )
             }
             val fullImage = ImageView(this).apply {
-                setImageResource(gambar)
+                if (gambarKustom != null) setImageBitmap(gambarKustom) else setImageResource(gambar)
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 layoutParams = FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -151,10 +163,23 @@ class ProductDetailActivity : BaseActivity() {
                 Toast.makeText(this, getString(R.string.t_pilih_tanggal), Toast.LENGTH_SHORT).show()
             } else {
                 val stok = AppPreferences.getStock(this, nama)
+                val cekTanggal = StockAvailability.cek(
+                    this,
+                    nama,
+                    tanggalMulaiMillis,
+                    durasiHari,
+                    (CartStorage.items.find { it.nama == nama && it.tanggalSewa == dateText }?.qty ?: 0) + 1
+                )
                 val existing = CartStorage.items.find {
                     it.nama == nama && it.tanggalSewa == dateText
                 }
-                if ((existing?.qty ?: 0) + 1 > stok) {
+                if (!cekTanggal.cukup) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.v_stok_tanggal, nama, cekTanggal.tersedia),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else if ((existing?.qty ?: 0) + 1 > stok) {
                     Toast.makeText(this, getString(R.string.t_stok_kurang, stok), Toast.LENGTH_SHORT).show()
                 } else {
                     if (existing != null) {
@@ -167,7 +192,8 @@ class ProductDetailActivity : BaseActivity() {
                                 gambar = gambar,
                                 tanggalSewa = dateText!!,
                                 durasiHari = durasiHari,
-                                tanggalMulaiMillis = tanggalMulaiMillis
+                                tanggalMulaiMillis = tanggalMulaiMillis,
+                                gambarUri = gambarUri
                             )
                         )
                     }
@@ -177,6 +203,99 @@ class ProductDetailActivity : BaseActivity() {
                 }
             }
         }
+
+        setupUlasan(nama)
+    }
+
+    private fun Int.dp(): Int = (this * resources.displayMetrics.density).roundToInt()
+
+    private fun setupUlasan(nama: String) {
+        val tvRating = findViewById<TextView>(R.id.tvDetailRating)
+        val container = findViewById<LinearLayout>(R.id.containerUlasan)
+        val cardKirim = findViewById<View>(R.id.cardKirimUlasan)
+        val tvHint = findViewById<TextView>(R.id.tvUlasanHint)
+        val rbUlasan = findViewById<RatingBar>(R.id.rbUlasan)
+        val etUlasan = findViewById<EditText>(R.id.etUlasan)
+        val btnKirim = findViewById<Button>(R.id.btnKirimUlasan)
+
+        fun render() {
+            val jumlah = ReviewStore.jumlah(this, nama)
+            val rata = ReviewStore.rataRata(this, nama)
+            tvRating.text = if (jumlah == 0) {
+                getString(R.string.review_none)
+            } else {
+                getString(
+                    R.string.review_summary,
+                    String.format(Labels.locale(this), "%.1f", rata),
+                    jumlah
+                )
+            }
+
+            container.removeAllViews()
+            val daftar = ReviewStore.untukProduk(this, nama).take(5)
+            if (daftar.isEmpty()) {
+                container.addView(TextView(this).apply {
+                    text = getString(R.string.review_empty)
+                    setTextColor(getColor(R.color.gray))
+                    textSize = 12f
+                })
+            } else {
+                daftar.forEach { ulasan ->
+                    val baris = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(0, 6.dp(), 0, 6.dp())
+                    }
+                    baris.addView(TextView(this).apply {
+                        text = "${ulasan.userName.ifBlank { getString(R.string.review_anon) }} • ${"★".repeat(ulasan.rating)}"
+                        setTextColor(getColor(R.color.green_dark))
+                        textSize = 12f
+                        setTypeface(null, android.graphics.Typeface.BOLD)
+                    })
+                    baris.addView(TextView(this).apply {
+                        text = ulasan.komentar
+                        setTextColor(getColor(R.color.gray))
+                        textSize = 12f
+                    })
+                    baris.addView(TextView(this).apply {
+                        text = SimpleDateFormat("dd MMM yyyy", Labels.locale(this@ProductDetailActivity))
+                            .format(Date(ulasan.waktu))
+                        setTextColor(getColor(R.color.gray))
+                        textSize = 10f
+                    })
+                    container.addView(baris)
+                }
+            }
+        }
+
+        val bolehUlas = AppPreferences.getOrders(this).any { order ->
+            order.status == OrderModel.STATUS_COMPLETED &&
+                    order.items.any { it.nama.equals(nama, ignoreCase = true) }
+        }
+        cardKirim.visibility = if (bolehUlas) View.VISIBLE else View.GONE
+        tvHint.visibility = if (bolehUlas) View.GONE else View.VISIBLE
+
+        btnKirim.setOnClickListener {
+            val komentar = etUlasan.text.toString().trim()
+            if (komentar.isEmpty()) {
+                Toast.makeText(this, getString(R.string.review_comment_required), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            ReviewStore.tambah(
+                this,
+                ProductReview(
+                    productName = nama,
+                    userEmail = AccountStore.currentEmail(this),
+                    userName = AppPreferences.getProfileName(this),
+                    rating = rbUlasan.rating.toInt().coerceIn(1, 5),
+                    komentar = komentar
+                )
+            )
+            etUlasan.setText("")
+            Toast.makeText(this, getString(R.string.review_thanks), Toast.LENGTH_SHORT).show()
+            render()
+        }
+
+        render()
     }
 
     private fun formatRupiah(angka: Int): String {

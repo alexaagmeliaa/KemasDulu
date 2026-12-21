@@ -34,6 +34,7 @@ class CartActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_cart)
 
         fromBottomNav = intent.getBooleanExtra(EXTRA_FROM_BOTTOM_NAV, false)

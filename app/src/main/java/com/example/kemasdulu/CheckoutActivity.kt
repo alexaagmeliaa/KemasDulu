@@ -19,6 +19,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -36,6 +37,9 @@ import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.PaymentConfig
 import com.example.kemasdulu.utils.PaymentPreferences
 import com.example.kemasdulu.utils.ProductStore
+import com.example.kemasdulu.utils.StockAvailability
+import com.example.kemasdulu.utils.Voucher
+import com.example.kemasdulu.utils.VoucherStore
 import java.io.File
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -91,6 +95,7 @@ class CheckoutActivity : BaseActivity() {
     private var pendingOrderId: String? = null
     private var isProcessing = false
     private var jarakKm: Double? = null
+    private var voucherAktif: Voucher? = null
 
     /** Membuka kamera scan khusus (KTP / Kartu Pelajar / Kartu Mahasiswa) dan menerima hasil crop. */
     private val scanIdentityLauncher = registerForActivityResult(
@@ -115,6 +120,7 @@ class CheckoutActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireLogin()) return
         setContentView(R.layout.activity_checkout)
 
         bindViews()
@@ -125,6 +131,7 @@ class CheckoutActivity : BaseActivity() {
         setupMaps()
         restoreDraft()
         refreshAlamatDanOngkir()
+        setupVoucher()
         updateTotal()
         setupPayNow()
     }
@@ -556,6 +563,42 @@ class CheckoutActivity : BaseActivity() {
         renderIdentity()
     }
 
+    private fun setupVoucher() {
+        findViewById<View>(R.id.btnPakaiVoucher).setOnClickListener { terapkanVoucher() }
+    }
+
+    private fun terapkanVoucher() {
+        val etKode = findViewById<EditText>(R.id.etVoucherCode)
+        val tvInfo = findViewById<TextView>(R.id.tvVoucherInfo)
+        val kode = etKode.text.toString().trim()
+        val subtotal = CartStorage.selectedItems.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
+        val voucher = VoucherStore.cari(this, kode)
+
+        val pesan = when {
+            voucher == null -> getString(R.string.voucher_not_found)
+            !voucher.aktif -> getString(R.string.voucher_inactive)
+            subtotal < voucher.minBelanja ->
+                getString(R.string.voucher_min, formatRupiah(voucher.minBelanja))
+            else -> null
+        }
+
+        if (voucher == null || pesan != null) {
+            voucherAktif = null
+            tvInfo.text = pesan
+            tvInfo.setTextColor(getColor(R.color.red_error))
+            tvInfo.visibility = View.VISIBLE
+            updateTotal()
+            return
+        }
+
+        voucherAktif = voucher
+        val potongan = VoucherStore.hitungPotongan(voucher, subtotal)
+        tvInfo.text = getString(R.string.voucher_applied, voucher.code, formatRupiah(potongan))
+        tvInfo.setTextColor(getColor(R.color.green))
+        tvInfo.visibility = View.VISIBLE
+        updateTotal()
+    }
+
     private fun updateTotal() {
         val orderTertunda = pendingOrderId?.let { id ->
             AppPreferences.getOrders(this).find { it.orderId == id }
@@ -565,12 +608,14 @@ class CheckoutActivity : BaseActivity() {
             tvShippingCheckout.text = "-"
             tvAdminFeeCheckout.text = "-"
             tvTotalCheckout.text = formatRupiah(orderTertunda.totalAmount)
+            findViewById<View>(R.id.rowDiskon).visibility = View.GONE
             return
         }
 
         val subtotal = CartStorage.selectedItems.sumOf { it.hargaPerHari * it.durasiHari * it.qty }
         val ongkir = hitungOngkir()
-        val total = subtotal + ongkir + ADMIN_FEE
+        val potongan = voucherAktif?.let { VoucherStore.hitungPotongan(it, subtotal) } ?: 0
+        val total = (subtotal + ongkir + ADMIN_FEE - potongan).coerceAtLeast(0)
 
         tvSubtotalCheckout.text = formatRupiah(subtotal)
         if (ongkir == 0) {
@@ -581,6 +626,14 @@ class CheckoutActivity : BaseActivity() {
             tvShippingCheckout.setTextColor(getColor(R.color.green_dark))
         }
         tvAdminFeeCheckout.text = formatRupiah(ADMIN_FEE)
+
+        val rowDiskon = findViewById<View>(R.id.rowDiskon)
+        if (potongan > 0) {
+            rowDiskon.visibility = View.VISIBLE
+            findViewById<TextView>(R.id.tvDiskonCheckout).text = "- ${formatRupiah(potongan)}"
+        } else {
+            rowDiskon.visibility = View.GONE
+        }
         tvTotalCheckout.text = formatRupiah(total)
     }
 
@@ -617,11 +670,24 @@ class CheckoutActivity : BaseActivity() {
         val produkNonaktif = CartStorage.selectedItems.firstOrNull {
             !ProductStore.isAvailable(this, it.nama)
         }
+        val stokTanggalKurang = CartStorage.selectedItems.firstOrNull {
+            !StockAvailability.cek(this, it.nama, it.tanggalMulaiMillis, it.durasiHari, it.qty).cukup
+        }
         val masalah: Pair<String, View?>? = when {
             CartStorage.selectedItems.isEmpty() ->
                 getString(R.string.t_keranjang_kosong) to null
             produkNonaktif != null ->
                 getString(R.string.v_produk_nonaktif, produkNonaktif.nama) to null
+            stokTanggalKurang != null -> {
+                val cek = StockAvailability.cek(
+                    this,
+                    stokTanggalKurang.nama,
+                    stokTanggalKurang.tanggalMulaiMillis,
+                    stokTanggalKurang.durasiHari,
+                    stokTanggalKurang.qty
+                )
+                getString(R.string.v_stok_tanggal, stokTanggalKurang.nama, cek.tersedia) to null
+            }
             fulfillmentType == "Delivery" && alamatProfile.isEmpty() ->
                 getString(R.string.x_co_set_addr_first) to btnAturAlamatProfile
             identityFile == null || !(identityFile?.exists() ?: false) ->
@@ -686,7 +752,9 @@ class CheckoutActivity : BaseActivity() {
             return null
         }
 
-        val totalAmount = subtotal + hitungOngkir() + ADMIN_FEE
+        val totalAmount = (subtotal + hitungOngkir() + ADMIN_FEE -
+                (voucherAktif?.let { VoucherStore.hitungPotongan(it, subtotal) } ?: 0))
+            .coerceAtLeast(0)
 
         for (item in itemsToCheckout) {
             val currentStock = AppPreferences.getStock(this, item.nama)
@@ -713,7 +781,11 @@ class CheckoutActivity : BaseActivity() {
             status = OrderModel.STATUS_PREPARING,
             orderTimeMillis = System.currentTimeMillis(),
             rentalDays = itemsToCheckout.maxOfOrNull { it.durasiHari } ?: 1,
-            paymentStatus = OrderModel.PAYMENT_PENDING
+            paymentStatus = OrderModel.PAYMENT_PENDING,
+            voucherCode = voucherAktif?.code,
+            discountAmount = voucherAktif?.let {
+                VoucherStore.hitungPotongan(it, subtotal)
+            } ?: 0
         )
 
         AppPreferences.saveOrder(this, order)
