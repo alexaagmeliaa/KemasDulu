@@ -14,6 +14,7 @@
     <string name="payment_cash_done">Selesai</string>
     <string name="payment_paid">Lunas</string>
     <string name="payment_cancelled">Dibatalkan</string>
+    <string name="payment_cancelled_refund">Dibatalkan (Refund)</string>
 
     <!-- Label umum -->
     <string name="label_pembayaran">Pembayaran: %1$s</string>

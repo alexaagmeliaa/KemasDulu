@@ -89,6 +89,7 @@
     <string name="admin_order_confirm_paid_msg">Order %1$s will be marked as paid and approved.</string>
     <string name="admin_order_confirm_unpaid_title">Mark as Unpaid?</string>
     <string name="admin_order_confirm_unpaid_msg">Order %1$s will be reverted to unpaid status.</string>
+    <string name="admin_order_pay_first">Mark the payment as paid first before changing the order status.</string>
     <string name="admin_order_cancel_payment">Cancel Payment</string>
     <string name="admin_order_delete">Delete Order</string>
     <string name="admin_order_delete_title">Delete Order?</string>
@@ -177,6 +178,10 @@
     <string name="notif_order_text">Order %1$s: %2$s</string>
     <string name="notif_order_proof_title">Payment proof received</string>
     <string name="notif_order_proof_text">Waiting for admin approval</string>
+    <string name="notif_order_cash_title">Payment received</string>
+    <string name="notif_order_cash_text">Cash payment at the store recorded</string>
+    <string name="notif_order_refund_title">Order cancelled</string>
+    <string name="notif_order_refund_text">Payment funds will be returned (refund)</string>
 
     <!-- Sales report -->
     <string name="admin_menu_report">Sales Report</string>

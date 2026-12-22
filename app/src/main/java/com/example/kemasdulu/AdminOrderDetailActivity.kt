@@ -59,7 +59,14 @@ class AdminOrderDetailActivity : BaseActivity() {
         order = ditemukan
 
         findViewById<ImageView>(R.id.btnBackAdminOrderDetail).setOnClickListener { finish() }
-        findViewById<View>(R.id.btnDetailStatus).setOnClickListener { ubahStatus() }
+        findViewById<View>(R.id.btnDetailStatus).setOnClickListener {
+            // Status dipilih setelah pembayaran disetujui.
+            if (order.paymentStatus != OrderModel.PAYMENT_PAID) {
+                Toast.makeText(this, getString(R.string.admin_order_pay_first), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            ubahStatus()
+        }
         findViewById<View>(R.id.btnDetailPayment).setOnClickListener { ubahPembayaran() }
         findViewById<View>(R.id.btnDetailDelete).setOnClickListener { konfirmasiHapus() }
 
@@ -116,6 +123,16 @@ class AdminOrderDetailActivity : BaseActivity() {
                 View.VISIBLE
             } else {
                 View.GONE
+            }
+
+        // Pembayaran yang sudah Lunas tidak bisa dibatalkan lagi; pesanan batal otomatis refund.
+        findViewById<View>(R.id.btnDetailPayment).visibility =
+            if (order.status == OrderModel.STATUS_CANCELLED ||
+                order.paymentStatus == OrderModel.PAYMENT_PAID
+            ) {
+                View.GONE
+            } else {
+                View.VISIBLE
             }
 
         findViewById<TextView>(R.id.tvDetailFulfillment).text =
@@ -250,6 +267,10 @@ class AdminOrderDetailActivity : BaseActivity() {
                 if (baru != lama) {
                     AdminData.applyStatusStock(this, lama, baru, order.items)
                     order.status = baru
+                    if (baru == OrderModel.STATUS_CANCELLED) {
+                        // Pesanan batal: pembayaran ikut dibatalkan (refund otomatis).
+                        order.paymentStatus = OrderModel.PAYMENT_CANCELLED
+                    }
                     AppPreferences.updateOrderFor(this, ownerEmail, order)
                     AuditLog.catat(
                         this,

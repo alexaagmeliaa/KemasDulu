@@ -27,6 +27,7 @@ import com.example.kemasdulu.utils.AdminSettings
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.DriverMapView
 import com.example.kemasdulu.utils.OrderLabels
+import com.example.kemasdulu.utils.OrderNotifier
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.io.Serializable
@@ -112,8 +113,20 @@ class TrackOrderActivity : BaseActivity() {
                 .setMessage(getString(R.string.d_batal_msg, order.orderId))
                 .setPositiveButton(getString(R.string.d_ya_batalkan)) { _, _ ->
                     returnStock()
+                    val adaPembayaran = order.paymentStatus == OrderModel.PAYMENT_PAID ||
+                            !order.paymentProofUri.isNullOrBlank()
                     order.status = OrderModel.STATUS_CANCELLED
+                    order.paymentStatus = OrderModel.PAYMENT_CANCELLED
                     AppPreferences.updateOrder(this, order)
+                    if (adaPembayaran) {
+                        // Pesanan berbayar yang dibatalkan otomatis berstatus refund.
+                        OrderNotifier.tampilkan(
+                            this,
+                            order.orderId,
+                            getString(R.string.notif_order_refund_text),
+                            getString(R.string.notif_order_refund_title)
+                        )
+                    }
                     updateUI()
                     Toast.makeText(this, getString(R.string.t_dibatalkan), Toast.LENGTH_SHORT).show()
                 }
@@ -557,7 +570,7 @@ class TrackOrderActivity : BaseActivity() {
 
         val tvPaymentStatus = findViewById<TextView>(R.id.tvTrackPaymentStatus)
         tvPaymentStatus.text =
-            getString(R.string.label_pembayaran, OrderLabels.payment(this, order))
+            getString(R.string.label_pembayaran, labelPembayaran())
         tvPaymentStatus.setTextColor(
             getColor(
                 when (order.paymentStatus) {
@@ -630,6 +643,14 @@ class TrackOrderActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    /** Label pembayaran; pesanan batal yang sudah pernah dibayar menampilkan info refund. */
+    private fun labelPembayaran(): String {
+        val refund = order.status == OrderModel.STATUS_CANCELLED &&
+                (order.paymentStatus == OrderModel.PAYMENT_PAID ||
+                        !order.paymentProofUri.isNullOrBlank())
+        return if (refund) getString(R.string.payment_cancelled_refund) else OrderLabels.payment(this, order)
     }
 
     private fun updateDriverCard() {

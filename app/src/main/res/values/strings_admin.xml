@@ -89,6 +89,7 @@
     <string name="admin_order_confirm_paid_msg">Pesanan %1$s akan ditandai sudah dibayar dan disetujui.</string>
     <string name="admin_order_confirm_unpaid_title">Tandai Belum Dibayar?</string>
     <string name="admin_order_confirm_unpaid_msg">Pesanan %1$s akan dikembalikan ke status belum dibayar.</string>
+    <string name="admin_order_pay_first">Tandai lunas terlebih dahulu sebelum mengubah status pesanan.</string>
     <string name="admin_order_cancel_payment">Batalkan Pembayaran</string>
     <string name="admin_order_delete">Hapus Pesanan</string>
     <string name="admin_order_delete_title">Hapus Pesanan?</string>
@@ -176,6 +177,10 @@
     <string name="notif_order_text">Pesanan %1$s: %2$s</string>
     <string name="notif_order_proof_title">Bukti pembayaran diterima</string>
     <string name="notif_order_proof_text">Menunggu persetujuan admin</string>
+    <string name="notif_order_cash_title">Pembayaran diterima</string>
+    <string name="notif_order_cash_text">Pembayaran tunai di toko sudah dicatat</string>
+    <string name="notif_order_refund_title">Pesanan dibatalkan</string>
+    <string name="notif_order_refund_text">Dana pembayaran akan dikembalikan (refund)</string>
 
     <!-- Laporan penjualan -->
     <string name="admin_menu_report">Laporan Penjualan</string>

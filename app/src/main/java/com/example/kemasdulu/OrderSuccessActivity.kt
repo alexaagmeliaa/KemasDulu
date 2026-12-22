@@ -42,16 +42,25 @@ class OrderSuccessActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvSuccessPendingNote).visibility =
             if (paymentStatus == OrderModel.PAYMENT_PAID) View.GONE else View.VISIBLE
 
-        // Beri tahu pengguna lewat notifikasi HP bahwa bukti bayar sudah terkirim.
-        if (order != null && order.paymentStatus == OrderModel.PAYMENT_PENDING &&
-            !order.paymentProofUri.isNullOrBlank()
-        ) {
-            OrderNotifier.tampilkan(
-                this,
-                order.orderId,
-                getString(R.string.notif_order_proof_text),
-                getString(R.string.notif_order_proof_title)
-            )
+        // Beri tahu pengguna lewat notifikasi HP saat pesanan dibuat / bukti bayar terkirim.
+        if (order != null) {
+            when {
+                order.paymentMethod.equals("Cash", ignoreCase = true) ->
+                    OrderNotifier.tampilkan(
+                        this,
+                        order.orderId,
+                        getString(R.string.notif_order_cash_text),
+                        getString(R.string.notif_order_cash_title)
+                    )
+                order.paymentStatus == OrderModel.PAYMENT_PENDING &&
+                        !order.paymentProofUri.isNullOrBlank() ->
+                    OrderNotifier.tampilkan(
+                        this,
+                        order.orderId,
+                        getString(R.string.notif_order_proof_text),
+                        getString(R.string.notif_order_proof_title)
+                    )
+            }
         }
 
         findViewById<Button>(R.id.btnTrackOrder).setOnClickListener {

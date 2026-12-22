@@ -14,6 +14,7 @@
     <string name="payment_cash_done">Done</string>
     <string name="payment_paid">Paid</string>
     <string name="payment_cancelled">Cancelled</string>
+    <string name="payment_cancelled_refund">Cancelled (Refund)</string>
 
     <!-- Common labels -->
     <string name="label_pembayaran">Payment: %1$s</string>
