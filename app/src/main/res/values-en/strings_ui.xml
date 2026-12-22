@@ -10,6 +10,8 @@
 
     <!-- Payment status -->
     <string name="payment_pending">Unpaid (Pending)</string>
+    <string name="payment_waiting_admin">Waiting for Admin Approval</string>
+    <string name="payment_cash_done">Done</string>
     <string name="payment_paid">Paid</string>
     <string name="payment_cancelled">Cancelled</string>
 
@@ -57,9 +59,6 @@
     <string name="d_ya_batalkan">Yes, Cancel</string>
     <string name="d_tidak">No</string>
     <string name="d_batal">Cancel</string>
-    <string name="d_demo_title">Demo Mode</string>
-    <string name="d_lunas_msg">Mark order %1$s payment as PAID without payment gateway verification?\n\nThis is for demo purposes only, not a real payment.</string>
-    <string name="d_ya_lunas">Yes, Mark as Paid</string>
     <string name="d_bayar_title">Payment - %1$s</string>
     <string name="d_tutup">Close</string>
     <string name="d_buka_app">Open App</string>
@@ -71,11 +70,10 @@
     <string name="d_info_transfer">Bank: %1$s\nAccount No.: %2$s\nAccount Name: %3$s</string>
     <string name="d_info_transfer_kosong">Payment account configuration is not available yet. Contact KemasDulu admin for official account information.</string>
     <string name="d_info_wallet_ada">Open the %1$s app manually to complete the payment. Payment stays Unpaid until marked as paid or verified.</string>
+    <string name="d_info_cash">Pay in cash at the store when picking up your order. The admin records the payment after receiving the cash.</string>
     <string name="d_info_wallet_tidak">The %1$s app is not installed on this device. Payment stays Unpaid.</string>
     <string name="d_batal_bayar_title">Cancel Payment?</string>
     <string name="d_batal_bayar_msg">Order %1$s is kept with payment status Unpaid. You can pay later from My Orders.</string>
-    <string name="d_tandai_title">Mark as Paid?</string>
-    <string name="d_tandai_msg">Demo mode: order %1$s payment will be marked as PAID without payment gateway verification.\n\nThis is not a real payment.</string>
     <string name="nama_file">File name: %1$s</string>
     <string name="durasi_hari">Duration: %1$d day(s)</string>
     <string name="total_estimasi">Estimated Total: %1$s</string>

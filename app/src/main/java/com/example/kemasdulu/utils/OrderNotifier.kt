@@ -19,7 +19,7 @@ object OrderNotifier {
 
     private const val CHANNEL_ID = "kemasdulu_order_status"
 
-    fun tampilkan(context: Context, orderId: String, statusText: String) {
+    fun tampilkan(context: Context, orderId: String, statusText: String, titleText: String? = null) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED
@@ -50,7 +50,7 @@ object OrderNotifier {
         val isi = app.getString(R.string.notif_order_text, orderId, statusText)
         val notif = NotificationCompat.Builder(app, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_orders)
-            .setContentTitle(app.getString(R.string.notif_order_title))
+            .setContentTitle(titleText ?: app.getString(R.string.notif_order_title))
             .setContentText(isi)
             .setStyle(NotificationCompat.BigTextStyle().bigText(isi))
             .setContentIntent(bukaPesanan)

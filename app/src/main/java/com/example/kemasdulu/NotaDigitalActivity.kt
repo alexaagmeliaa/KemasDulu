@@ -140,7 +140,7 @@ class NotaDigitalActivity : BaseActivity() {
 
         findViewById<TextView>(R.id.tvNotaPayment).text = getString(R.string.x_nota_pay, Labels.metode(this, order.paymentMethod))
         val tvStatus = findViewById<TextView>(R.id.tvNotaPaymentStatus)
-        tvStatus.text = OrderLabels.payment(this, order.paymentStatus).uppercase(Locale.getDefault())
+        tvStatus.text = OrderLabels.payment(this, order).uppercase(Locale.getDefault())
         tvStatus.setTextColor(
             getColor(
                 when (order.paymentStatus) {

@@ -99,7 +99,7 @@ class AdminOrderDetailActivity : BaseActivity() {
         )
 
         val tvPayment = findViewById<TextView>(R.id.tvDetailPayment)
-        tvPayment.text = OrderLabels.payment(this, order.paymentStatus)
+        tvPayment.text = OrderLabels.payment(this, order)
         tvPayment.setTextColor(
             getColor(
                 when (order.paymentStatus) {
@@ -109,6 +109,14 @@ class AdminOrderDetailActivity : BaseActivity() {
                 }
             )
         )
+
+        // Status hanya bisa diubah admin selama pesanan belum berjalan.
+        findViewById<View>(R.id.btnDetailStatus).visibility =
+            if (order.status == OrderModel.STATUS_PREPARING || order.status == OrderModel.STATUS_READY) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
 
         findViewById<TextView>(R.id.tvDetailFulfillment).text =
             Labels.fulfillment(this, order.fulfillmentType)
@@ -191,6 +199,12 @@ class AdminOrderDetailActivity : BaseActivity() {
             iv.setOnClickListener { tampilkanFotoBesar(file) }
             tvEmpty.visibility = View.GONE
             tvHint.visibility = View.VISIBLE
+            tvHint.text = getString(
+                when {
+                    order.paymentStatus == OrderModel.PAYMENT_PAID -> R.string.admin_order_identity_tap
+                    else -> R.string.admin_order_proof_waiting
+                }
+            )
         } else {
             iv.visibility = View.GONE
             tvEmpty.visibility = View.VISIBLE
@@ -214,20 +228,24 @@ class AdminOrderDetailActivity : BaseActivity() {
     }
 
     private fun ubahStatus() {
-        val statuses = listOf(
-            OrderModel.STATUS_PREPARING,
-            OrderModel.STATUS_READY,
-            OrderModel.STATUS_ONGOING,
-            OrderModel.STATUS_COMPLETED,
-            OrderModel.STATUS_CANCELLED
-        )
-        val labels = statuses.map { OrderLabels.status(this, it) }
-        val posisiSekarang = statuses.indexOf(order.status)
+        // Alur maju saja: status yang sudah dilewati tidak bisa dipilih lagi.
+        // "Sedang Berlangsung" dan "Selesai" berubah otomatis dari aksi pengguna.
+        val opsi = mutableListOf(order.status)
+        if (order.status == OrderModel.STATUS_PREPARING) opsi.add(OrderModel.STATUS_READY)
+        if (order.status == OrderModel.STATUS_PREPARING || order.status == OrderModel.STATUS_READY) {
+            opsi.add(OrderModel.STATUS_CANCELLED)
+        }
+        if (opsi.size <= 1) {
+            Toast.makeText(this, getString(R.string.admin_order_status_locked), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val labels = opsi.map { OrderLabels.status(this, it) }
+        val posisiSekarang = opsi.indexOf(order.status).coerceAtLeast(0)
 
         AlertDialog.Builder(this)
             .setTitle(R.string.admin_order_choose_status)
             .setSingleChoiceItems(labels.toTypedArray(), posisiSekarang) { dialog, which ->
-                val baru = statuses[which]
+                val baru = opsi[which]
                 val lama = order.status
                 if (baru != lama) {
                     AdminData.applyStatusStock(this, lama, baru, order.items)
@@ -253,11 +271,33 @@ class AdminOrderDetailActivity : BaseActivity() {
     }
 
     private fun ubahPembayaran() {
-        val baru = if (order.paymentStatus == OrderModel.PAYMENT_PAID) {
-            OrderModel.PAYMENT_PENDING
-        } else {
-            OrderModel.PAYMENT_PAID
-        }
+        val jadiLunas = order.paymentStatus != OrderModel.PAYMENT_PAID
+        AlertDialog.Builder(this)
+            .setTitle(
+                getString(
+                    if (jadiLunas) R.string.admin_order_confirm_paid_title
+                    else R.string.admin_order_confirm_unpaid_title
+                )
+            )
+            .setMessage(
+                getString(
+                    if (jadiLunas) R.string.admin_order_confirm_paid_msg
+                    else R.string.admin_order_confirm_unpaid_msg,
+                    orderId
+                )
+            )
+            .setPositiveButton(
+                getString(
+                    if (jadiLunas) R.string.admin_order_mark_paid
+                    else R.string.admin_order_mark_unpaid
+                )
+            ) { _, _ -> terapkanPembayaran(jadiLunas) }
+            .setNegativeButton(R.string.admin_cancel, null)
+            .show()
+    }
+
+    private fun terapkanPembayaran(jadiLunas: Boolean) {
+        val baru = if (jadiLunas) OrderModel.PAYMENT_PAID else OrderModel.PAYMENT_PENDING
         order.paymentStatus = baru
         AppPreferences.updateOrderFor(this, ownerEmail, order)
         AuditLog.catat(

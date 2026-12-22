@@ -61,7 +61,7 @@ class OrdersAdapter(
 
         holder.tvPayment.text = context.getString(
             R.string.label_pembayaran,
-            OrderLabels.payment(context, order.paymentStatus)
+            OrderLabels.payment(context, order)
         )
         holder.tvPayment.setTextColor(
             ContextCompat.getColor(

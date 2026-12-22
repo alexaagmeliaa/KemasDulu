@@ -84,6 +84,11 @@
     <string name="admin_order_choose_status">Pilih status baru</string>
     <string name="admin_order_mark_paid">Tandai Lunas</string>
     <string name="admin_order_mark_unpaid">Tandai Belum Dibayar</string>
+    <string name="admin_order_status_locked">Status pesanan ini mengikuti aksi pengguna dan tidak dapat diubah admin.</string>
+    <string name="admin_order_confirm_paid_title">Tandai Lunas?</string>
+    <string name="admin_order_confirm_paid_msg">Pesanan %1$s akan ditandai sudah dibayar dan disetujui.</string>
+    <string name="admin_order_confirm_unpaid_title">Tandai Belum Dibayar?</string>
+    <string name="admin_order_confirm_unpaid_msg">Pesanan %1$s akan dikembalikan ke status belum dibayar.</string>
     <string name="admin_order_cancel_payment">Batalkan Pembayaran</string>
     <string name="admin_order_delete">Hapus Pesanan</string>
     <string name="admin_order_delete_title">Hapus Pesanan?</string>
@@ -169,6 +174,8 @@
     <string name="notif_order_channel">Status Pesanan</string>
     <string name="notif_order_title">Status pesanan diperbarui</string>
     <string name="notif_order_text">Pesanan %1$s: %2$s</string>
+    <string name="notif_order_proof_title">Bukti pembayaran diterima</string>
+    <string name="notif_order_proof_text">Menunggu persetujuan admin</string>
 
     <!-- Laporan penjualan -->
     <string name="admin_menu_report">Laporan Penjualan</string>
@@ -195,13 +202,22 @@
     <!-- Bukti pembayaran -->
     <string name="payment_proof_title">Bukti Pembayaran</string>
     <string name="payment_proof_empty">Belum ada bukti diunggah.</string>
-    <string name="payment_proof_uploaded">Bukti pembayaran sudah diunggah.</string>
     <string name="payment_proof_upload">Unggah Bukti Transfer</string>
     <string name="payment_proof_change">Ganti Bukti</string>
-    <string name="payment_proof_saved">Bukti pembayaran tersimpan.</string>
+    <string name="payment_proof_saved">Bukti diunggah. Tekan Kirim Foto Bukti Pembayaran untuk mengirimnya ke admin.</string>
     <string name="payment_proof_failed">Gagal menyimpan bukti pembayaran.</string>
+    <string name="payment_proof_pending">Bukti baru siap dikirim ke admin.</string>
+    <string name="payment_proof_sent">Bukti pembayaran sudah dikirim. Menunggu verifikasi admin.</string>
+    <string name="payment_proof_verified">Pembayaran sudah diverifikasi oleh admin.</string>
+    <string name="payment_proof_need_upload">Unggah foto bukti pembayaran terlebih dahulu.</string>
+    <string name="payment_proof_already_sent">Bukti pembayaran sudah dikirim dan menunggu verifikasi admin.</string>
+    <string name="payment_proof_send_title">Kirim Bukti Pembayaran?</string>
+    <string name="payment_proof_send_msg">Pastikan foto bukti pembayaran sudah jelas. Bukti akan dikirim ke admin untuk diverifikasi.</string>
+    <string name="payment_proof_send_yes">Ya, Kirim</string>
+    <string name="payment_proof_sent_toast">Bukti pembayaran terkirim. Menunggu persetujuan admin.</string>
     <string name="admin_order_proof">Bukti Pembayaran</string>
     <string name="admin_order_proof_empty">Pembeli belum mengunggah bukti pembayaran.</string>
+    <string name="admin_order_proof_waiting">Bukti pembayaran dikirim pembeli. Tekan Tandai Lunas setelah pembayaran sesuai.</string>
 
     <!-- Voucher & promo -->
     <string name="admin_menu_vouchers">Voucher &amp; Promo</string>

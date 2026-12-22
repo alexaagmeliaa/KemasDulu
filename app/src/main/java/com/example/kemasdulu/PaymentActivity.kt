@@ -1,10 +1,13 @@
 package com.example.kemasdulu
 
 import com.example.kemasdulu.utils.Labels
+import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -14,6 +17,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
+import androidx.core.content.ContextCompat
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.ImageStorage
@@ -26,12 +30,16 @@ import java.util.Locale
 /**
  * Halaman pembayaran di antara Checkout dan Order Success.
  * Menampilkan QRIS / info transfer VA / tombol buka aplikasi e-wallet sesuai metode yang dipilih.
- * Tanpa payment gateway, pembayaran tidak bisa diverifikasi otomatis,
- * sehingga tersedia tombol "Tandai Sudah Dibayar" (mode demo).
+ * Pembeli wajib mengunggah foto bukti pembayaran lalu mengirimkannya;
+ * bukti yang sudah dikirim akan diverifikasi (disetujui) oleh admin.
  */
 class PaymentActivity : BaseActivity() {
 
     private lateinit var order: OrderModel
+
+    private val izinNotifikasi = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
 
     private val pilihBuktiBayar =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -41,7 +49,8 @@ class PaymentActivity : BaseActivity() {
                 Toast.makeText(this, getString(R.string.payment_proof_failed), Toast.LENGTH_SHORT).show()
                 return@registerForActivityResult
             }
-            order.paymentProofUri = path
+            // Disimpan sebagai bukti SEMENTARA: baru terlihat admin setelah tombol kirim ditekan.
+            order.pendingPaymentProofUri = path
             AppPreferences.updateOrder(this, order)
             renderBuktiBayar()
             Toast.makeText(this, getString(R.string.payment_proof_saved), Toast.LENGTH_SHORT).show()
@@ -65,12 +74,66 @@ class PaymentActivity : BaseActivity() {
 
         render()
         renderBuktiBayar()
+        mintaIzinNotifikasi()
+        setupTombolBawah()
+    }
+
+    private fun setupTombolBawah() {
+        val btnSend = findViewById<AppCompatButton>(R.id.btnSendProof)
+        val btnCancel = findViewById<AppCompatButton>(R.id.btnBatalkanBayar)
 
         findViewById<AppCompatButton>(R.id.btnUploadProof).setOnClickListener {
             pilihBuktiBayar.launch("image/*")
         }
-        findViewById<AppCompatButton>(R.id.btnTandaiBayar).setOnClickListener { konfirmasiTandaiBayar() }
-        findViewById<AppCompatButton>(R.id.btnBatalkanBayar).setOnClickListener { konfirmasiBatalkanPembayaran() }
+
+        fun tombolSelesai() {
+            btnCancel.text = getString(R.string.payment_cash_done)
+            btnCancel.setBackgroundResource(R.drawable.bg_gradient_green)
+            btnCancel.setTextColor(getColor(R.color.white))
+            btnCancel.setOnClickListener { finish() }
+        }
+
+        when {
+            isCash() -> {
+                // Tunai dibayar di toko: tidak ada bukti transfer yang perlu diunggah.
+                findViewById<View>(R.id.cardPaymentProof).visibility = View.GONE
+                findViewById<View>(R.id.tvPaymentNote).visibility = View.GONE
+                if (order.paymentStatus == OrderModel.PAYMENT_PAID) {
+                    btnSend.visibility = View.GONE
+                    tombolSelesai()
+                } else {
+                    btnSend.text = getString(R.string.payment_cash_done)
+                    btnSend.setOnClickListener {
+                        // Tunai dianggap sudah dibayar di tempat.
+                        order.paymentStatus = OrderModel.PAYMENT_PAID
+                        AppPreferences.updateOrder(this, order)
+                        lanjutKeSukses()
+                    }
+                    btnCancel.setOnClickListener { konfirmasiBatalkanPembayaran() }
+                }
+            }
+            // Bukti sudah dikirim: tidak bisa diubah lagi, cukup tombol Selesai kembali ke Lacak Pesanan.
+            order.paymentStatus == OrderModel.PAYMENT_PAID ||
+                    !order.paymentProofUri.isNullOrBlank() -> {
+                btnSend.visibility = View.GONE
+                tombolSelesai()
+            }
+            else -> {
+                btnSend.setOnClickListener { konfirmasiKirimBukti() }
+                btnCancel.setOnClickListener { konfirmasiBatalkanPembayaran() }
+            }
+        }
+    }
+
+    private fun isCash(): Boolean = order.paymentMethod.equals("Cash", ignoreCase = true)
+
+    private fun mintaIzinNotifikasi() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            izinNotifikasi.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun render() {
@@ -79,7 +142,7 @@ class PaymentActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvPaymentMethod).text = getString(R.string.track_metode, Labels.metode(this, order.paymentMethod))
 
         val tvStatus = findViewById<TextView>(R.id.tvPaymentStatus)
-        tvStatus.text = getString(R.string.success_status, OrderLabels.payment(this, order.paymentStatus))
+        tvStatus.text = getString(R.string.success_status, OrderLabels.payment(this, order))
         tvStatus.setTextColor(
             getColor(if (order.paymentStatus == OrderModel.PAYMENT_PAID) R.color.green else R.color.orange)
         )
@@ -96,6 +159,9 @@ class PaymentActivity : BaseActivity() {
         btnOpenWallet.visibility = View.GONE
 
         when {
+            isCash() -> {
+                tvInfo.text = getString(R.string.d_info_cash)
+            }
             order.paymentMethod == "QRIS" -> {
                 ivQris.visibility = View.VISIBLE
                 PaymentConfig.muatQris(this, ivQris)
@@ -141,36 +207,69 @@ class PaymentActivity : BaseActivity() {
     }
 
     private fun renderBuktiBayar() {
+        if (isCash()) return
+
         val iv = findViewById<ImageView>(R.id.ivPaymentProof)
         val status = findViewById<TextView>(R.id.tvPaymentProofStatus)
-        val btn = findViewById<AppCompatButton>(R.id.btnUploadProof)
+        val btnUpload = findViewById<AppCompatButton>(R.id.btnUploadProof)
+        val btnSend = findViewById<AppCompatButton>(R.id.btnSendProof)
 
-        val file = order.paymentProofUri?.let { File(it) }
-        val bitmap = file?.takeIf { it.exists() }?.let { ImageStorage.muatSampel(it, 800) }
+        val fileSementara = order.pendingPaymentProofUri?.let { File(it) }
+        val fileTerkirim = order.paymentProofUri?.let { File(it) }
+        val fileTampil = fileSementara?.takeIf { it.exists() } ?: fileTerkirim?.takeIf { it.exists() }
+        val bitmap = fileTampil?.let { ImageStorage.muatSampel(it, 800) }
+
+        val dibayar = order.paymentStatus == OrderModel.PAYMENT_PAID
+        // Bukti yang sudah dikirim tidak bisa diganti lagi.
+        val sudahDikirim = !order.paymentProofUri.isNullOrBlank()
+        val kunci = dibayar || sudahDikirim
+        btnUpload.visibility = if (kunci) View.GONE else View.VISIBLE
+        btnSend.visibility = if (kunci) View.GONE else View.VISIBLE
+
         if (bitmap != null) {
             iv.visibility = View.VISIBLE
             iv.setImageBitmap(bitmap)
-            status.text = getString(R.string.payment_proof_uploaded)
-            btn.text = getString(R.string.payment_proof_change)
+            status.text = getString(
+                when {
+                    dibayar -> R.string.payment_proof_verified
+                    fileSementara != null && fileSementara.exists() -> R.string.payment_proof_pending
+                    else -> R.string.payment_proof_sent
+                }
+            )
+            btnUpload.text = getString(R.string.payment_proof_change)
         } else {
             iv.visibility = View.GONE
             status.text = getString(R.string.payment_proof_empty)
-            btn.text = getString(R.string.payment_proof_upload)
+            btnUpload.text = getString(R.string.payment_proof_upload)
         }
     }
 
-    private fun konfirmasiTandaiBayar() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.d_tandai_title))
-            .setMessage(getString(R.string.d_tandai_msg, order.orderId))
-            .setPositiveButton(getString(R.string.d_ya_lunas)) { _, _ ->
-                order.paymentStatus = OrderModel.PAYMENT_PAID
-                AppPreferences.updateOrder(this, order)
-                Toast.makeText(this, getString(R.string.t_lunas_demo), Toast.LENGTH_SHORT).show()
-                lanjutKeSukses()
+    private fun konfirmasiKirimBukti() {
+        val path = order.pendingPaymentProofUri
+        if (path.isNullOrBlank()) {
+            val pesan = if (!order.paymentProofUri.isNullOrBlank()) {
+                R.string.payment_proof_already_sent
+            } else {
+                R.string.payment_proof_need_upload
             }
+            Toast.makeText(this, getString(pesan), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.payment_proof_send_title))
+            .setMessage(getString(R.string.payment_proof_send_msg))
+            .setPositiveButton(getString(R.string.payment_proof_send_yes)) { _, _ -> kirimBukti(path) }
             .setNegativeButton(getString(R.string.d_batal), null)
             .show()
+    }
+
+    private fun kirimBukti(path: String) {
+        order.paymentProofUri = path
+        order.pendingPaymentProofUri = null
+        AppPreferences.updateOrder(this, order)
+        Toast.makeText(this, getString(R.string.payment_proof_sent_toast), Toast.LENGTH_SHORT).show()
+        lanjutKeSukses()
     }
 
     private fun lanjutKeSukses() {

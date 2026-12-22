@@ -19,7 +19,6 @@
     <string name="t_login_berhasil">Login successful!</string>
     <string name="t_pending_verifikasi">Payment not verified. Status: Unpaid (Pending).</string>
     <string name="t_order_tidak_ada">Order not found</string>
-    <string name="t_lunas_demo">Payment marked as paid (demo mode).</string>
     <string name="t_pilih_tanggal">Select a rental date in the calendar first</string>
     <string name="t_ditambahkan">%1$s added to cart!</string>
     <string name="t_alamat_toko">Store Address: %1$s</string>
@@ -32,6 +31,7 @@
     <string name="t_password_diubah">Password changed successfully.</string>
     <string name="t_siap_diambil">Order is ready for pickup/delivery!</string>
     <string name="t_sedang_berlangsung">Order is ongoing (rented)</string>
+    <string name="t_selesaikan_bayar">Complete the payment first before picking up the order.</string>
     <string name="t_tidak_bisa_batal">The order cannot be cancelled at this status</string>
     <string name="t_dibatalkan">Order cancelled. Stock returned.</string>
     <string name="t_pesanan_selesai">Order completed. Stock returned.</string>

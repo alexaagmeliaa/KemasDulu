@@ -65,7 +65,7 @@ class AdminOrderAdapter(
         holder.summary.text = "$ringkasan • ${context.getString(R.string.admin_order_items, jumlahItem)}"
 
         holder.total.text = context.getString(R.string.label_total, formatRupiah(order.totalAmount))
-        holder.payment.text = OrderLabels.payment(context, order.paymentStatus)
+        holder.payment.text = OrderLabels.payment(context, order)
         holder.payment.setTextColor(
             ContextCompat.getColor(
                 context,

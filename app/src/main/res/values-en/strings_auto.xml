@@ -69,8 +69,8 @@
     <string name="auto_121">Method: QRIS</string>
     <string name="auto_122">KemasDulu QRIS</string>
     <string name="auto_123">Open App</string>
-    <string name="auto_124">Order created. Payment stays Pending until marked as paid (demo mode) or verified by a payment gateway.</string>
-    <string name="auto_125">Mark as Paid (Demo)</string>
+    <string name="auto_124">Order created. Upload a payment proof photo and tap Send Payment Proof so the admin can verify your payment.</string>
+    <string name="auto_125">Send Payment Proof</string>
     <string name="auto_126">Cancel Payment</string>
     <string name="auto_127">Product image</string>
     <string name="auto_129">Rp 45.000 / 24 hours</string>
@@ -103,8 +103,7 @@
     <string name="auto_168">• Ready for Pickup / Delivery (Auto 5-10 seconds / Demo)</string>
     <string name="auto_169">• Ongoing (Gear rented)</string>
     <string name="auto_170">• Completed (Order finished and stock returned)</string>
-    <string name="auto_171">Pay / Payment Info</string>
-    <string name="auto_172">Mark as Paid (Demo Mode)</string>
+    <string name="auto_171">Payment Info</string>
     <string name="auto_173">Pick Up / Accept Order</string>
     <string name="auto_174">Cancel Order (Stock Returned)</string>
     <string name="auto_175">View Digital Receipt</string>

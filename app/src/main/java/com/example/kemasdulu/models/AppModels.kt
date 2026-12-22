@@ -17,8 +17,10 @@ data class OrderModel(
     var isLate: Boolean = false,
     var fineAmount: Int = 0,
     var paymentStatus: String = PAYMENT_PENDING,
-    /** Path gambar bukti transfer yang diunggah pembeli (opsional). */
+    /** Path gambar bukti transfer yang sudah DIKIRIM pembeli (terlihat oleh admin). */
     var paymentProofUri: String? = null,
+    /** Path bukti yang baru diunggah tetapi belum dikirim; tidak terlihat oleh admin. */
+    var pendingPaymentProofUri: String? = null,
     /** Voucher yang dipakai saat checkout (opsional). */
     var voucherCode: String? = null,
     var discountAmount: Int = 0

@@ -84,6 +84,11 @@
     <string name="admin_order_choose_status">Choose a new status</string>
     <string name="admin_order_mark_paid">Mark as Paid</string>
     <string name="admin_order_mark_unpaid">Mark as Unpaid</string>
+    <string name="admin_order_status_locked">This order status follows the customer\'s actions and cannot be changed by the admin.</string>
+    <string name="admin_order_confirm_paid_title">Mark as Paid?</string>
+    <string name="admin_order_confirm_paid_msg">Order %1$s will be marked as paid and approved.</string>
+    <string name="admin_order_confirm_unpaid_title">Mark as Unpaid?</string>
+    <string name="admin_order_confirm_unpaid_msg">Order %1$s will be reverted to unpaid status.</string>
     <string name="admin_order_cancel_payment">Cancel Payment</string>
     <string name="admin_order_delete">Delete Order</string>
     <string name="admin_order_delete_title">Delete Order?</string>
@@ -170,6 +175,8 @@
     <string name="notif_order_channel">Order Status</string>
     <string name="notif_order_title">Order status updated</string>
     <string name="notif_order_text">Order %1$s: %2$s</string>
+    <string name="notif_order_proof_title">Payment proof received</string>
+    <string name="notif_order_proof_text">Waiting for admin approval</string>
 
     <!-- Sales report -->
     <string name="admin_menu_report">Sales Report</string>
@@ -196,13 +203,22 @@
     <!-- Payment proof -->
     <string name="payment_proof_title">Payment Proof</string>
     <string name="payment_proof_empty">No proof uploaded yet.</string>
-    <string name="payment_proof_uploaded">Payment proof uploaded.</string>
     <string name="payment_proof_upload">Upload Transfer Proof</string>
     <string name="payment_proof_change">Change Proof</string>
-    <string name="payment_proof_saved">Payment proof saved.</string>
+    <string name="payment_proof_saved">Proof uploaded. Tap Send Payment Proof to send it to the admin.</string>
     <string name="payment_proof_failed">Failed to save the payment proof.</string>
+    <string name="payment_proof_pending">New proof ready to send to the admin.</string>
+    <string name="payment_proof_sent">Payment proof sent. Waiting for admin verification.</string>
+    <string name="payment_proof_verified">Payment has been verified by the admin.</string>
+    <string name="payment_proof_need_upload">Upload a payment proof photo first.</string>
+    <string name="payment_proof_already_sent">Payment proof already sent and waiting for admin verification.</string>
+    <string name="payment_proof_send_title">Send Payment Proof?</string>
+    <string name="payment_proof_send_msg">Make sure the payment proof photo is clear. It will be sent to the admin for verification.</string>
+    <string name="payment_proof_send_yes">Yes, Send</string>
+    <string name="payment_proof_sent_toast">Payment proof sent. Waiting for admin approval.</string>
     <string name="admin_order_proof">Payment Proof</string>
     <string name="admin_order_proof_empty">The buyer has not uploaded a payment proof.</string>
+    <string name="admin_order_proof_waiting">The buyer sent a payment proof. Tap Mark as Paid once the payment matches.</string>
 
     <!-- Vouchers & promos -->
     <string name="admin_menu_vouchers">Vouchers &amp; Promos</string>

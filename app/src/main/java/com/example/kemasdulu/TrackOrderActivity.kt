@@ -1,8 +1,6 @@
 package com.example.kemasdulu
 
 import com.example.kemasdulu.utils.Labels
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -29,7 +27,6 @@ import com.example.kemasdulu.utils.AdminSettings
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.DriverMapView
 import com.example.kemasdulu.utils.OrderLabels
-import com.example.kemasdulu.utils.PaymentConfig
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.MaterialDatePicker
 import java.io.Serializable
@@ -85,6 +82,11 @@ class TrackOrderActivity : BaseActivity() {
         findViewById<Button>(R.id.btnUserAction).setOnClickListener {
             when (order.status) {
                 OrderModel.STATUS_READY -> {
+                    if (order.paymentStatus != OrderModel.PAYMENT_PAID) {
+                        Toast.makeText(this, getString(R.string.t_selesaikan_bayar), Toast.LENGTH_SHORT).show()
+                        bukaHalamanPembayaran()
+                        return@setOnClickListener
+                    }
                     order.status = OrderModel.STATUS_ONGOING
                     AppPreferences.updateOrder(this, order)
                     updateUI()
@@ -120,8 +122,7 @@ class TrackOrderActivity : BaseActivity() {
         }
 
         findViewById<Button>(R.id.btnViewNota).setOnClickListener { bukaNota() }
-        findViewById<Button>(R.id.btnPayNow).setOnClickListener { tampilkanInfoPembayaran() }
-        findViewById<Button>(R.id.btnMarkPaid).setOnClickListener { konfirmasiTandaiLunas() }
+        findViewById<Button>(R.id.btnPayNow).setOnClickListener { bukaHalamanPembayaran() }
     }
 
     private fun Int.dp(): Int = (this * resources.displayMetrics.density).roundToInt()
@@ -509,21 +510,6 @@ class TrackOrderActivity : BaseActivity() {
         )
     }
 
-    /** Mode demo: menandai lunas tanpa payment gateway. Hanya untuk presentasi. */
-    private fun konfirmasiTandaiLunas() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.d_demo_title))
-            .setMessage(getString(R.string.d_lunas_msg, order.orderId))
-            .setPositiveButton(getString(R.string.d_ya_lunas)) { _, _ ->
-                order.paymentStatus = OrderModel.PAYMENT_PAID
-                AppPreferences.updateOrder(this, order)
-                updateUI()
-                Toast.makeText(this, getString(R.string.t_lunas_demo), Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton(getString(R.string.d_batal), null)
-            .show()
-    }
-
     private fun selesaikanPesanan() {
         returnStock()
         simpanReturnCourier(null)
@@ -556,62 +542,12 @@ class TrackOrderActivity : BaseActivity() {
         }
     }
 
-    private fun tampilkanInfoPembayaran() {
-        val isi = layoutInflater.inflate(R.layout.dialog_payment_info, null)
-        val ivQris = isi.findViewById<ImageView>(R.id.ivPaymentQris)
-        val tvInfo = isi.findViewById<TextView>(R.id.tvPaymentInfo)
-        val status = OrderLabels.payment(this, order.paymentStatus)
-
-        val builder = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.d_bayar_title, Labels.metode(this, order.paymentMethod)))
-            .setView(isi)
-            .setNegativeButton(getString(R.string.d_tutup), null)
-
-        when {
-            order.paymentMethod == "QRIS" -> {
-                ivQris.visibility = View.VISIBLE
-                PaymentConfig.muatQris(this, ivQris)
-                tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
-                        getString(R.string.d_info_qris)
-            }
-            PaymentConfig.isTransferMethod(order.paymentMethod) -> {
-                val bank = PaymentConfig.getBank(PaymentConfig.parseBankName(order.paymentMethod))
-                tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
-                        getString(
-                            R.string.d_info_transfer,
-                            bank.bankName,
-                            bank.accountNumber,
-                            bank.accountHolder
-                        )
-                builder.setPositiveButton(getString(R.string.bank_copy_short)) { _, _ ->
-                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(
-                        ClipData.newPlainText("Nomor Rekening KemasDulu", bank.accountNumber)
-                    )
-                    Toast.makeText(this, getString(R.string.bank_copied, bank.bankName), Toast.LENGTH_SHORT).show()
-                }
-            }
-            else -> {
-                tvInfo.text = getString(R.string.d_status_bayar, status) + "\n\n" +
-                        getString(R.string.d_info_wallet_ada, order.paymentMethod)
-                if (PaymentConfig.walletPackages.containsKey(order.paymentMethod)) {
-                    builder.setPositiveButton(getString(R.string.x_open_named, order.paymentMethod)) { _, _ ->
-                        val launchIntent = PaymentConfig.walletLaunchIntent(this, order.paymentMethod)
-                        if (launchIntent != null) {
-                            startActivity(launchIntent)
-                        } else {
-                            Toast.makeText(
-                                this,
-                                getString(R.string.d_info_wallet_tidak, order.paymentMethod),
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-                }
-            }
-        }
-
-        builder.show()
+    /** Membuka halaman pembayaran agar pembeli bisa mengunggah / mengirim bukti pembayaran. */
+    private fun bukaHalamanPembayaran() {
+        startActivity(
+            Intent(this, PaymentActivity::class.java)
+                .putExtra(PaymentActivity.EXTRA_ORDER_ID, order.orderId)
+        )
     }
 
     private fun updateUI() {
@@ -621,7 +557,7 @@ class TrackOrderActivity : BaseActivity() {
 
         val tvPaymentStatus = findViewById<TextView>(R.id.tvTrackPaymentStatus)
         tvPaymentStatus.text =
-            getString(R.string.label_pembayaran, OrderLabels.payment(this, order.paymentStatus))
+            getString(R.string.label_pembayaran, OrderLabels.payment(this, order))
         tvPaymentStatus.setTextColor(
             getColor(
                 when (order.paymentStatus) {
@@ -667,26 +603,23 @@ class TrackOrderActivity : BaseActivity() {
         val btnCancelOrder = findViewById<Button>(R.id.btnCancelOrder)
         val btnViewNota = findViewById<Button>(R.id.btnViewNota)
         val btnPayNow = findViewById<Button>(R.id.btnPayNow)
-        val btnMarkPaid = findViewById<Button>(R.id.btnMarkPaid)
         val btnSimulasiDenda = findViewById<Button>(R.id.btnSimulasiDenda)
 
         btnUserAction.visibility = View.GONE
         btnCancelOrder.visibility = View.GONE
         btnViewNota.visibility = View.VISIBLE
         btnSimulasiDenda.visibility = View.GONE
-        val bolehTandaiLunas =
+        val bolehInfoBayar =
             order.paymentStatus == OrderModel.PAYMENT_PENDING &&
                     order.status != OrderModel.STATUS_CANCELLED
-        btnPayNow.visibility = if (bolehTandaiLunas) View.VISIBLE else View.GONE
-        btnMarkPaid.visibility = if (bolehTandaiLunas) View.VISIBLE else View.GONE
+        btnPayNow.visibility = if (bolehInfoBayar) View.VISIBLE else View.GONE
 
         when (order.status) {
             OrderModel.STATUS_PREPARING -> btnCancelOrder.visibility = View.VISIBLE
             OrderModel.STATUS_READY -> {
-                if (order.paymentStatus == OrderModel.PAYMENT_PAID) {
-                    btnUserAction.visibility = View.VISIBLE
-                    btnUserAction.text = getString(R.string.btn_ambil_pesanan)
-                }
+                // Tombol ambil selalu tampil; pembayaran dicek saat tombol ditekan.
+                btnUserAction.visibility = View.VISIBLE
+                btnUserAction.text = getString(R.string.btn_ambil_pesanan)
             }
             OrderModel.STATUS_ONGOING -> {
                 btnUserAction.visibility = View.VISIBLE

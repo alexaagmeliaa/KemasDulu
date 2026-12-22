@@ -123,8 +123,8 @@
     <string name="auto_121">Metode: QRIS</string>
     <string name="auto_122">QRIS KemasDulu</string>
     <string name="auto_123">Buka Aplikasi</string>
-    <string name="auto_124">Pesanan sudah dibuat. Pembayaran tetap berstatus Pending sampai ditandai lunas (mode demo) atau diverifikasi payment gateway.</string>
-    <string name="auto_125">Tandai Sudah Dibayar (Demo)</string>
+    <string name="auto_124">Pesanan sudah dibuat. Unggah foto bukti pembayaran lalu tekan Kirim Foto Bukti Pembayaran agar admin dapat memverifikasi pembayaran Anda.</string>
+    <string name="auto_125">Kirim Foto Bukti Pembayaran</string>
     <string name="auto_126">Batalkan Pembayaran</string>
     <string name="auto_127">Gambar produk</string>
     <string name="auto_128">Naturehike Cloud Up 2</string>
@@ -170,8 +170,7 @@
     <string name="auto_168">• Siap Diambil / Dikirim (Otomatis 5-10 detik / Demo)</string>
     <string name="auto_169">• Sedang Berlangsung (Alat disewa)</string>
     <string name="auto_170">• Selesai (Pesanan Selesai &amp; Stok Kembali)</string>
-    <string name="auto_171">Bayar / Info Pembayaran</string>
-    <string name="auto_172">Tandai Sudah Dibayar (Mode Demo)</string>
+    <string name="auto_171">Info Pembayaran</string>
     <string name="auto_173">Ambil / Terima Pesanan</string>
     <string name="auto_174">Batalkan Pesanan (Stok Kembali)</string>
     <string name="auto_175">Lihat Nota Digital</string>

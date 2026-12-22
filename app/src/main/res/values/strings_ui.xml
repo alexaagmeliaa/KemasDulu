@@ -10,6 +10,8 @@
 
     <!-- Status pembayaran -->
     <string name="payment_pending">Belum Dibayar (Pending)</string>
+    <string name="payment_waiting_admin">Menunggu Persetujuan Admin</string>
+    <string name="payment_cash_done">Selesai</string>
     <string name="payment_paid">Lunas</string>
     <string name="payment_cancelled">Dibatalkan</string>
 
@@ -57,9 +59,6 @@
     <string name="d_ya_batalkan">Ya, Batalkan</string>
     <string name="d_tidak">Tidak</string>
     <string name="d_batal">Batal</string>
-    <string name="d_demo_title">Mode Demo</string>
-    <string name="d_lunas_msg">Tandai pembayaran pesanan %1$s sebagai LUNAS tanpa verifikasi payment gateway?\n\nIni hanya untuk keperluan demo, bukan pembayaran sungguhan.</string>
-    <string name="d_ya_lunas">Ya, Tandai Lunas</string>
     <string name="d_bayar_title">Pembayaran - %1$s</string>
     <string name="d_tutup">Tutup</string>
     <string name="d_buka_app">Buka Aplikasi</string>
@@ -71,11 +70,10 @@
     <string name="d_info_transfer">Bank: %1$s\nNo. Rekening: %2$s\nAtas Nama: %3$s</string>
     <string name="d_info_transfer_kosong">Konfigurasi rekening pembayaran belum tersedia. Hubungi admin KemasDulu untuk informasi rekening resmi.</string>
     <string name="d_info_wallet_ada">Buka aplikasi %1$s secara manual untuk menyelesaikan pembayaran. Status pembayaran tetap Belum Dibayar sampai ditandai lunas atau diverifikasi.</string>
+    <string name="d_info_cash">Bayar tunai di toko saat mengambil pesanan. Admin mencatat pembayaran setelah menerima uang tunai.</string>
     <string name="d_info_wallet_tidak">Aplikasi %1$s tidak terpasang di perangkat ini. Pembayaran tetap berstatus Belum Dibayar.</string>
     <string name="d_batal_bayar_title">Batalkan Pembayaran?</string>
     <string name="d_batal_bayar_msg">Pesanan %1$s tetap tersimpan dengan status pembayaran Belum Dibayar. Anda bisa membayarnya nanti dari Pesanan Saya.</string>
-    <string name="d_tandai_title">Tandai Sudah Dibayar?</string>
-    <string name="d_tandai_msg">Mode demo: pembayaran pesanan %1$s akan ditandai LUNAS tanpa verifikasi payment gateway.\n\nIni bukan pembayaran sungguhan.</string>
     <string name="nama_file">Nama file: %1$s</string>
     <string name="durasi_hari">Durasi: %1$d hari</string>
     <string name="total_estimasi">Total Estimasi: %1$s</string>

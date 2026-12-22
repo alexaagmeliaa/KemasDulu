@@ -5,6 +5,7 @@
     <string name="pm_default_desc">Automatically selected at Checkout. Saved for this account.</string>
     <string name="pm_qris">QRIS</string>
     <string name="pm_transfer">Bank Transfer</string>
+    <string name="pm_cash">Cash (Pay at Store)</string>
     <string name="pm_gopay">GoPay</string>
     <string name="pm_ovo">OVO</string>
     <string name="pm_dana">DANA</string>

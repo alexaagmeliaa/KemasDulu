@@ -19,7 +19,6 @@
     <string name="t_login_berhasil">Login berhasil!</string>
     <string name="t_pending_verifikasi">Pembayaran belum diverifikasi. Status: Belum Dibayar (Pending).</string>
     <string name="t_order_tidak_ada">Pesanan tidak ditemukan</string>
-    <string name="t_lunas_demo">Pembayaran ditandai lunas (mode demo).</string>
     <string name="t_pilih_tanggal">Pilih tanggal sewa dulu di kalender</string>
     <string name="t_ditambahkan">%1$s ditambahkan ke keranjang!</string>
     <string name="t_alamat_toko">Alamat Toko: %1$s</string>
@@ -32,6 +31,7 @@
     <string name="t_password_diubah">Password berhasil diubah.</string>
     <string name="t_siap_diambil">Pesanan siap diambil/dikirim!</string>
     <string name="t_sedang_berlangsung">Pesanan sedang berlangsung (disewa)</string>
+    <string name="t_selesaikan_bayar">Selesaikan pembayaran terlebih dahulu sebelum mengambil pesanan.</string>
     <string name="t_tidak_bisa_batal">Pesanan tidak dapat dibatalkan pada status ini</string>
     <string name="t_dibatalkan">Pesanan dibatalkan. Stok dikembalikan.</string>
     <string name="t_pesanan_selesai">Pesanan selesai. Stok barang dikembalikan.</string>

@@ -25,4 +25,14 @@ object OrderLabels {
             else -> R.string.payment_pending
         }
     )
+
+    /** Untuk pesanan yang sudah mengirim bukti bayar, status Pending menjadi "menunggu persetujuan admin". */
+    fun payment(context: Context, order: OrderModel): String =
+        if (order.paymentStatus == OrderModel.PAYMENT_PENDING &&
+            !order.paymentProofUri.isNullOrBlank()
+        ) {
+            context.getString(R.string.payment_waiting_admin)
+        } else {
+            payment(context, order.paymentStatus)
+        }
 }

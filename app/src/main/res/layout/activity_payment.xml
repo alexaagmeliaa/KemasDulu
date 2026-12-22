@@ -167,6 +167,7 @@
 
             <!-- BUKTI PEMBAYARAN -->
             <LinearLayout
+                android:id="@+id/cardPaymentProof"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -216,6 +217,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tvPaymentNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
@@ -235,7 +237,7 @@
         android:padding="16dp">
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnTandaiBayar"
+            android:id="@+id/btnSendProof"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:background="@drawable/bg_gradient_green"

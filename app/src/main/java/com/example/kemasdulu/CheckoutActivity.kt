@@ -181,7 +181,8 @@ class CheckoutActivity : BaseActivity() {
             "OVO" to findViewById(R.id.rbOvo),
             "DANA" to findViewById(R.id.rbDana),
             "Transfer Bank" to findViewById(R.id.rbTransfer),
-            "QRIS" to findViewById(R.id.rbQris)
+            "QRIS" to findViewById(R.id.rbQris),
+            "Cash" to findViewById(R.id.rbCash)
         )
 
         findViewById<ImageView>(R.id.btnBackCheckout).setOnClickListener { finish() }
@@ -209,6 +210,9 @@ class CheckoutActivity : BaseActivity() {
         rbPickup.isChecked = pickup
         rbDelivery.isChecked = !pickup
         layoutDeliveryDetails.visibility = if (pickup) View.GONE else View.VISIBLE
+        // Cash hanya tersedia untuk pengambilan di toko.
+        findViewById<View>(R.id.cardCash).visibility = if (pickup) View.VISIBLE else View.GONE
+        if (!pickup && paymentMethod == "Cash") pilihPembayaran("GoPay")
         updateTotal()
     }
 
@@ -428,7 +432,8 @@ class CheckoutActivity : BaseActivity() {
             R.id.cardOvo to "OVO",
             R.id.cardDana to "DANA",
             R.id.cardTransfer to "Transfer Bank",
-            R.id.cardQris to "QRIS"
+            R.id.cardQris to "QRIS",
+            R.id.cardCash to "Cash"
         )
         kartu.forEach { (id, method) ->
             findViewById<View>(id).setOnClickListener { pilihPembayaran(method) }
@@ -454,6 +459,10 @@ class CheckoutActivity : BaseActivity() {
     }
 
     private fun pilihPembayaran(method: String) {
+        if (method == "Cash" && fulfillmentType != "Pickup at Store") {
+            pilihPembayaran("GoPay")
+            return
+        }
         val isTransfer = PaymentConfig.isTransferMethod(method)
         if (isTransfer) {
             if (method.contains("-")) {
@@ -539,6 +548,7 @@ class CheckoutActivity : BaseActivity() {
     private fun restoreDraft() {
         val draft = AppPreferences.getCheckoutDraft(this) ?: run {
             // Belum ada draft: pakai metode pembayaran utama yang dipilih di menu Profile
+            pilihFulfillment(fulfillmentType)
             pilihPembayaran(PaymentPreferences.getDefaultMethod(this))
             return
         }

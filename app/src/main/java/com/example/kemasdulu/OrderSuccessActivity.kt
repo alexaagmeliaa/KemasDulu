@@ -9,6 +9,7 @@ import android.widget.TextView
 import com.example.kemasdulu.models.OrderModel
 import com.example.kemasdulu.utils.AppPreferences
 import com.example.kemasdulu.utils.OrderLabels
+import com.example.kemasdulu.utils.OrderNotifier
 import java.io.Serializable
 import java.text.NumberFormat
 import java.util.Locale
@@ -33,11 +34,25 @@ class OrderSuccessActivity : BaseActivity() {
             getString(R.string.track_metode, order?.paymentMethod ?: "-")
 
         val paymentStatus = order?.paymentStatus ?: OrderModel.PAYMENT_PENDING
-        findViewById<TextView>(R.id.tvSuccessPaymentStatus).text =
-            getString(R.string.success_status, OrderLabels.payment(this, paymentStatus))
+        findViewById<TextView>(R.id.tvSuccessPaymentStatus).text = getString(
+            R.string.success_status,
+            order?.let { OrderLabels.payment(this, it) } ?: OrderLabels.payment(this, paymentStatus)
+        )
 
         findViewById<TextView>(R.id.tvSuccessPendingNote).visibility =
             if (paymentStatus == OrderModel.PAYMENT_PAID) View.GONE else View.VISIBLE
+
+        // Beri tahu pengguna lewat notifikasi HP bahwa bukti bayar sudah terkirim.
+        if (order != null && order.paymentStatus == OrderModel.PAYMENT_PENDING &&
+            !order.paymentProofUri.isNullOrBlank()
+        ) {
+            OrderNotifier.tampilkan(
+                this,
+                order.orderId,
+                getString(R.string.notif_order_proof_text),
+                getString(R.string.notif_order_proof_title)
+            )
+        }
 
         findViewById<Button>(R.id.btnTrackOrder).setOnClickListener {
             startActivity(Intent(this, OrdersActivity::class.java))
